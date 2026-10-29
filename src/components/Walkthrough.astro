@@ -4,13 +4,13 @@ import { visitSteps } from '../data/visit-steps';
 ---
 <section class="sec" id="flow" aria-labelledby="flow-h">
   <div class="wrap center">
-    <span class="eyebrow">How it works</span>
-    <h2 class="h2" id="flow-h">One visit, seven steps, <span class="hl">zero paper.</span></h2>
-    <p class="lead">
+    <span class="eyebrow" data-reveal>How it works</span>
+    <h2 class="h2" data-reveal id="flow-h">One visit, seven steps, <span class="hl">zero paper.</span></h2>
+    <p class="lead" data-reveal>
       ownclinic follows the way your OPD already runs. Pick a step to see the problem it fixes, who does it and what
       ownclinic does for them.
     </p>
-    <div class="walk" data-tabs>
+    <div class="walk" data-tabs data-reveal>
       <div class="wlist" role="tablist" aria-orientation="vertical" aria-label="Steps of a visit">
         {visitSteps.map((s, i) => (
           <button

@@ -26,8 +26,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
+    <script is:inline>
+      // Hide animated content only when motion is wanted, and show it again if the motion
+      // script has not started within 3 s (slow network or blocked script). No loader screen.
+      if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('motion');
+        setTimeout(function () {
+          if (!window.__ocMotion) document.documentElement.classList.remove('motion');
+        }, 3000);
+      }
+    </script>
   </head>
   <body>
     <slot />
+    <script>
+      import '../scripts/motion';
+    </script>
   </body>
 </html>

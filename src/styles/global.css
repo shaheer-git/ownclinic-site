@@ -75,6 +75,8 @@
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
   }
+  /* Starting state for GSAP motion; the .motion class is set in Base.astro. */
+  .motion [data-hero], .motion [data-reveal] { opacity: 0; }
 }
 
 @layer components {
@@ -328,6 +330,12 @@
   .faq summary svg { width: 20px; height: 20px; color: var(--teal); flex: none; }
   .faq details[open] summary svg { transform: rotate(45deg); }
   .faq details p { margin: 0 0 20px; color: var(--muted); font-size: 15px; }
+  .faq-topics { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 32px auto 0; max-width: 860px; }
+  .faq-topics a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--deep); font-weight: 700; font-size: 14px; text-decoration: none; }
+  .faq-topics a:hover { border-color: var(--border-strong); background: var(--wash); color: var(--deep); }
+  .faq-group { display: flex; flex-direction: column; gap: 12px; }
+  .faq-group + .faq-group { margin-top: 28px; }
+  .faq-group h3 { margin: 0 0 4px; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
 
   /* cta + footer */
   .cta { background: var(--teal); color: #fff; border-radius: 24px; padding: 64px 48px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }

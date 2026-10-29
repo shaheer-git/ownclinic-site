@@ -7,7 +7,8 @@ function initTabs(root: HTMLElement): void {
   const vertical = root.querySelector('[role="tablist"]')?.getAttribute('aria-orientation') === 'vertical';
   let current = Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
 
-  function select(index: number, focus: boolean): void {
+  function select(index: number, focus: boolean, announce = true): void {
+    const changed = ((index + tabs.length) % tabs.length) !== current;
     current = (index + tabs.length) % tabs.length;
     tabs.forEach((tab, i) => {
       const on = i === current;
@@ -17,6 +18,10 @@ function initTabs(root: HTMLElement): void {
       if (panel) panel.hidden = !on;
     });
     if (focus) tabs[current]?.focus();
+    const panel = panels[current];
+    if (announce && changed && panel) {
+      document.dispatchEvent(new CustomEvent<HTMLElement>('oc:tabchange', { detail: panel }));
+    }
   }
 
   tabs.forEach((tab, i) => {
@@ -36,7 +41,7 @@ function initTabs(root: HTMLElement): void {
     btn.addEventListener('click', () => select(current + Number(btn.dataset['tabStep']), false));
   });
 
-  select(current, false);
+  select(current, false, false);
 }
 
 document.querySelectorAll<HTMLElement>('[data-tabs]').forEach(initTabs);

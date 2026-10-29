@@ -1,17 +1,46 @@
 ---
 import Icon from './Icon.astro';
-import { faqs } from '../data/content';
+import { faqGroups } from '../data/content';
+import { site } from '../data/site';
+
+// FAQPage structured data for search results. Placeholder answers are left out until they are filled in.
+const answered = faqGroups.flatMap((g) => g.items).filter((f) => !f.a.includes('['));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: answered.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
 <section class="sec" id="faq" aria-labelledby="faq-h">
   <div class="wrap">
-    <div class="center"><span class="eyebrow">FAQ</span><h2 class="h2" id="faq-h">Questions clinics ask us</h2></div>
+    <div class="center">
+      <span class="eyebrow" data-reveal>FAQ</span>
+      <h2 class="h2" data-reveal id="faq-h">Questions clinics ask us</h2>
+      <p class="lead" data-reveal>Everything owners, doctors and front-desk staff usually ask before they switch from paper.</p>
+    </div>
+    <nav class="faq-topics" aria-label="FAQ topics" data-reveal>
+      {faqGroups.map((g) => <a href={`#faq-${g.id}`}>{g.title}</a>)}
+    </nav>
     <div class="faq">
-      {faqs.map((f, i) => (
-        <details open={i === 0}>
-          <summary>{f.q}<Icon name="plus" stroke={2.4} /></summary>
-          <p>{f.a}</p>
-        </details>
+      {faqGroups.map((g, gi) => (
+        <div class="faq-group" id={`faq-${g.id}`}>
+          <h3 data-reveal>{g.title}</h3>
+          {g.items.map((f, i) => (
+            <details data-reveal open={gi === 0 && i === 0}>
+              <summary>{f.q}<Icon name="plus" stroke={2.4} /></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
       ))}
     </div>
+    <p class="small center" style="margin:32px 0 0">
+      Still have a question? <a href={site.demoUrl}>Ask us on WhatsApp</a> or book a demo.
+    </p>
   </div>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </section>
