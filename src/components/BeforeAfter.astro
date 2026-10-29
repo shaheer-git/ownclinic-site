@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { without, withUs } from '../data/content';
+---
+<section class="sec sec-alt" aria-labelledby="ba-h">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">The difference</span>
+      <h2 class="h2" id="ba-h">What changes in your first week</h2>
+      <p class="lead">The same clinic, the same staff. Just no more paper chasing.</p>
+    </div>
+    <div class="g2" style="margin-top:48px">
+      <div class="card ba">
+        <h3><span class="ico ico-sm ico-bad"><Icon name="x" stroke={2.6} /></span>Without ownclinic</h3>
+        <ul>{without.map((r) => <li><b>{r.title}</b><span>{r.text}</span></li>)}</ul>
+        <p class="ba-foot bad">Lost patients. Lost revenue. Tired staff.</p>
+      </div>
+      <div class="card ba good">
+        <h3><span class="ico ico-sm"><Icon name="check" stroke={2.6} /></span>With ownclinic</h3>
+        <ul>{withUs.map((r) => <li><b>{r.title}</b><span>{r.text}</span></li>)}</ul>
+        <p class="ba-foot good">Patients return. Every rupee is counted. Staff go home on time.</p>
+      </div>
+    </div>
+  </div>
+</section>

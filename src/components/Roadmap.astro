@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { roadmap } from '../data/content';
+---
+<section class="sec" id="roadmap" aria-labelledby="roadmap-h">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Roadmap</span>
+      <h2 class="h2" id="roadmap-h">Starts with your OPD. <span class="hl">Grows with your clinic.</span></h2>
+      <p class="lead">
+        Everything above is in the first release for General Medicine clinics. These modules follow, on the same system,
+        with no data migration.
+      </p>
+    </div>
+    <div class="g3" style="margin-top:48px">
+      {roadmap.map((r) => (
+        <div class="card lift rm">
+          <div class="rm-top"><div class="ico"><Icon name={r.icon} /></div><span class="badge b-soon">Coming soon</span></div>
+          <h3>{r.title}</h3>
+          <p>{r.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

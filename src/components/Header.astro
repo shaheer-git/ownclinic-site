@@ -1,0 +1,20 @@
+---
+import BrandMark from './BrandMark.astro';
+import { nav, site } from '../data/site';
+---
+<a href="#main" class="skip">Skip to content</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a href="#top" class="wm" aria-label="ownclinic home">
+      <BrandMark />
+      <span><b>own</b><span>clinic</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <div class="hdr-cta">
+      <a href={site.appUrl} class="login">Log in</a>
+      <a href={site.demoUrl} class="btn btn-p">Book a free demo</a>
+    </div>
+  </div>
+</header>

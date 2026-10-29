@@ -1,0 +1,180 @@
+---
+import Icon from './Icon.astro';
+
+// Each feature: the problem it removes (copy), the outcome, and an illustrative mockup.
+// Mockup names, numbers and the clinic name are sample data.
+const check = 'check' as const;
+---
+<section class="sec sec-alt" id="features" aria-labelledby="features-h">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Features</span>
+      <h2 class="h2" id="features-h">Everything your OPD needs. <span class="hl">Nothing it doesn't.</span></h2>
+      <p class="lead">Each module solves a specific daily problem. Here is what it does and how it helps.</p>
+    </div>
+
+    <article class="feat">
+      <div>
+        <span class="fnum">01 · Front desk and patient records</span>
+        <h3>Find any patient in seconds. Register a new one in under 30.</h3>
+        <p class="d">Search by mobile number, name or UHID. Families share one number without mixing up records, and a duplicate warning stops the same patient being registered twice.</p>
+        <ul class="ticks">
+          <li class="tick"><Icon name={check} stroke={2.4} />Family members linked to one mobile number</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />Consent checkboxes with a timestamp, as the DPDP Act asks</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />Allergies, preferred language and ABHA number on file</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />Full profile: visit timeline, bills, messages and family</li>
+        </ul>
+        <p class="outcome"><Icon name="zap" stroke={2.2} />Shorter front-desk queues from the first morning.</p>
+      </div>
+      <figure class="card mock" style="margin:0" role="img" aria-label="Patient search by mobile number showing a family of three, one with a penicillin allergy flag">
+        <div aria-hidden="true">
+          <div class="inp"><Icon name="search" />98401 2xxxx</div>
+          <p class="label-caps" style="margin:14px 0 8px">3 people on this number</p>
+          <div class="plist">
+            <div class="prow on"><span class="av">SR</span><div><b>Suresh Raman</b><div class="small">52 M · UHID OC-10482 · Tamil</div></div><span class="flag f-red" style="margin:0">Penicillin allergy</span></div>
+            <div class="prow"><span class="av">GR</span><div><b>Geetha Raman</b><div class="small">48 F · UHID OC-10483 · Tamil</div></div><span class="small">Last visit 12 Oct</span></div>
+            <div class="prow"><span class="av">KR</span><div><b>Karthik Raman</b><div class="small">19 M · UHID OC-11920 · English</div></div><span class="small">New this year</span></div>
+          </div>
+          <div class="row" style="margin-top:16px;gap:10px">
+            <span class="btn btn-p" style="min-height:44px;flex:1">Issue token T-23</span>
+            <span class="btn btn-s" style="min-height:44px">Book slot</span>
+          </div>
+        </div>
+      </figure>
+    </article>
+
+    <article class="feat">
+      <figure class="tv mock-first" style="margin:0" role="img" aria-label="Waiting-room TV showing the token now being served and the next three for two doctors, labelled in English, Tamil and Hindi">
+        <div aria-hidden="true">
+          <div class="row" style="justify-content:space-between"><b style="font-size:16px">Now serving · இப்போது · अभी</b><span style="font-size:13px;color:var(--on-dark)">10:42 AM</span></div>
+          <div class="tv-grid">
+            <div class="tv-c">Dr. Priya Raman · Room 1<div class="tv-now">T-15</div>Next: T-16 · T-17 · T-18</div>
+            <div class="tv-c">Dr. Arjun Iyer · Room 2<div class="tv-now">T-08</div>Next: T-09 · T-11 · T-12</div>
+          </div>
+        </div>
+      </figure>
+      <div>
+        <span class="fnum">02 · Live queue and waiting-room TV</span>
+        <h3>A calm waiting room, without the "how long?" questions.</h3>
+        <p class="d">Every token moves through Booked, Arrived, Ready, In consult and Completed on a live board. The waiting-room TV shows who is next for each doctor in three languages.</p>
+        <ul class="ticks">
+          <li class="tick"><Icon name={check} stroke={2.4} />Separate tabs per doctor, updated without refreshing</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />Nurse records vitals; critical readings flag red for the doctor</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />Appointments in 15-minute slots that can't be double-booked</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />No-show list with one-tap recall</li>
+        </ul>
+        <p class="outcome"><Icon name="zap" stroke={2.2} />The sickest patient is seen first, not the loudest.</p>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div>
+        <span class="fnum">03 · Consultation and prescriptions</span>
+        <h3>A ready-to-sign prescription in under a minute.</h3>
+        <p class="d">Past visits, allergies and today's vitals sit beside the prescription. Start from a template or repeat the last Rx, search drugs by generic or brand name and code the diagnosis in ICD-10, all from the keyboard.</p>
+        <ul class="ticks">
+          <li class="tick"><Icon name={check} stroke={2.4} />Allergy warning before a clashing drug is added</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />1-0-1 frequency picker; instructions in English, Tamil or Hindi</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />Print on A4, A5 or 80 mm thermal, or send as PDF on WhatsApp</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />Signing locks the record; corrections become a new version</li>
+        </ul>
+        <p class="outcome"><Icon name="zap" stroke={2.2} />More time with the patient, less time writing.</p>
+      </div>
+      <figure class="rx" style="margin:0" role="img" aria-label="Sample signed prescription for hypertension with three medicines, instructions in Tamil and English, and a follow-up date">
+        <div aria-hidden="true">
+          <div class="rx-h">
+            <div><b style="font-size:15px;color:var(--deep)">Dr. Priya Raman, MBBS, MD</b><div class="small">Reg. No. [TNMC 00000]</div></div>
+            <div style="text-align:right"><b>Suresh Raman</b><div class="small">52 M · 28 Oct 2026</div></div>
+          </div>
+          <div class="small" style="margin-bottom:8px"><b style="color:var(--fg)">Diagnosis:</b> Essential hypertension (I10)</div>
+          <div class="rx-line head"><span>Medicine</span><span>Dose</span><span>Duration</span></div>
+          <div class="rx-line"><span><b>AMLODIPINE</b> 5 mg</span><span>1-0-0</span><span>30 days</span></div>
+          <div class="rx-line"><span><b>TELMISARTAN</b> 40 mg</span><span>0-0-1</span><span>30 days</span></div>
+          <div class="rx-line"><span><b>PANTOPRAZOLE</b> 40 mg</span><span>1-0-0</span><span>14 days</span></div>
+          <div class="small" style="margin-top:10px">உணவுக்கு முன் · Before food · Low-salt diet, walk 30 min daily</div>
+          <div class="rx-foot"><span class="badge b-mint">Follow-up: 27 Nov</span><span class="badge b-live">Signed · locked</span></div>
+        </div>
+      </figure>
+    </article>
+
+    <article class="feat">
+      <figure class="card mock mock-first" style="margin:0" role="img" aria-label="Bill with GST-exempt consultation and ECG lines, a taxable medicine line with CGST and SGST, and payment options with UPI selected">
+        <div aria-hidden="true">
+          <div class="row" style="justify-content:space-between;flex-wrap:wrap"><b style="font-size:16px">Bill #OC-2026-04812</b><span class="badge b-mint">Auto-created on sign</span></div>
+          <div style="margin-top:12px">
+            <div class="bill-l"><span>Consultation · SAC 9993 <span class="small">(GST exempt)</span></span><b>₹400.00</b></div>
+            <div class="bill-l"><span>ECG · SAC 9993</span><b>₹250.00</b></div>
+            <div class="bill-l"><span>Dispensed medicine · HSN 3004</span><b>₹180.00</b></div>
+            <div class="bill-l"><span class="small">CGST 6% + SGST 6% on HSN line</span><span>₹21.60</span></div>
+            <div class="bill-l total"><b>Total</b><b style="color:var(--deep)">₹851.60</b></div>
+          </div>
+          <div class="pay"><div>Cash</div><div class="on">UPI QR</div><div>Card</div><div>Pay link</div></div>
+        </div>
+      </figure>
+      <div>
+        <span class="fnum">04 · Billing and payments</span>
+        <h3>Every visit billed. Every rupee accounted for.</h3>
+        <p class="d">The bill is created the moment the doctor signs, so nothing slips through. GST-exempt consultations and taxable items sit on the same bill with the tax worked out for you.</p>
+        <ul class="ticks">
+          <li class="tick"><Icon name={check} stroke={2.4} />Cash, UPI QR, card or a Razorpay payment link</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />Part payments and dues tracked per patient</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />Discounts need a reason; above 10% needs the owner's approval</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />Day-end report and Excel export for your accountant</li>
+        </ul>
+        <p class="outcome"><Icon name="zap" stroke={2.2} />Close the counter in minutes, with totals that match.</p>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div>
+        <span class="fnum">05 · WhatsApp and SMS</span>
+        <h3>Patients hear from you on the app they already use.</h3>
+        <p class="d">Appointment confirmations, 24-hour reminders, prescriptions and receipts go out on WhatsApp automatically. If a WhatsApp message fails, an SMS follows, and both show in the message log.</p>
+        <ul class="ticks">
+          <li class="tick"><Icon name={check} stroke={2.4} />Approved templates in English, Tamil and Hindi</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />Delivery status for every message</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />Follow-up reminders so chronic patients don't lapse</li>
+        </ul>
+        <p class="outcome"><Icon name="zap" stroke={2.2} />Fewer no-shows and more patients coming back.</p>
+      </div>
+      <figure class="wa" style="margin:0" role="img" aria-label="WhatsApp messages from the clinic: a follow-up reminder, the prescription as a PDF, and a payment receipt">
+        <div aria-hidden="true" style="display:flex;flex-direction:column;gap:10px">
+          <div class="msg"><b>[Your Clinic Name]</b><br />Hi Suresh, a reminder of your follow-up with Dr. Priya Raman tomorrow, 27 Nov, at 10:30 AM. Reply 1 to confirm.<div class="msg-t">9:00 AM ✓✓</div></div>
+          <div class="msg">Your prescription from today's visit is attached.<div class="attach">Prescription_28Oct.pdf · 1 page</div><div class="msg-t">10:46 AM ✓✓</div></div>
+          <div class="msg">Payment of ₹851.60 received by UPI. Thank you!<div class="msg-t">10:49 AM ✓✓</div></div>
+        </div>
+      </figure>
+    </article>
+
+    <article class="feat">
+      <figure class="card mock mock-first" style="margin:0" role="img" aria-label="Owner dashboard with patients seen, revenue, dues pending, average time to prescription and a chart of arrivals by hour peaking late morning">
+        <div aria-hidden="true">
+          <div class="row" style="justify-content:space-between"><b style="font-size:16px">Today · Main branch</b><span class="small">Updated just now</span></div>
+          <div class="g2" style="gap:10px;margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))">
+            <div class="stat"><span class="small">Patients seen</span><strong>[48]</strong></div>
+            <div class="stat"><span class="small">Revenue</span><strong>[₹38,200]</strong></div>
+            <div class="stat"><span class="small">Dues pending</span><strong>[₹2,150]</strong></div>
+            <div class="stat"><span class="small">Avg. time to Rx</span><strong>[6 min]</strong></div>
+          </div>
+          <p class="small" style="margin:16px 0 0;font-weight:700">Arrivals by hour</p>
+          <div class="bars">
+            {[30, 65, 95, 80, 45, 25, 55, 70, 40].map((h, i) => <div class:list={{ pk: i === 2 }} style={`height:${h}%`}></div>)}
+          </div>
+          <div class="row small" style="justify-content:space-between;margin-top:4px"><span>9 AM</span><span>1 PM</span><span>5 PM</span></div>
+        </div>
+      </figure>
+      <div>
+        <span class="fnum">06 · Owner dashboard and control</span>
+        <h3>Know how your clinic is doing without calling anyone.</h3>
+        <p class="d">See patients seen, revenue by payment mode, dues, no-shows and time to prescription for any day or branch. Decide who can see and do what, and check every access in the audit log.</p>
+        <ul class="ticks">
+          <li class="tick"><Icon name={check} stroke={2.4} />Multiple branches with one sign-in and a branch picker</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />Staff roles and a permission matrix you control</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />Your letterhead, tariffs and Rx templates in settings</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />Follow-ups due and doctors on duty at a glance</li>
+        </ul>
+        <p class="outcome"><Icon name="zap" stroke={2.2} />Run one clinic or five from your phone.</p>
+      </div>
+    </article>
+  </div>
+</section>

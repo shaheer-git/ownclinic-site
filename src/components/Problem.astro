@@ -1,0 +1,28 @@
+---
+import { costs, problemSteps } from '../data/content';
+---
+<section class="sec" id="problem" aria-labelledby="problem-h">
+  <div class="wrap center">
+    <span class="eyebrow">The problem</span>
+    <h2 class="h2" id="problem-h">Most clinics lose patients <span class="hl">after</span> the consultation.</h2>
+    <p class="lead">
+      The doctor's care is good. What fails is everything around it: the register, the slips, the lost history and the
+      follow-up nobody remembers to make.
+    </p>
+    <ol class="steps4" style="list-style:none;padding:0">
+      {problemSteps.map((s, i) => (
+        <li class:list={['card pstep', { last: i === problemSteps.length - 1 }]}>
+          <span class="num">{s.num}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="card cost">
+      <div class="cost-l"><h3>What paper quietly costs you</h3><span>Every day, in every busy OPD.</span></div>
+      <div class="cost-r">
+        {costs.map((c) => <div><strong>{c.title}</strong>{c.text}</div>)}
+      </div>
+    </div>
+  </div>
+</section>

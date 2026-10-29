@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+import { roles } from '../data/roles';
+---
+<section class="sec" id="roles" aria-labelledby="roles-h">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Your team</span>
+      <h2 class="h2" id="roles-h">A screen made for <span class="hl">each person</span> in your clinic</h2>
+      <p class="lead">
+        Everyone sees only what their job needs, so the software stays simple and patient data stays private. Pick a role
+        to see their day.
+      </p>
+    </div>
+    <div data-tabs>
+      <div class="tabs" role="tablist" aria-label="Choose a role">
+        {roles.map((r, i) => (
+          <button
+            type="button"
+            class="tab"
+            role="tab"
+            id={`role-tab-${r.id}`}
+            aria-controls={`role-panel-${r.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+          >{r.name}</button>
+        ))}
+      </div>
+      {roles.map((r) => (
+        <div class="card rpanel" role="tabpanel" id={`role-panel-${r.id}`} aria-labelledby={`role-tab-${r.id}`} tabindex="0">
+          <div>
+            <span class="fnum">{r.name}</span>
+            <h3>{r.headline}</h3>
+            <p style="margin:0 0 18px;color:var(--muted)">{r.summary}</p>
+            <ul class="ticks">
+              {r.gets.map((g) => <li class="tick"><Icon name="check" stroke={2.4} />{g}</li>)}
+            </ul>
+          </div>
+          <div class="rday">
+            <p class="label-caps">A typical day</p>
+            <ol>
+              {r.day.map((d) => <li class="rtime"><b>{d.time}</b><span>{d.text}</span></li>)}
+            </ol>
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="small center" style="margin:28px 0 0">Owners and doctors sign in with an SMS code. Receptionists and nurses can turn it on too.</p>
+  </div>
+</section>
+
+<script>
+  import '../scripts/tabs';
+</script>

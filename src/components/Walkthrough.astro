@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+import { visitSteps } from '../data/visit-steps';
+---
+<section class="sec" id="flow" aria-labelledby="flow-h">
+  <div class="wrap center">
+    <span class="eyebrow">How it works</span>
+    <h2 class="h2" id="flow-h">One visit, seven steps, <span class="hl">zero paper.</span></h2>
+    <p class="lead">
+      ownclinic follows the way your OPD already runs. Pick a step to see the problem it fixes, who does it and what
+      ownclinic does for them.
+    </p>
+    <div class="walk" data-tabs>
+      <div class="wlist" role="tablist" aria-orientation="vertical" aria-label="Steps of a visit">
+        {visitSteps.map((s, i) => (
+          <button
+            type="button"
+            class="wstep"
+            role="tab"
+            id={`step-tab-${s.num}`}
+            aria-controls={`step-panel-${s.num}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            <span class="n">{s.num}</span>
+            <span><span class="w">{s.who}</span><b>{s.title}</b></span>
+          </button>
+        ))}
+      </div>
+      <div>
+        {visitSteps.map((s) => (
+          <div class="card wpanel" role="tabpanel" id={`step-panel-${s.num}`} aria-labelledby={`step-tab-${s.num}`} tabindex="0">
+            <div class="row" style="justify-content:space-between;flex-wrap:wrap;align-items:flex-start">
+              <div>
+                <span class="fnum">Step {s.num} of {visitSteps.length} · {s.who}</span>
+                <h3>{s.headline}</h3>
+              </div>
+              <span class="badge b-deep">{s.target}</span>
+            </div>
+            <p class="wprob"><Icon name="alert" stroke={2.2} /><span><b>The problem today:</b> {s.problem}</span></p>
+            <div>
+              <p class="label-caps">What ownclinic does</p>
+              <ul class="ticks">
+                {s.points.map((p) => <li class="tick"><Icon name="check" stroke={2.4} />{p}</li>)}
+              </ul>
+            </div>
+            <p class="wgain"><Icon name="zap" stroke={2.2} /><span>{s.gain}</span></p>
+            <div class="wnav">
+              <button type="button" class="ghost" data-tab-step="-1">Previous step</button>
+              <button type="button" class="ghost primary" data-tab-step="1">Next step</button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/tabs';
+</script>

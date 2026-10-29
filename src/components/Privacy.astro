@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { privacy } from '../data/content';
+---
+<section class="sec dark" id="privacy" aria-labelledby="privacy-h">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Privacy and trust</span>
+      <h2 class="h2" id="privacy-h">Your patients' data is <span class="hl">yours.</span> We never sell it.</h2>
+      <p class="lead">
+        ownclinic is built around India's Digital Personal Data Protection Act 2023, so protecting patient privacy is part
+        of the daily workflow, not an afterthought.
+      </p>
+    </div>
+    <div class="g3" style="margin-top:48px">
+      {privacy.map((p) => (
+        <div class="pv">
+          <div class="ico"><Icon name={p.icon} /></div>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

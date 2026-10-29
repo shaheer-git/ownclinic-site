@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import QueueMockup from './QueueMockup.astro';
+import { heroFacts } from '../data/content';
+import { site } from '../data/site';
+
+const ticks = ['WhatsApp first, SMS backup', 'DPDP Act 2023 consent built in', 'English · தமிழ் · हिन्दी'];
+---
+<section class="hero center" id="top">
+  <div class="wrap">
+    <span class="eyebrow"><Icon name="clinic" size={14} stroke={2.4} />Built for Indian clinics and polyclinics</span>
+    <h1 class="h1">Run every OPD visit, from token to follow-up, <span class="hl">in one place.</span></h1>
+    <p class="lead hero-lead">
+      ownclinic replaces the paper register, token slips, handwritten prescriptions and separate billing book with one
+      simple system your receptionist, nurse, doctor and owner all share. Patients get reminders and prescriptions on WhatsApp.
+    </p>
+    <div class="hero-ctas">
+      <a href={site.demoUrl} class="btn btn-p">Book a free demo <Icon name="arrow-right" stroke={2.4} /></a>
+      <a href="#flow" class="btn btn-s">See how a visit works</a>
+    </div>
+    <ul class="hero-ticks">
+      {ticks.map((t) => <li class="tick"><Icon name="check-circle" stroke={2.4} />{t}</li>)}
+    </ul>
+    <div class="facts">
+      {heroFacts.map((f) => (
+        <div class="fact">
+          <div class="ico"><Icon name={f.icon} /></div>
+          <div><strong>{f.value}</strong><span class="small">{f.label}</span></div>
+        </div>
+      ))}
+    </div>
+    <p class="small" style="margin:12px 0 0">These are the targets every release is tested against.</p>
+    <QueueMockup />
+  </div>
+</section>

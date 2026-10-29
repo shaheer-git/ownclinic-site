@@ -1,0 +1,51 @@
+---
+import BrandMark from './BrandMark.astro';
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+// TODO: point the legal links at real pages once they exist.
+const columns = [
+  { title: 'Product', links: [
+    { href: '#features', label: 'Features' },
+    { href: '#flow', label: 'How it works' },
+    { href: '#roadmap', label: 'Roadmap' },
+    { href: '#privacy', label: 'Privacy and security' },
+  ] },
+  { title: 'Company', links: [
+    { href: '#faq', label: 'FAQ' },
+    { href: site.demoUrl, label: 'Book a demo' },
+    { href: '#demo', label: 'Contact' },
+    { href: site.appUrl, label: 'Log in' },
+  ] },
+  { title: 'Legal', links: [
+    { href: '#privacy', label: 'Privacy policy' },
+    { href: '#privacy', label: 'Terms of service' },
+    { href: '#privacy', label: 'Data protection (DPDP)' },
+  ] },
+];
+---
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-g">
+      <div>
+        <a href="#top" class="wm wm-d" aria-label="ownclinic home">
+          <BrandMark reversed />
+          <span><b>own</b><span>clinic</span></span>
+        </a>
+        <p style="font-size:14px;margin:16px 0 0;max-width:320px">
+          Clinic software for Indian clinics and polyclinics. Your data belongs to your clinic and is never sold.
+        </p>
+      </div>
+      {columns.map((c) => (
+        <nav aria-label={c.title}>
+          <h2>{c.title}</h2>
+          <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+      ))}
+    </div>
+    <div class="foot-b">
+      <span>© {year} ownclinic. All rights reserved.</span>
+      <span>{site.email} · {site.phone}</span>
+    </div>
+  </div>
+</footer>
