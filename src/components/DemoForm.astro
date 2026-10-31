@@ -1,6 +1,7 @@
 ---
 // Netlify Forms: Netlify finds this form in the built HTML. Without JavaScript it posts to /thank-you/.
 const specialties = ['General Medicine', 'Paediatrics', 'Dental', 'Dermatology', 'Gynaecology', 'ENT', 'Orthopaedics', 'Polyclinic', 'Other'];
+const areas = ['Banashankari', 'Basavanagudi', 'Bellandur', 'BTM Layout', 'Electronic City', 'HSR Layout', 'Hebbal', 'Indiranagar', 'Jayanagar', 'JP Nagar', 'Koramangala', 'Malleshwaram', 'Marathahalli', 'Rajajinagar', 'Whitefield', 'Yelahanka'];
 const times = ['Morning (9 am to 12 pm)', 'Afternoon (12 to 4 pm)', 'Evening (4 to 8 pm)'];
 ---
 <div class="demo-box">
@@ -11,7 +12,7 @@ const times = ['Morning (9 am to 12 pm)', 'Afternoon (12 to 4 pm)', 'Evening (4 
     <div class="fg">
       <div class="f"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="e-name" /><p class="err" id="e-name"></p></div>
       <div class="f"><label for="f-clinic">Clinic name</label><input id="f-clinic" name="clinic" autocomplete="organization" required maxlength="120" aria-describedby="e-clinic" /><p class="err" id="e-clinic"></p></div>
-      <div class="f"><label for="f-area">Area of Bangalore</label><input id="f-area" name="area" required maxlength="80" aria-describedby="e-area" /><p class="err" id="e-area"></p></div>
+      <div class="f"><label for="f-area">Area of Bangalore</label><input id="f-area" name="area" list="areas" required maxlength="80" aria-describedby="e-area" /><datalist id="areas">{areas.map((a) => <option value={a} />)}</datalist><p class="err" id="e-area"></p></div>
       <div class="f"><label for="f-specialty">Specialty</label><select id="f-specialty" name="specialty" required aria-describedby="e-specialty"><option value="">Choose one</option>{specialties.map((s) => <option>{s}</option>)}</select><p class="err" id="e-specialty"></p></div>
       <div class="f"><label for="f-doctors">Number of doctors</label><input id="f-doctors" name="doctors" type="number" inputmode="numeric" min="1" max="100" required aria-describedby="e-doctors" /><p class="err" id="e-doctors"></p></div>
       <div class="f"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[+]?[0-9 \-]{10,15}" aria-describedby="e-phone" /><p class="err" id="e-phone"></p></div>

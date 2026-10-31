@@ -30,16 +30,6 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power2.out', overwrite: true }),
   });
 
-  // Dashboard bars grow from the baseline.
-  gsap.from('.bars div', {
-    scaleY: 0,
-    transformOrigin: 'bottom',
-    duration: 0.6,
-    stagger: 0.05,
-    ease: 'power2.out',
-    scrollTrigger: { trigger: '.bars', start: 'top 85%', once: true },
-  });
-
   // Walkthrough and role panels fade in when a tab changes (event from tabs.ts).
   const onTab = (e: Event): void => {
     const panel = (e as CustomEvent<HTMLElement>).detail;
