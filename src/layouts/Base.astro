@@ -1,14 +1,18 @@
 ---
 import '../styles/global.css';
 import { site } from '../data/site';
+import { business } from '../config/business';
+import jakartaFont from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
 
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
-const { title = site.title, description = site.description } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const { title = site.title, description = site.description, noindex = false } = Astro.props;
+const canonical = business.domain ? new URL(Astro.url.pathname, business.domain).href : undefined;
+const ogImage = business.domain ? new URL('/og-image.png', business.domain).href : '/og-image.png';
 ---
 <!doctype html>
 <html lang="en">
@@ -17,15 +21,24 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="preload" href={jakartaFont} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0F766E" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.name} />
+    <meta property="og:site_name" content="OwnClinic" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="kn_IN" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="OwnClinic: run your waiting room, not a paper register" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {business.plausibleDomain && <script is:inline defer data-domain={business.plausibleDomain} src="https://plausible.io/js/script.js"></script>}
     <script is:inline>
       // Hide animated content only when motion is wanted, and show it again if the motion
       // script has not started within 3 s (slow network or blocked script). No loader screen.
@@ -36,11 +49,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         }, 3000);
       }
     </script>
+    <slot name="head" />
   </head>
   <body>
     <slot />
     <script>
-      import '../scripts/motion';
+      import '../scripts/analytics';
+      import '../scripts/lang';
     </script>
   </body>
 </html>

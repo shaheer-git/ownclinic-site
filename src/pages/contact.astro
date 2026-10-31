@@ -1,0 +1,14 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { business, telHref } from '../config/business';
+---
+<LegalLayout title="Contact" description="Contact OwnClinic: business name, address, email, phone and hours." draft={false}>
+  <dl class="contact-list">
+    {business.legalName && <><dt>Business name</dt><dd>{business.legalName}</dd></>}
+    {business.address && <><dt>Address</dt><dd>{business.address}</dd></>}
+    {business.email && <><dt>Email</dt><dd><a href={`mailto:${business.email}`}>{business.email}</a></dd></>}
+    {telHref && <><dt>Phone</dt><dd><a href={telHref}>{business.phone}</a></dd></>}
+    {business.hours && <><dt>Hours</dt><dd>{business.hours}</dd></>}
+  </dl>
+  <p>To book a demo or join the pilot, use the <a href="/#demo">demo form</a>.</p>
+</LegalLayout>
