@@ -1,0 +1,22 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { business } from '../config/business';
+const name = business.legalName || business.brand;
+---
+<LegalLayout title="Privacy policy" description="How OwnClinic handles personal data on this website and in the product, in plain language.">
+  <p>This policy explains what personal data {name} ("we") collects and how we use it.</p>
+  <h2>On this website</h2>
+  <ul>
+    <li><strong>Demo form.</strong> We collect your name, clinic name, area, specialty, number of doctors, phone and preferred time. We use these only to arrange your demo. The form is processed by our website host, Netlify.</li>
+    <li><strong>Analytics.</strong> We use privacy-friendly analytics that set no cookies and do not identify you.</li>
+    <li><strong>Language choice.</strong> Your English or Kannada choice is stored in your own browser.</li>
+  </ul>
+  <h2>In the product</h2>
+  <p>Clinics use OwnClinic to manage patient records. For patient data, the clinic decides how the data is used and we act on its instructions. See <a href="/data-protection/">Data protection</a>.</p>
+  <h2>Where data is stored</h2>
+  <p>Product data is hosted in India on AWS in Mumbai. Records are kept for 5 years by default.</p>
+  <h2>What we don't do</h2>
+  <p>We don't sell personal data and we don't share it for advertising.</p>
+  <h2>Your choices</h2>
+  <p>You can ask us to access, correct or delete the details you gave us on this website. If you are a patient, please contact your clinic first. See <a href="/contact/">Contact</a>.</p>
+</LegalLayout>

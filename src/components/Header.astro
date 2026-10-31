@@ -1,20 +1,28 @@
 ---
 import BrandMark from './BrandMark.astro';
-import { nav, site } from '../data/site';
+import { nav } from '../data/site';
+import { demoHref, loginHref } from '../config/business';
 ---
 <a href="#main" class="skip">Skip to content</a>
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a href="#top" class="wm" aria-label="ownclinic home">
+    <a href="/" class="wm" aria-label="OwnClinic home">
       <BrandMark />
-      <span><b>own</b><span>clinic</span></span>
+      <span><b>Own</b><span>Clinic</span></span>
     </a>
     <nav class="nav" aria-label="Primary">
       {nav.map((item) => <a href={item.href}>{item.label}</a>)}
     </nav>
     <div class="hdr-cta">
-      <a href={site.appUrl} class="login">Log in</a>
-      <a href={site.demoUrl} class="btn btn-p">Book a free demo</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="kn" lang="kn" aria-pressed="false">ಕನ್ನಡ</button>
+      </div>
+      <a href={loginHref} class="login">Log in</a>
+      <a href={demoHref} class="btn btn-p btn-hdr" data-track="demo">
+        <span class="long" data-i18n="cta.demo">Book a free demo</span>
+        <span class="short" data-i18n="cta.demoShort">Demo</span>
+      </a>
     </div>
   </div>
 </header>

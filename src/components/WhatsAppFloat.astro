@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro';
+import { business, demoHref } from '../config/business';
+---
+{business.whatsapp && (
+  <a href={demoHref} class="wa-float" aria-label="Chat with OwnClinic on WhatsApp"><Icon name="message" /></a>
+)}

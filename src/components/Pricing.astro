@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import { plans, rupees, featureNotes } from '../data/pricing';
+import { demoHref } from '../config/business';
+---
+<section class="sec sec-alt" id="pricing" aria-labelledby="pricing-h">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow" data-reveal data-i18n="pricing.eyebrow">Pricing</span>
+      <h2 class="h2" data-reveal id="pricing-h" data-i18n="pricing.h2">Simple, flat pricing</h2>
+      <div class="bill" role="group" aria-label="Billing period" data-reveal>
+        <button type="button" data-bill="monthly" aria-pressed="true"><span data-i18n="pricing.monthly">Monthly</span></button>
+        <button type="button" data-bill="yearly" aria-pressed="false"><span data-i18n="pricing.yearly">Yearly (2 months free)</span></button>
+      </div>
+    </div>
+    <p class="found-banner" data-reveal data-i18n="pricing.founding">First 30 clinics: 40% off the yearly plan for life</p>
+    <div class="plans">
+      {plans.map((p) => (
+        <div class:list={['card plan', { pop: p.popular }]} data-reveal>
+          {p.popular && <span class="badge b-deep plan-tag" data-i18n="pricing.popular">Most popular</span>}
+          <h3>{p.name}</h3>
+          <p class="small" style="margin:0;min-height:40px">{p.summary}</p>
+          <p class="price">
+            <span data-price data-monthly={rupees(p.monthly)} data-yearly={rupees(p.yearly)}>{rupees(p.monthly)}</span>
+            <span class="per" data-per data-free={p.monthly === 0 ? 'true' : undefined}>{p.monthly === 0 ? '' : '/month'}</span>
+          </p>
+          {p.monthly > 0 ? <p class="small" style="margin:0" data-i18n="pricing.gst">+ 18% GST</p> : <p class="small" style="margin:0">Free, no card needed</p>}
+          <ul class="ticks plan-list">
+            <li class="tick"><Icon name="check" stroke={2.4} />{p.doctors}</li>
+            <li class="tick"><Icon name="check" stroke={2.4} />{p.staff}</li>
+            <li class="tick"><Icon name="check" stroke={2.4} />{p.messages}</li>
+            <li class:list={['tick', { off: !p.followUps }]}><Icon name={p.followUps ? 'check' : 'x'} stroke={2.4} /><span>Follow-up reminders{!p.followUps && ' not included'}</span></li>
+            <li class="tick"><Icon name="check" stroke={2.4} /><span>Live queue link {featureNotes.liveQueue && <span class="badge b-soon">{featureNotes.liveQueue}</span>}</span></li>
+            <li class:list={['tick', { off: !p.multiCounter }]}><Icon name={p.multiCounter ? 'check' : 'x'} stroke={2.4} /><span>Multi-counter{!p.multiCounter && ' not included'} {p.multiCounter && featureNotes.multiCounter && <span class="badge b-soon">{featureNotes.multiCounter}</span>}</span></li>
+          </ul>
+          <a href={demoHref} class:list={['btn', p.popular ? 'btn-p' : 'btn-s']} data-track="demo"><span data-i18n="cta.demo">Book a free demo</span></a>
+        </div>
+      ))}
+    </div>
+    <p class="center price-note" data-i18n="pricing.note">No commission on bookings. No ads. Cancel any time and export your data.</p>
+  </div>
+</section>
+
+<script>
+  import '../scripts/pricing';
+</script>

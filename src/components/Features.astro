@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import Rx from './Rx.astro';
 
 // Each feature: the problem it removes (copy), the outcome, and an illustrative mockup.
 // Mockup names, numbers and the clinic name are sample data.
@@ -31,12 +32,12 @@ const check = 'check' as const;
           <div class="inp"><Icon name="search" />98401 2xxxx</div>
           <p class="label-caps" style="margin:14px 0 8px">3 people on this number</p>
           <div class="plist">
-            <div class="prow on"><span class="av">SR</span><div><b>Suresh Raman</b><div class="small">52 M · UHID OC-10482 · Tamil</div></div><span class="flag f-red" style="margin:0">Penicillin allergy</span></div>
-            <div class="prow"><span class="av">GR</span><div><b>Geetha Raman</b><div class="small">48 F · UHID OC-10483 · Tamil</div></div><span class="small">Last visit 12 Oct</span></div>
-            <div class="prow"><span class="av">KR</span><div><b>Karthik Raman</b><div class="small">19 M · UHID OC-11920 · English</div></div><span class="small">New this year</span></div>
+            <div class="prow on"><span class="av">MG</span><div><b>Manjunath Gowda</b><div class="small">52 M · UHID OC-10482 · English</div></div><span class="flag f-red" style="margin:0">Penicillin allergy</span></div>
+            <div class="prow"><span class="av">SG</span><div><b>Shilpa Gowda</b><div class="small">48 F · UHID OC-10483 · Hindi</div></div><span class="small">Last visit 12 Oct</span></div>
+            <div class="prow"><span class="av">RG</span><div><b>Rohan Gowda</b><div class="small">19 M · UHID OC-11920 · English</div></div><span class="small">New this year</span></div>
           </div>
           <div class="row" style="margin-top:16px;gap:10px">
-            <span class="btn btn-p" style="min-height:44px;flex:1">Issue token T-23</span>
+            <span class="btn btn-p" style="min-height:44px;flex:1">Issue token R-23</span>
             <span class="btn btn-s" style="min-height:44px">Book slot</span>
           </div>
         </div>
@@ -44,12 +45,12 @@ const check = 'check' as const;
     </article>
 
     <article class="feat" data-reveal>
-      <figure class="tv mock-first" style="margin:0" role="img" aria-label="Waiting-room TV showing the token now being served and the next three for two doctors, labelled in English, Tamil and Hindi">
+      <figure class="tv mock-first" style="margin:0" role="img" aria-label="Waiting-room TV showing the token now being served and the next three for two doctors, with multi-language labels">
         <div aria-hidden="true">
           <div class="row" style="justify-content:space-between"><b style="font-size:16px">Now serving · இப்போது · अभी</b><span style="font-size:13px;color:var(--on-dark)">10:42 AM</span></div>
           <div class="tv-grid">
-            <div class="tv-c">Dr. Priya Raman · Room 1<div class="tv-now">T-15</div>Next: T-16 · T-17 · T-18</div>
-            <div class="tv-c">Dr. Arjun Iyer · Room 2<div class="tv-now">T-08</div>Next: T-09 · T-11 · T-12</div>
+            <div class="tv-c">Dr. Ananya Rao · Room 1<div class="tv-now">R-15</div>Next: R-16 · R-17 · R-18</div>
+            <div class="tv-c">Dr. Farhan Ali · Room 2<div class="tv-now">R-08</div>Next: R-09 · R-11 · R-12</div>
           </div>
         </div>
       </figure>
@@ -67,34 +68,20 @@ const check = 'check' as const;
       </div>
     </article>
 
-    <article class="feat" data-reveal>
+    <article class="feat feat-full" data-reveal>
       <div>
         <span class="fnum">03 · Consultation and prescriptions</span>
         <h3>A ready-to-sign prescription in under a minute.</h3>
         <p class="d">Past visits, allergies and today's vitals sit beside the prescription. Start from a template or repeat the last Rx, search drugs by generic or brand name and code the diagnosis in ICD-10, all from the keyboard.</p>
         <ul class="ticks">
           <li class="tick"><Icon name={check} stroke={2.4} />Allergy warning before a clashing drug is added</li>
-          <li class="tick"><Icon name={check} stroke={2.4} />1-0-1 frequency picker; instructions in English, Tamil or Hindi</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />1-0-1 frequency picker; instructions in the patient's language</li>
           <li class="tick"><Icon name={check} stroke={2.4} />Print on A4, A5 or 80 mm thermal, or send as PDF on WhatsApp</li>
           <li class="tick"><Icon name={check} stroke={2.4} />Signing locks the record; corrections become a new version</li>
         </ul>
         <p class="outcome"><Icon name="zap" stroke={2.2} />More time with the patient, less time writing.</p>
       </div>
-      <figure class="rx" style="margin:0" role="img" aria-label="Sample signed prescription for hypertension with three medicines, instructions in Tamil and English, and a follow-up date">
-        <div aria-hidden="true">
-          <div class="rx-h">
-            <div><b style="font-size:15px;color:var(--deep)">Dr. Priya Raman, MBBS, MD</b><div class="small">Reg. No. [TNMC 00000]</div></div>
-            <div style="text-align:right"><b>Suresh Raman</b><div class="small">52 M · 28 Oct 2026</div></div>
-          </div>
-          <div class="small" style="margin-bottom:8px"><b style="color:var(--fg)">Diagnosis:</b> Essential hypertension (I10)</div>
-          <div class="rx-line head"><span>Medicine</span><span>Dose</span><span>Duration</span></div>
-          <div class="rx-line"><span><b>AMLODIPINE</b> 5 mg</span><span>1-0-0</span><span>30 days</span></div>
-          <div class="rx-line"><span><b>TELMISARTAN</b> 40 mg</span><span>0-0-1</span><span>30 days</span></div>
-          <div class="rx-line"><span><b>PANTOPRAZOLE</b> 40 mg</span><span>1-0-0</span><span>14 days</span></div>
-          <div class="small" style="margin-top:10px">உணவுக்கு முன் · Before food · Low-salt diet, walk 30 min daily</div>
-          <div class="rx-foot"><span class="badge b-mint">Follow-up: 27 Nov</span><span class="badge b-live">Signed · locked</span></div>
-        </div>
-      </figure>
+      <div class="rx-pair"><Rx /><Rx kannada /></div>
     </article>
 
     <article class="feat" data-reveal>
@@ -131,7 +118,7 @@ const check = 'check' as const;
         <h3>Patients hear from you on the app they already use.</h3>
         <p class="d">Appointment confirmations, 24-hour reminders, prescriptions and receipts go out on WhatsApp automatically. If a WhatsApp message fails, an SMS follows, and both show in the message log.</p>
         <ul class="ticks">
-          <li class="tick"><Icon name={check} stroke={2.4} />Approved templates in English, Tamil and Hindi</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />Approved templates in the patient's language</li>
           <li class="tick"><Icon name={check} stroke={2.4} />Delivery status for every message</li>
           <li class="tick"><Icon name={check} stroke={2.4} />Follow-up reminders so chronic patients don't lapse</li>
         </ul>
@@ -139,7 +126,7 @@ const check = 'check' as const;
       </div>
       <figure class="wa" style="margin:0" role="img" aria-label="WhatsApp messages from the clinic: a follow-up reminder, the prescription as a PDF, and a payment receipt">
         <div aria-hidden="true" style="display:flex;flex-direction:column;gap:10px">
-          <div class="msg"><b>[Your Clinic Name]</b><br />Hi Suresh, a reminder of your follow-up with Dr. Priya Raman tomorrow, 27 Nov, at 10:30 AM. Reply 1 to confirm.<div class="msg-t">9:00 AM ✓✓</div></div>
+          <div class="msg"><b>Sample Clinic</b><br />Hi Manjunath, a reminder of your follow-up with Dr. Ananya Rao tomorrow, 27 Nov, at 10:30 AM. Reply 1 to confirm.<div class="msg-t">9:00 AM ✓✓</div></div>
           <div class="msg">Your prescription from today's visit is attached.<div class="attach">Prescription_28Oct.pdf · 1 page</div><div class="msg-t">10:46 AM ✓✓</div></div>
           <div class="msg">Payment of ₹851.60 received by UPI. Thank you!<div class="msg-t">10:49 AM ✓✓</div></div>
         </div>
@@ -149,12 +136,12 @@ const check = 'check' as const;
     <article class="feat" data-reveal>
       <figure class="card mock mock-first" style="margin:0" role="img" aria-label="Owner dashboard with patients seen, revenue, dues pending, average time to prescription and a chart of arrivals by hour peaking late morning">
         <div aria-hidden="true">
-          <div class="row" style="justify-content:space-between"><b style="font-size:16px">Today · Main branch</b><span class="small">Updated just now</span></div>
+          <div class="row" style="justify-content:space-between"><b style="font-size:16px">Sample data · Main branch</b><span class="small">Updated just now</span></div>
           <div class="g2" style="gap:10px;margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))">
-            <div class="stat"><span class="small">Patients seen</span><strong>[48]</strong></div>
-            <div class="stat"><span class="small">Revenue</span><strong>[₹38,200]</strong></div>
-            <div class="stat"><span class="small">Dues pending</span><strong>[₹2,150]</strong></div>
-            <div class="stat"><span class="small">Avg. time to Rx</span><strong>[6 min]</strong></div>
+            <div class="stat"><span class="small">Patients seen</span><strong>48</strong></div>
+            <div class="stat"><span class="small">Revenue</span><strong>₹38,200</strong></div>
+            <div class="stat"><span class="small">Dues pending</span><strong>₹2,150</strong></div>
+            <div class="stat"><span class="small">Avg. time to Rx</span><strong>6 min</strong></div>
           </div>
           <p class="small" style="margin:16px 0 0;font-weight:700">Arrivals by hour</p>
           <div class="bars">

@@ -1,0 +1,24 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { business } from '../config/business';
+const name = business.legalName || business.brand;
+---
+<LegalLayout title="Terms of service" description="The plain-language terms for using OwnClinic.">
+  <p>These terms apply when a clinic uses OwnClinic, provided by {name} ("we").</p>
+  <h2>The service</h2>
+  <p>OwnClinic is software for running an outpatient clinic: registration, queue, vitals, prescriptions, billing and patient messages. Features marked "Coming soon" are not yet part of the service.</p>
+  <h2>Medical decisions</h2>
+  <p>OwnClinic is a record-keeping and workflow tool. It does not give medical advice. Doctors remain responsible for diagnosis, prescriptions and care.</p>
+  <h2>Your account</h2>
+  <p>You are responsible for your staff's logins and for keeping them secure. You must have the right to enter the patient data you add, including the patient's consent where it is needed.</p>
+  <h2>Prices</h2>
+  <p>Prices are shown on our website and are plus 18% GST. We take no commission on bookings and show no ads. WhatsApp credits are included per plan, and top-ups cost ₹0.25 per message.</p>
+  <h2>Your data</h2>
+  <p>Your data belongs to your clinic. You can export all of it at any time.</p>
+  <h2>Ending the service</h2>
+  <p>You can cancel at any time. See <a href="/refund-cancellation/">Refunds and cancellation</a>.</p>
+  <h2>Limits on liability</h2>
+  <p>We work to keep the service available and accurate, but we can't promise it will never be interrupted. Keep your own exports of important data.</p>
+  <h2>Governing law</h2>
+  <p>These terms are governed by the laws of India, with courts in Bengaluru having jurisdiction.</p>
+</LegalLayout>

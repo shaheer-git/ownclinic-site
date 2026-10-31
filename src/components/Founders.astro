@@ -1,0 +1,24 @@
+---
+import { business } from '../config/business';
+
+// Hidden until the founders are added in src/config/business.ts.
+const tel = (s: string): string => `tel:${s.replace(/[^\d+]/g, '')}`;
+---
+{business.founders.length > 0 && (
+  <section class="sec" id="team" style="padding-top:0" aria-labelledby="team-h">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow" data-reveal>Who's behind OwnClinic</span>
+        <h2 class="h2" data-reveal id="team-h">Real people you can <span class="hl">call directly</span></h2>
+      </div>
+      <div class="founders">
+        {business.founders.map((f) => (
+          <div class="card founder" data-reveal>
+            <img src={f.photo} alt={`${f.name}, ${f.role} of OwnClinic`} width={f.photoWidth} height={f.photoHeight} loading="lazy" decoding="async" />
+            <div><h3>{f.name}</h3><p class="small" style="margin:0">{f.role}</p><a href={tel(f.phone)}>{f.phone}</a></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

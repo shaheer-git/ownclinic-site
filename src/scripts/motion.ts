@@ -15,10 +15,10 @@ const root = document.documentElement;
 const mm = gsap.matchMedia();
 
 mm.add('(prefers-reduced-motion: no-preference)', () => {
-  // Hero: one short staggered entrance on load.
+  // Hero: the headline shows at once (no delay to the main paint); facts and mockup follow.
   const hero = gsap.timeline({ defaults: { ease: 'power2.out' } });
   hero
-    .fromTo('[data-hero]', { y: 16 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08 })
+    .fromTo('[data-hero]', { y: 16 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08 })
     .from('.frame .tok', { opacity: 0, y: 8, duration: 0.35, stagger: 0.04 }, '-=0.25');
 
   // Sections and cards fade up as they reach the viewport. end: 'max' keeps every trigger

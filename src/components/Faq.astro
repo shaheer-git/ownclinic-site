@@ -1,10 +1,10 @@
 ---
 import Icon from './Icon.astro';
 import { faqGroups } from '../data/content';
-import { site } from '../data/site';
+import { demoHref } from '../config/business';
 
-// FAQPage structured data for search results. Placeholder answers are left out until they are filled in.
-const answered = faqGroups.flatMap((g) => g.items).filter((f) => !f.a.includes('['));
+// FAQPage structured data for search results.
+const answered = faqGroups.flatMap((g) => g.items);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -39,7 +39,7 @@ const jsonLd = {
       ))}
     </div>
     <p class="small center" style="margin:32px 0 0">
-      Still have a question? <a href={site.demoUrl}>Ask us on WhatsApp</a> or book a demo.
+      Still have a question? <a href={demoHref} data-track="demo">Book a demo</a> and ask us.
     </p>
   </div>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

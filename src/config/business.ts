@@ -1,0 +1,58 @@
+// The one place for business and contact details. Change a value here and it updates everywhere.
+// An empty value hides that item on the site, and the build prints a warning listing what is missing.
+
+export interface Founder {
+  name: string;
+  role: string;
+  phone: string; // direct number, e.g. +91 98450 00000
+  photo: string; // WebP in public/founders/, e.g. /founders/name.webp
+  photoWidth: number;
+  photoHeight: number;
+}
+
+export const business = {
+  brand: 'OwnClinic',
+  legalName: '', // registered business name
+  address: '',
+  hours: '', // e.g. Mon-Sat, 9 am to 7 pm
+  whatsapp: '', // digits with country code, e.g. 919845000000
+  phone: '', // as shown on the site, e.g. +91 98450 00000
+  email: '',
+  appUrl: '', // sign-in URL, e.g. https://app.example.com
+  domain: '', // production site, e.g. https://www.example.com
+  plausibleDomain: '', // Plausible site ID, e.g. example.com; empty means no analytics
+  founders: [] as Founder[],
+};
+
+// Turn each one on when it really works in the app. While false, the site labels it "Coming soon".
+export const ready = {
+  kannada: false, // Kannada prescriptions and messages
+  liveQueue: false, // patient live-queue page and QR token slip
+  multiCounter: false,
+};
+
+const digits = (s: string): string => s.replace(/[^\d+]/g, '');
+
+export const telHref = business.phone ? `tel:${digits(business.phone)}` : '';
+
+const demoMessage = "Hi, I'd like a demo of OwnClinic for my clinic in <area>";
+
+// Every "Book a free demo": WhatsApp with a prefilled message, or the demo form until a number is set.
+export const demoHref = business.whatsapp
+  ? `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(demoMessage)}`
+  : '/#demo';
+
+// "Log in": the app, or the contact page until the app URL is set.
+export const loginHref = business.appUrl || '/contact/';
+
+// Sentence used wherever the languages are listed.
+export const languages = ready.kannada
+  ? 'English, Kannada, Tamil and Hindi'
+  : 'English, Tamil and Hindi, with Kannada coming soon';
+
+export const missingConfig = (): string[] => {
+  const required = ['legalName', 'address', 'hours', 'whatsapp', 'phone', 'email', 'appUrl', 'domain', 'plausibleDomain'] as const;
+  const missing: string[] = required.filter((k) => !business[k]);
+  if (business.founders.length < 2) missing.push('founders');
+  return missing;
+};

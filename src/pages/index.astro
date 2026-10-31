@@ -5,31 +5,71 @@ import Hero from '../components/Hero.astro';
 import Problem from '../components/Problem.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import Walkthrough from '../components/Walkthrough.astro';
+import TrackYourTurn from '../components/TrackYourTurn.astro';
 import Features from '../components/Features.astro';
 import Roles from '../components/Roles.astro';
 import Privacy from '../components/Privacy.astro';
+import Calculator from '../components/Calculator.astro';
 import Roadmap from '../components/Roadmap.astro';
-import Pilot from '../components/Pilot.astro';
+import Pricing from '../components/Pricing.astro';
+import FoundingClinics from '../components/FoundingClinics.astro';
+import Founders from '../components/Founders.astro';
 import Compare from '../components/Compare.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import { business } from '../config/business';
+import { plans } from '../data/pricing';
+import { site } from '../data/site';
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: business.legalName || business.brand,
+  brand: business.brand,
+  ...(business.domain && { url: business.domain }),
+  ...(business.email && { email: business.email }),
+  ...(business.phone && { telephone: business.phone }),
+  ...(business.address && { address: business.address }),
+  areaServed: 'Bangalore, India',
+};
+const software = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: business.brand,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web browser',
+  description: site.description,
+  offers: plans.map((p) => ({ '@type': 'Offer', name: p.name, price: p.monthly, priceCurrency: 'INR' })),
+};
 ---
 <Base>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(organization)} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(software)} />
   <Header />
   <main id="main">
     <Hero />
     <Problem />
     <BeforeAfter />
     <Walkthrough />
+    <TrackYourTurn />
     <Features />
     <Roles />
     <Privacy />
+    <Calculator />
     <Roadmap />
-    <Pilot />
+    <Pricing />
+    <FoundingClinics />
+    <Founders />
     <Compare />
     <Faq />
     <Cta />
   </main>
   <Footer />
+  <WhatsAppFloat />
 </Base>
+
+<script>
+  import '../scripts/motion';
+</script>

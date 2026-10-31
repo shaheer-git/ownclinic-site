@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import { pilotPerks } from '../data/content';
+import { demoHref } from '../config/business';
+---
+<section class="sec" id="pilot" aria-labelledby="pilot-h">
+  <div class="wrap">
+    <div class="card pilot" data-reveal>
+      <div>
+        <span class="eyebrow">Founding clinics</span>
+        <h2 class="h2" id="pilot-h">Pilot running in Bangalore <span class="hl">from December 2026</span></h2>
+        <p class="lead">
+          Founding clinics run their OPD on OwnClinic and work directly with the people building it. Their feedback decides what we build next.
+        </p>
+        <div class="hero-ctas" style="justify-content:flex-start;margin-top:24px">
+          <a href="/#demo" class="btn btn-p">Join the pilot</a>
+          <a href={demoHref} class="btn btn-s" data-track="demo"><span data-i18n="cta.demo">Book a free demo</span></a>
+        </div>
+      </div>
+      <div class="pilot-r">
+        <ul class="ticks" style="gap:14px">
+          {pilotPerks.map((p) => <li class="tick"><Icon name="check" stroke={2.4} />{p}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
