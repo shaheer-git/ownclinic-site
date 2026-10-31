@@ -1,8 +1,10 @@
 import { track } from './analytics';
 
-// Inline validation and background submit for the Netlify demo form.
+// Demo booking: validates the form, then opens WhatsApp with the details filled in.
+// Nothing is stored on the site; the request reaches us when the visitor presses Send.
 const form = document.querySelector<HTMLFormElement>('[data-demo-form]');
 const thanks = document.querySelector<HTMLElement>('[data-demo-thanks]');
+const reopen = document.querySelector<HTMLAnchorElement>('[data-demo-reopen]');
 
 const messages: Record<string, string> = {
   name: 'Please enter your name.',
@@ -11,6 +13,7 @@ const messages: Record<string, string> = {
   specialty: 'Please choose a specialty.',
   doctors: 'Please enter the number of doctors (1 to 100).',
   phone: 'Please enter a valid phone number, with at least 10 digits.',
+  date: 'Please choose a date from today onwards.',
   time: 'Please choose a preferred time.',
 };
 
@@ -24,33 +27,57 @@ function check(field: Field): boolean {
   return ok;
 }
 
+const localDate = (d: Date): string =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+const readableDate = (value: string): string =>
+  new Date(`${value}T12:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+
+function buildMessage(f: HTMLFormElement): string {
+  const v = (name: string): string => String(new FormData(f).get(name) ?? '').trim();
+  return [
+    "Hi, I'd like to book an OwnClinic demo.",
+    `Name: ${v('name')}`,
+    `Clinic: ${v('clinic')}`,
+    `Area: ${v('area')}`,
+    `Specialty: ${v('specialty')}`,
+    `Doctors: ${v('doctors')}`,
+    `Phone: ${v('phone')}`,
+    `Preferred date: ${readableDate(v('date'))}`,
+    `Preferred time: ${v('time')}`,
+  ].join('\n');
+}
+
 if (form && thanks) {
   form.noValidate = true;
+  const whatsapp = form.dataset['whatsapp'] ?? '';
+  const date = form.querySelector<HTMLInputElement>('input[name="date"]');
+  if (date) {
+    const today = new Date();
+    date.min = localDate(today);
+    date.max = localDate(new Date(today.getFullYear(), today.getMonth() + 3, today.getDate()));
+  }
   const fields = Array.from(form.querySelectorAll<Field>('input[required], select[required]'));
   fields.forEach((f) => f.addEventListener('blur', () => { if (f.value) check(f); }));
 
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
+    const honeypot = form.querySelector<HTMLInputElement>('input[name="company-website"]');
+    if (honeypot?.value) return;
     const invalid = fields.filter((f) => !check(f));
     if (invalid.length) { invalid[0]?.focus(); return; }
 
     const errorBox = form.querySelector<HTMLElement>('[data-form-error]');
-    const send = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-    if (errorBox) errorBox.textContent = '';
-    if (send) send.disabled = true;
-    try {
-      const data = new URLSearchParams();
-      new FormData(form).forEach((v, k) => data.append(k, String(v)));
-      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() });
-      if (!res.ok) throw new Error(String(res.status));
-      track('Form Submit');
-      form.hidden = true;
-      thanks.hidden = false;
-      thanks.focus();
-    } catch {
-      if (errorBox) errorBox.textContent = 'Sorry, that did not send. Please try again in a moment.';
-    } finally {
-      if (send) send.disabled = false;
+    if (!whatsapp) {
+      if (errorBox) errorBox.textContent = 'Sorry, online booking isn’t available right now.';
+      return;
     }
+    const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(buildMessage(form))}`;
+    track('Form Submit');
+    if (reopen) reopen.href = url;
+    window.open(url, '_blank', 'noopener');
+    form.hidden = true;
+    thanks.hidden = false;
+    thanks.focus();
   });
 }

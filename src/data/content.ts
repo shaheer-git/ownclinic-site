@@ -107,7 +107,7 @@ export const faqGroups: FaqGroup[] = [
       { q: 'Do I need an IT person?', a: 'No. There’s no server to run. We set everything up with you and train your staff.' },
       { q: 'Do I need to install anything?', a: 'No. OwnClinic runs in a web browser on any desktop, laptop or tablet. There is nothing to install and no server to keep in your clinic.' },
       { q: 'What equipment do I need?', a: 'A computer or tablet at the front desk, one in each consultation room, and a stable internet connection. For printing, a normal A4/A5 printer or an 80 mm thermal printer works. The waiting-room display runs on any TV or monitor with a web browser.' },
-      { q: 'How do we get started?', a: 'Book a demo and we will walk through a full visit using your clinic’s workflow. If it fits, we set up your doctors, tariffs, prescription templates and letterhead with you, then train your staff before your first live day.' },
+      { q: 'How do we get started?', a: 'Book a demo on WhatsApp and we will walk through a full visit using your clinic’s workflow. If it fits, we set up your doctors, tariffs, prescription templates and letterhead with you, then train your staff before your first live day.' },
       { q: 'Will my staff find it hard to learn?', a: 'Each person only sees the screens for their job, so a receptionist learns registration, tokens and billing, and a nurse learns vitals. Doctors can work from the keyboard with templates and shortcuts. Pilot clinics get hands-on training for every role.' },
       { q: 'Can I bring patients over from my paper register or old software?', a: 'Yes. We import your patient list from Excel or CSV at setup. Patients who aren’t on a list can be registered on their next visit in under 30 seconds.' },
     ],
