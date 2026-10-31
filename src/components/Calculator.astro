@@ -1,0 +1,40 @@
+---
+// Follow-up revenue estimate. Server-rendered result matches the default inputs, so it reads without JavaScript.
+const defaults = { patients: 40, fee: 400, told: 40 };
+const WORKING_DAYS = 26;
+const start = Math.round(defaults.patients * WORKING_DAYS * (defaults.told / 100) * 0.3 * defaults.fee);
+---
+<section class="sec" id="calculator" aria-labelledby="calc-h">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow" data-reveal>Follow-up calculator</span>
+      <h2 class="h2" data-reveal id="calc-h">What are missed follow-ups <span class="hl">costing you?</span></h2>
+    </div>
+    <div class="card calc" data-reveal data-calc>
+      <div class="calc-in">
+        <label>Patients per day <input type="number" inputmode="numeric" name="patients" min="1" max="500" value={defaults.patients} /></label>
+        <label>Consultation fee (₹) <input type="number" inputmode="numeric" name="fee" min="0" max="10000" value={defaults.fee} /></label>
+        <label>% told to come back <input type="number" inputmode="numeric" name="told" min="0" max="100" value={defaults.told} /></label>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <p class="label-caps" style="color:var(--on-dark)">Estimated revenue recovered</p>
+        <p class="calc-num"><span data-calc-out>₹{start.toLocaleString('en-IN')}</span><span class="per"> /month</span></p>
+        <p class="calc-note">This is an estimate, not a promise. It assumes {WORKING_DAYS} working days a month and that 30% more of the patients told to return come back.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-calc]');
+  const out = root?.querySelector<HTMLElement>('[data-calc-out]');
+  const value = (name: string): number => {
+    const input = root?.querySelector<HTMLInputElement>(`input[name="${name}"]`);
+    const n = Number(input?.value);
+    return Number.isFinite(n) ? Math.min(Math.max(n, 0), Number(input?.max ?? n)) : 0;
+  };
+  root?.addEventListener('input', () => {
+    const total = Math.round(value('patients') * 26 * (value('told') / 100) * 0.3 * value('fee'));
+    if (out) out.textContent = `₹${total.toLocaleString('en-IN')}`;
+  });
+</script>

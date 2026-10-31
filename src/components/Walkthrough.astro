@@ -7,8 +7,8 @@ import { visitSteps } from '../data/visit-steps';
     <span class="eyebrow" data-reveal>How it works</span>
     <h2 class="h2" data-reveal id="flow-h">One visit, seven steps, <span class="hl">zero paper.</span></h2>
     <p class="lead" data-reveal>
-      ownclinic follows the way your OPD already runs. Pick a step to see the problem it fixes, who does it and what
-      ownclinic does for them.
+      OwnClinic follows the way your OPD already runs. Pick a step to see the problem it fixes, who does it and what
+      OwnClinic does for them.
     </p>
     <div class="walk" data-tabs data-reveal>
       <div class="wlist" role="tablist" aria-orientation="vertical" aria-label="Steps of a visit">
@@ -39,7 +39,7 @@ import { visitSteps } from '../data/visit-steps';
             </div>
             <p class="wprob"><Icon name="alert" stroke={2.2} /><span><b>The problem today:</b> {s.problem}</span></p>
             <div>
-              <p class="label-caps">What ownclinic does</p>
+              <p class="label-caps">What OwnClinic does</p>
               <ul class="ticks">
                 {s.points.map((p) => <li class="tick"><Icon name="check" stroke={2.4} />{p}</li>)}
               </ul>

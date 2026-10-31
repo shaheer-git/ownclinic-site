@@ -18,30 +18,30 @@ type Token = { no: string; name: string; meta: string; flag?: Flag; on?: boolean
 
 const columns: { title: string; count: number; tokens: Token[] }[] = [
   { title: 'Booked', count: 9, tokens: [
-    { no: 'T-21', name: 'Lakshmi S.', meta: '58 F · 11:15 slot' },
-    { no: 'T-22', name: 'Rahul K.', meta: '34 M · 11:30 slot' },
+    { no: 'R-21', name: 'Nagaraj H.', meta: '58 F · 11:15 slot' },
+    { no: 'R-22', name: 'Rahul K.', meta: '34 M · 11:30 slot' },
   ] },
   { title: 'Arrived', count: 4, tokens: [
-    { no: 'T-18', name: 'Fathima N.', meta: '27 F · waiting 6 min' },
-    { no: 'T-19', name: 'Senthil V.', meta: '62 M · waiting 2 min' },
+    { no: 'R-18', name: 'Fathima N.', meta: '27 F · waiting 6 min' },
+    { no: 'R-19', name: 'Thomas J.', meta: '62 M · waiting 2 min' },
   ] },
   { title: 'Ready', count: 2, tokens: [
-    { no: 'T-16', name: 'Anand P.', meta: 'BP 168/102', flag: { text: 'Critical BP', tone: 'red' } },
-    { no: 'T-17', name: 'Kavya R.', meta: 'Temp 100.8 °F', flag: { text: 'Fever', tone: 'amb' } },
+    { no: 'R-16', name: 'Anand P.', meta: 'BP 168/102', flag: { text: 'Critical BP', tone: 'red' } },
+    { no: 'R-17', name: 'Kavya Shetty', meta: 'Temp 100.8 °F', flag: { text: 'Fever', tone: 'amb' } },
   ] },
   { title: 'In consult', count: 1, tokens: [
-    { no: 'T-15', name: 'Mohan D.', meta: 'Follow-up · 4 min', flag: { text: 'Vitals normal', tone: 'ok' }, on: true },
+    { no: 'R-15', name: 'Ramesh Gowda', meta: 'Follow-up · 4 min', flag: { text: 'Vitals normal', tone: 'ok' }, on: true },
   ] },
   { title: 'Done', count: 14, tokens: [
-    { no: 'T-14', name: 'Divya M.', meta: 'Rx sent on WhatsApp' },
-    { no: 'T-13', name: 'Imran A.', meta: 'Paid · UPI' },
+    { no: 'R-14', name: 'Divya Nair', meta: 'Rx sent on WhatsApp' },
+    { no: 'R-13', name: 'Imran A.', meta: 'Paid · UPI' },
   ] },
 ];
 ---
-<figure class="frame" data-hero role="img" aria-label="ownclinic queue board showing patients moving from booked to completed, with a critical blood pressure flagged in red">
+<figure class="frame" data-hero role="img" aria-label="OwnClinic queue board showing patients moving from booked to completed, with a critical blood pressure flagged in red">
   <div class="frame-bar" aria-hidden="true">
     <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-    <span class="small" style="margin-left:12px">app.ownclinic.in / queue</span>
+    <span class="small" style="margin-left:12px">OwnClinic / queue</span>
   </div>
   <div class="app" aria-hidden="true">
     <div class="side">
@@ -51,11 +51,11 @@ const columns: { title: string; count: number; tokens: Token[] }[] = [
     </div>
     <div class="board">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap">
-        <div><b style="font-size:18px">Today's queue</b><div class="small">Dr. Priya Raman · 34 tokens</div></div>
+        <div><b style="font-size:18px">Today's queue</b><div class="small">Dr. Ananya Rao · 34 tokens</div></div>
         <div class="row" style="gap:8px">
-          <span class="badge b-mint">Dr. Priya</span>
-          <span class="badge b-grey">Dr. Arjun</span>
-          <span class="badge b-grey">Dr. Meena</span>
+          <span class="badge b-mint">Dr. Ananya</span>
+          <span class="badge b-grey">Dr. Farhan</span>
+          <span class="badge b-grey">Dr. Sneha</span>
         </div>
       </div>
       <div class="cols">

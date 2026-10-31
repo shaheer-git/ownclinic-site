@@ -1,0 +1,65 @@
+---
+import { ready } from '../config/business';
+
+// Decorative QR pattern for the sample slip: not a scannable code.
+const n = 21;
+const finder = (x: number, y: number): boolean => {
+  const inBox = (ox: number, oy: number) => x >= ox && x < ox + 7 && y >= oy && y < oy + 7;
+  const ring = (ox: number, oy: number) => {
+    const dx = x - ox, dy = y - oy;
+    return dx === 0 || dx === 6 || dy === 0 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4);
+  };
+  if (inBox(0, 0)) return ring(0, 0);
+  if (inBox(n - 7, 0)) return ring(n - 7, 0);
+  if (inBox(0, n - 7)) return ring(0, n - 7);
+  return (x * 7 + y * 13 + (x * y) % 5) % 3 === 0;
+};
+const cells: [number, number][] = [];
+for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (finder(x, y)) cells.push([x, y]);
+---
+<section class="sec sec-alt" id="track" aria-labelledby="track-h">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow" data-reveal>Patients track their turn</span>
+      <h2 class="h2" data-reveal id="track-h">No crowd at the door. <span class="hl">Patients wait where they like.</span></h2>
+      <p class="lead" data-reveal>Each patient gets a token on WhatsApp with a live link, or a printed slip with a QR code, and can see how long is left.</p>
+      {!ready.liveQueue && <p style="margin:14px 0 0" data-reveal><span class="badge b-soon">Coming soon</span></p>}
+    </div>
+    <div class="track-g">
+      <figure class="track-item" data-reveal>
+        <div class="phone" role="img" aria-label="WhatsApp message on a phone with token R-07 and a link to the live queue">
+          <div class="phone-top" aria-hidden="true">Sample Clinic</div>
+          <div class="wa phone-chat" aria-hidden="true">
+            <div class="msg">Hi Fathima, your token is <b>R-07</b> for Dr. Ananya Rao today. Track your turn here: <span class="fake-link">live queue link</span><div class="msg-t">10:02 AM ✓✓</div></div>
+          </div>
+        </div>
+        <figcaption>1. Token on WhatsApp</figcaption>
+      </figure>
+      <figure class="track-item" data-reveal>
+        <div class="live card" role="img" aria-label="Live queue page: you are number 3, about 12 minutes, now serving R-04">
+          <div aria-hidden="true">
+            <p class="label-caps" style="margin:0">Token R-07</p>
+            <p class="live-pos">You are #3</p>
+            <p class="live-eta">about 12 min</p>
+            <p class="live-now">Now serving R-04</p>
+          </div>
+        </div>
+        <figcaption>2. Live queue page</figcaption>
+      </figure>
+      <figure class="track-item" data-reveal>
+        <div class="slip" role="img" aria-label="Printed 80 mm token slip for token R-07 with a sample QR code">
+          <div aria-hidden="true">
+            <b style="font-size:14px">Sample Clinic</b>
+            <div class="slip-no">R-07</div>
+            <div>Dr. Ananya Rao</div>
+            <svg viewBox={`0 0 ${n} ${n}`} width="104" height="104" style="margin:10px auto" shape-rendering="crispEdges">
+              {cells.map(([x, y]) => <rect x={x} y={y} width="1" height="1" fill="currentColor" />)}
+            </svg>
+            <div>Scan to track your turn</div>
+          </div>
+        </div>
+        <figcaption>3. Printed 80 mm slip</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

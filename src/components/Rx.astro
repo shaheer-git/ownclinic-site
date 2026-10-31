@@ -1,0 +1,32 @@
+---
+import { rxKn } from '../i18n/kn';
+import { ready } from '../config/business';
+
+// Sample prescription, in English or Kannada. Generic drug names stay in English capitals on both.
+interface Props { kannada?: boolean }
+const { kannada = false } = Astro.props;
+const t = kannada
+  ? { ...rxKn, label: 'Sample prescription in Kannada' }
+  : { title: 'Sample prescription in English', diagnosis: 'Diagnosis: Essential hypertension (I10)', medicine: 'Medicine', dose: 'Dose', duration: 'Duration', days30: '30 days', days14: '14 days', advice: 'Before food · Low-salt diet, walk 30 min daily', followUp: 'Follow-up: 27 Nov', signed: 'Signed · locked', label: 'Sample prescription in English' };
+const meds = [
+  ['AMLODIPINE', '5 mg', '1-0-0', t.days30],
+  ['TELMISARTAN', '40 mg', '0-0-1', t.days30],
+  ['PANTOPRAZOLE', '40 mg', '1-0-0', t.days14],
+];
+---
+<figure class="rx" style="margin:0" role="img" aria-label={`${t.label} for hypertension with three medicines and a follow-up date`}>
+  <div aria-hidden="true" lang={kannada ? 'kn' : undefined}>
+    <div class="rx-h">
+      <div><b style="font-size:15px;color:var(--deep)">Dr. Ananya Rao, MBBS, MD</b><div class="small">Reg. No. 00000 (sample)</div></div>
+      <div style="text-align:right"><b>Manjunath Gowda</b><div class="small">52 M · 28 Oct 2026</div></div>
+    </div>
+    <div class="small" style="margin-bottom:8px;color:var(--fg);font-weight:600">{t.diagnosis}</div>
+    <div class="rx-line head"><span>{t.medicine}</span><span>{t.dose}</span><span>{t.duration}</span></div>
+    {meds.map(([name, mg, dose, days]) => <div class="rx-line"><span><b>{name}</b> {mg}</span><span>{dose}</span><span>{days}</span></div>)}
+    <div class="small" style="margin-top:10px">{t.advice}</div>
+    <div class="rx-foot">
+      <span class="badge b-mint">{t.followUp}</span>
+      {kannada && !ready.kannada ? <span class="badge b-soon" lang="en">Coming soon</span> : <span class="badge b-live">{t.signed}</span>}
+    </div>
+  </div>
+</figure>

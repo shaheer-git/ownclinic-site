@@ -11,12 +11,12 @@ import { without, withUs } from '../data/content';
     </div>
     <div class="g2" style="margin-top:48px">
       <div class="card ba" data-reveal>
-        <h3><span class="ico ico-sm ico-bad"><Icon name="x" stroke={2.6} /></span>Without ownclinic</h3>
+        <h3><span class="ico ico-sm ico-bad"><Icon name="x" stroke={2.6} /></span>Without OwnClinic</h3>
         <ul>{without.map((r) => <li><b>{r.title}</b><span>{r.text}</span></li>)}</ul>
         <p class="ba-foot bad">Lost patients. Lost revenue. Tired staff.</p>
       </div>
       <div class="card ba good" data-reveal>
-        <h3><span class="ico ico-sm"><Icon name="check" stroke={2.6} /></span>With ownclinic</h3>
+        <h3><span class="ico ico-sm"><Icon name="check" stroke={2.6} /></span>With OwnClinic</h3>
         <ul>{withUs.map((r) => <li><b>{r.title}</b><span>{r.text}</span></li>)}</ul>
         <p class="ba-foot good">Patients return. Every rupee is counted. Staff go home on time.</p>
       </div>
