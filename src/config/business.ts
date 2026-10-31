@@ -45,7 +45,7 @@ export const demoHref = business.whatsapp
 // "Log in": the app, or the contact page until the app URL is set.
 export const loginHref = business.appUrl || '/contact/';
 
-// Sentence used wherever the languages are listed.
+// Languages for what patients see and hear. The website itself is English only.
 export const languages = ready.kannada
   ? 'English, Kannada, Tamil and Hindi'
   : 'English, Tamil and Hindi, with Kannada coming soon';

@@ -14,14 +14,10 @@ import { demoHref, loginHref } from '../config/business';
       {nav.map((item) => <a href={item.href}>{item.label}</a>)}
     </nav>
     <div class="hdr-cta">
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" aria-pressed="true">English</button>
-        <button type="button" data-lang="kn" lang="kn" aria-pressed="false">ಕನ್ನಡ</button>
-      </div>
       <a href={loginHref} class="login">Log in</a>
       <a href={demoHref} class="btn btn-p btn-hdr" data-track="demo">
-        <span class="long" data-i18n="cta.demo">Book a free demo</span>
-        <span class="short" data-i18n="cta.demoShort">Demo</span>
+        <span class="long">Book a free demo</span>
+        <span class="short">Demo</span>
       </a>
     </div>
   </div>
