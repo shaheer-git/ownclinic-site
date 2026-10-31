@@ -1,6 +1,6 @@
 # ownclinic-site
 
-The marketing site for **OwnClinic**, clinic management software made in Bangalore. It is a static site hosted on Netlify (for Netlify Forms), kept separate from the app repository.
+The marketing site for **OwnClinic**, clinic management software made in Bangalore. It is a static site, kept separate from the app repository.
 
 ## Stack
 
@@ -49,7 +49,7 @@ Everything lives in `src/config/business.ts`. An empty value hides that item, an
 - Confirm the plan limits in `src/data/pricing.ts`; they are proposed values.
 - Have a native speaker review `src/i18n/kn.ts`.
 - Have a lawyer review the legal pages, then remove the draft label (`draft={false}` in each page).
-- Enable form detection in Netlify. Forms only work on a Netlify deploy.
+- Demo booking needs the WhatsApp number: the form opens WhatsApp with the details filled in, and nothing is stored on the site.
 
 ## Content rules
 

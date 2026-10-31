@@ -7,7 +7,7 @@ export default defineConfig({
   ...(business.domain && { site: business.domain }),
   trailingSlash: 'ignore',
   integrations: [
-    ...(business.domain ? [sitemap({ filter: (page) => !page.includes('/thank-you') })] : []),
+    ...(business.domain ? [sitemap()] : []),
     {
       name: 'config-check',
       hooks: {
