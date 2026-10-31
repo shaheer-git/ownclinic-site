@@ -1,24 +1,31 @@
 ---
 import Icon from './Icon.astro';
-import { roadmap } from '../data/content';
+import { firstRelease, platform } from '../data/content';
 ---
 <section class="sec" id="roadmap" aria-labelledby="roadmap-h">
   <div class="wrap">
     <div class="center">
-      <span class="eyebrow" data-reveal>Roadmap</span>
-      <h2 class="h2" data-reveal id="roadmap-h">Starts with your OPD. <span class="hl">Grows with your clinic.</span></h2>
-      <p class="lead" data-reveal>
-        The first release is for General Medicine clinics. These modules follow, on the same system, with no data migration.
-      </p>
+      <span class="eyebrow" data-reveal>The full platform</span>
+      <h2 class="h2" data-reveal id="roadmap-h">One platform, <span class="hl">from first visit to connected care.</span></h2>
+      <p class="lead" data-reveal>Start with your OPD today. Every new module joins the same system, with no data migration.</p>
     </div>
-    <div class="g3" style="margin-top:48px">
-      {roadmap.map((r) => (
-        <div class="card lift rm" data-reveal>
-          <div class="rm-top"><div class="ico"><Icon name={r.icon} /></div><span class="badge b-soon">Coming soon</span></div>
-          <h3>{r.title}</h3>
-          <p>{r.text}</p>
+    <div class="card first-rel" data-reveal>
+      <h3><span class="badge b-live">Available first</span> Core OPD for General Medicine</h3>
+      <ul>{firstRelease.map((f) => <li><Icon name="check" stroke={2.4} />{f}</li>)}</ul>
+    </div>
+    {platform.map((g) => (
+      <div class="plat-group">
+        <h3 data-reveal>{g.title}</h3>
+        <div class="g3">
+          {g.items.map((r) => (
+            <div class="card lift rm" data-reveal>
+              <div class="rm-top"><div class="ico"><Icon name={r.icon} /></div><span class="badge b-soon">Coming soon</span></div>
+              <h4>{r.title}</h4>
+              <p>{r.text}</p>
+            </div>
+          ))}
         </div>
-      ))}
-    </div>
+      </div>
+    ))}
   </div>
 </section>

@@ -36,7 +36,7 @@ Requires Node.js 22.23.4 or later.
 | `src/components/` | One component per section, plus `Icon` and `BrandMark` |
 | `src/config/business.ts` | Business details and feature-ready switches |
 | `src/data/` | Page copy: `site.ts`, `content.ts`, `pricing.ts`, `visit-steps.ts`, `roles.ts` |
-| `src/i18n/kn.ts` | Kannada strings for native-speaker review |
+| `src/i18n/kn.ts` | Kannada sample prescription for native-speaker review (the site itself is English only) |
 | `src/styles/global.css` | Brand tokens and component styles |
 | `public/favicon.svg` | Favicon, copied from the app repo |
 

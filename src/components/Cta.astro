@@ -5,10 +5,10 @@ import { business, demoHref, telHref } from '../config/business';
 <section class="wrap" id="demo" aria-labelledby="demo-h">
   <div class="cta" data-reveal>
     <div>
-      <h2 id="demo-h" data-i18n="cta.title">See OwnClinic run your OPD.</h2>
+      <h2 id="demo-h">See OwnClinic run your OPD.</h2>
       <p>Book a free 20-minute demo. We'll walk through a full visit, from token to follow-up, using your clinic's own workflow.</p>
       <div class="cta-btns">
-        {business.whatsapp && <a href={demoHref} class="btn btn-m btn-lg" data-track="demo"><span data-i18n="cta.whatsapp">Book a free demo on WhatsApp</span></a>}
+        {business.whatsapp && <a href={demoHref} class="btn btn-m btn-lg" data-track="demo"><span>Book a free demo on WhatsApp</span></a>}
         {telHref && <a href={telHref} class="btn btn-o btn-lg">Call {business.phone}</a>}
       </div>
     </div>

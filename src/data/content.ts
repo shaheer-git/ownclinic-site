@@ -47,14 +47,42 @@ export const privacy = [
   { icon: 'shield', title: 'Your clinic owns the data', text: 'Patient data belongs to your clinic. It is never sold or shared for advertising.' },
 ] satisfies { icon: IconName; title: string; text: string }[];
 
-export const roadmap = [
-  ...(ready.kannada ? [] : [{ icon: 'message' as const, title: 'Kannada pack', text: 'Prescriptions, patient messages and waiting-room labels in Kannada.' }]),
-  { icon: 'wifi-off', title: 'Works offline', text: 'Keep registering, queuing and prescribing when the internet drops. Everything syncs when it’s back.' },
-  { icon: 'pill', title: 'Pharmacy and stock', text: 'Dispense from the prescription, track batches and expiry, and get low-stock alerts.' },
-  { icon: 'grid', title: 'Paediatrics pack', text: 'Child-specific templates, growth charts and weight-based dosing for paediatric clinics.' },
-  { icon: 'id-card', title: 'ABHA and ABDM', text: 'Verify ABHA numbers and share health records through India’s national digital health network.' },
-  { icon: 'sparkles', title: 'AI notes', text: 'Drafts notes and summaries to save typing. The doctor reviews and signs everything before it reaches a patient.' },
-] satisfies { icon: IconName; title: string; text: string }[];
+export const firstRelease = [
+  'Registration and patient records',
+  'Tokens, live queue and waiting-room TV',
+  'Appointments',
+  'Vitals with critical alerts',
+  'Consultation and prescriptions',
+  'GST billing and payments',
+  'WhatsApp and SMS messages',
+  'Owner dashboard, roles and audit log',
+];
+
+type PlatformItem = { icon: IconName; title: string; text: string };
+
+// Everything after the first release, across all later phases.
+export const platform: { title: string; items: PlatformItem[] }[] = [
+  { title: 'AI and voice', items: [
+    { icon: 'mic', title: 'Voice to prescription', text: 'Dictate the consultation and get a draft prescription. The doctor reviews and signs it.' },
+    { icon: 'volume', title: 'Audio prescription for patients', text: 'A voice note on WhatsApp explains the signed prescription in the patient’s language.' },
+    { icon: 'sparkles', title: 'AI notes', text: 'Drafts notes and summaries to save typing. The doctor reviews and signs everything.' },
+  ] },
+  { title: 'For patients', items: [
+    ...(ready.kannada ? [] : [{ icon: 'message' as const, title: 'Kannada pack', text: 'Prescriptions, patient messages and waiting-room labels in Kannada.' }]),
+    { icon: 'phone', title: 'Patient app', text: 'Patients book, see their prescriptions and bills, and get reminders in one app.' },
+    { icon: 'video', title: 'Teleconsultation', text: 'Video visits for follow-ups, with the prescription sent the same way as an in-clinic visit.' },
+  ] },
+  { title: 'For the clinic', items: [
+    { icon: 'wifi-off', title: 'Works offline', text: 'Keep registering, queuing and prescribing when the internet drops. Everything syncs when it’s back.' },
+    { icon: 'pill', title: 'Pharmacy and stock', text: 'Dispense from the prescription, track batches and expiry, and get low-stock alerts.' },
+    { icon: 'flask', title: 'Lab orders and reports', text: 'Order tests from the consultation and see results in the patient’s timeline.' },
+    { icon: 'grid', title: 'Specialty packs', text: 'Paediatrics first, then more specialties with their own templates and forms, for polyclinics.' },
+  ] },
+  { title: 'Connected care', items: [
+    { icon: 'id-card', title: 'ABHA and ABDM', text: 'Verify ABHA numbers and share health records through India’s national digital health network.' },
+    { icon: 'link', title: 'Connects with hospitals and labs', text: 'Exchange records in the FHIR R4 healthcare standard with hospitals, labs and insurers.' },
+  ] },
+];
 
 export const pilotPerks = [
   'Set-up of your doctors, tariffs, templates and letterhead with you',
@@ -97,7 +125,7 @@ export const faqGroups: FaqGroup[] = [
     id: 'daily',
     title: 'Using it every day',
     items: [
-      { q: 'Which languages does it support?', a: `The waiting-room TV, prescription instructions and patient messages work in ${languages}.` },
+      { q: 'Which languages can patients use?', a: `Prescription instructions, WhatsApp messages and the waiting-room TV are for patients, so they work in ${languages}. Each patient’s language is saved on their record. Staff screens are in English.` },
       { q: 'Does it work for a clinic with several doctors or branches?', a: 'Yes. Each doctor has their own queue tab and appointment column, and owners can switch between branches after one sign-in.' },
       { q: 'What happens if the internet goes down?', a: 'The first release needs an internet connection. An offline mode that keeps the front desk and consultation working, and syncs when the connection is back, is on the roadmap.' },
       { q: 'What does a printed prescription include?', a: 'Your letterhead, the doctor’s name and registration number, the diagnosis, medicines with generic names in capitals, dose, frequency and duration, instructions in the patient’s language, and the follow-up date. It prints on A4, A5 or 80 mm thermal paper, or goes to the patient as a PDF on WhatsApp.' },
@@ -113,7 +141,7 @@ export const faqGroups: FaqGroup[] = [
       { q: 'Which payment methods can we take?', a: 'Cash, UPI QR, card, or a Razorpay payment link sent to the patient. Part payments are allowed and outstanding dues are tracked per patient. The day-end report and an Excel export are ready for your accountant.' },
       { q: 'Can staff give discounts?', a: 'Yes, with a reason recorded on the bill. A discount above 10% needs the owner’s approval.' },
       { q: 'How do WhatsApp messages reach patients?', a: 'OwnClinic sends appointment confirmations, a reminder 24 hours before, prescriptions and receipts from approved message templates in the patient’s language. If a WhatsApp message fails, an SMS is sent instead, and both appear in the message log with their delivery status.' },
-      { q: 'Do patients need to install an app?', a: 'No. Patients receive everything on WhatsApp or SMS.' },
+      { q: 'Do patients need to install an app?', a: 'No. Patients receive everything on WhatsApp or SMS. An optional patient app is on the roadmap.' },
     ],
   },
   {
@@ -129,13 +157,22 @@ export const faqGroups: FaqGroup[] = [
     ],
   },
   {
+    id: 'ai',
+    title: 'AI and audio',
+    items: [
+      { q: 'Does OwnClinic use AI?', a: 'The first release has no AI. Voice to prescription, audio prescriptions and AI notes are coming soon.' },
+      { q: 'What is an audio prescription?', a: 'After the doctor signs, the patient gets a WhatsApp voice note that explains each medicine, the dose and the advice in their own language. It helps patients who find a written prescription hard to read.' },
+      { q: 'How does voice to prescription work?', a: 'The doctor dictates during the consultation, and AI turns it into a draft with diagnosis, medicines, dose and advice. The doctor edits it and signs.' },
+      { q: 'Can AI send anything to a patient by itself?', a: 'No. Nothing from AI reaches a patient without the doctor’s review and signature.' },
+    ],
+  },
+  {
     id: 'pricing',
     title: 'Pricing and roadmap',
     items: [
       { q: 'How much does it cost?', a: 'Free Queue is ₹0. Starter is ₹599 a month, Pro ₹1,199 and Clinic Plus ₹2,499, plus 18% GST. Paying yearly gives you 2 months free. There is no commission on bookings.' },
       { q: 'How do WhatsApp credits work?', a: 'Each plan includes WhatsApp credits. Top-ups cost ₹0.25 per message, and the Messages screen shows your balance and every message sent.' },
       { q: 'Can I use my ABHA number workflow?', a: 'You can record a patient’s ABHA number today. ABHA verification and record sharing through ABDM are on the roadmap.' },
-      { q: 'Will there be AI features?', a: 'The first release has no AI. AI notes are on the roadmap, and the doctor reviews and signs everything before it reaches a patient.' },
       { q: 'What is the pilot programme?', a: 'A pilot is running in Bangalore from December 2026 with a small group of General Medicine clinics. Pilot clinics get set-up and training, a direct line to the product team, and early access to new modules. The first 30 clinics get 40% off the yearly plan for life.' },
     ],
   },

@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import { faqGroups } from '../data/content';
 import { demoHref } from '../config/business';
 
-// FAQPage structured data for search results.
+// FAQPage structured data covers every topic, even the ones hidden by the filter.
 const answered = faqGroups.flatMap((g) => g.items);
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -20,23 +20,34 @@ const jsonLd = {
     <div class="center">
       <span class="eyebrow" data-reveal>FAQ</span>
       <h2 class="h2" data-reveal id="faq-h">Questions clinics ask us</h2>
-      <p class="lead" data-reveal>Everything owners, doctors and front-desk staff usually ask before they switch from paper.</p>
+      <p class="lead" data-reveal>Pick a topic to see its questions.</p>
     </div>
-    <nav class="faq-topics" aria-label="FAQ topics" data-reveal>
-      {faqGroups.map((g) => <a href={`#faq-${g.id}`}>{g.title}</a>)}
-    </nav>
-    <div class="faq">
-      {faqGroups.map((g, gi) => (
-        <div class="faq-group" id={`faq-${g.id}`}>
-          <h3 data-reveal>{g.title}</h3>
-          {g.items.map((f, i) => (
-            <details data-reveal open={gi === 0 && i === 0}>
-              <summary>{f.q}<Icon name="plus" stroke={2.4} /></summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
-        </div>
-      ))}
+    <div data-tabs data-reveal>
+      <div class="faq-topics" role="tablist" aria-label="FAQ topics">
+        {faqGroups.map((g, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`faq-tab-${g.id}`}
+            aria-controls={`faq-${g.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+          >{g.title}</button>
+        ))}
+      </div>
+      <div class="faq">
+        {faqGroups.map((g) => (
+          <div class="faq-group" role="tabpanel" id={`faq-${g.id}`} aria-labelledby={`faq-tab-${g.id}`}>
+            <h3 class="sr-only">{g.title}</h3>
+            {g.items.map((f, i) => (
+              <details open={i === 0}>
+                <summary>{f.q}<Icon name="plus" stroke={2.4} /></summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        ))}
+      </div>
     </div>
     <p class="small center" style="margin:32px 0 0">
       Still have a question? <a href={demoHref} data-track="demo">Book a demo</a> and ask us.
@@ -44,3 +55,7 @@ const jsonLd = {
   </div>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </section>
+
+<script>
+  import '../scripts/tabs';
+</script>

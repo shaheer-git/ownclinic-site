@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+
+// AI and voice features are later-phase work: always labelled Coming soon until they ship.
+// Rule: AI output never reaches a patient without the doctor's review and signature.
+const bars = [30, 62, 44, 80, 55, 92, 38, 70, 48, 86, 34, 66, 52, 76, 40, 60, 28, 50];
+const patientLangs = ['English', 'ಕನ್ನಡ', 'தமிழ்', 'हिन्दी', 'తెలుగు', 'മലയാളം'];
+---
+<section class="sec sec-alt" id="ai" aria-labelledby="ai-h">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow" data-reveal>Audio prescription and AI</span>
+      <h2 class="h2" data-reveal id="ai-h">Speak the prescription. <span class="hl">Patients hear it in their language.</span></h2>
+      <p class="lead" data-reveal>The doctor talks, AI drafts, the doctor signs. The patient gets clear instructions they can read or listen to in the language they understand.</p>
+      <p style="margin:14px 0 0" data-reveal><span class="badge b-soon">Coming soon</span></p>
+    </div>
+    <div class="ai-g">
+      <article class="card ai-card" data-reveal>
+        <div class="ico"><Icon name="mic" /></div>
+        <h3>Voice to prescription</h3>
+        <p>Dictate during the consultation. AI turns it into a structured draft with diagnosis, medicines, dose and advice.</p>
+        <figure class="ai-mock" role="img" aria-label="Doctor's spoken note turned into a draft prescription waiting for the doctor's review">
+          <div aria-hidden="true">
+            <p class="ai-said">"BP is high. Start amlodipine 5 mg once in the morning for 30 days. Review in a month."</p>
+            <div class="ai-draft">
+              <b>AI draft</b>
+              <div>Essential hypertension (I10)</div>
+              <div><b>AMLODIPINE</b> 5 mg · 1-0-0 · 30 days</div>
+              <div>Follow-up in 1 month</div>
+            </div>
+            <span class="badge b-soon">Needs doctor's review and signature</span>
+          </div>
+        </figure>
+      </article>
+      <article class="card ai-card" data-reveal>
+        <div class="ico"><Icon name="volume" /></div>
+        <h3>Audio prescription for patients</h3>
+        <p>After the doctor signs, the patient gets a voice note on WhatsApp explaining each medicine in their own language. It helps patients who find a written prescription hard to read.</p>
+        <figure class="ai-mock wa-audio" role="img" aria-label="WhatsApp voice note explaining the prescription, available in several patient languages">
+          <div aria-hidden="true">
+            <div class="msg">
+              <b>Sample Clinic</b>
+              <div class="audio-row"><span class="audio-play"></span><span class="wave">{bars.map((h) => <i style={`height:${h}%`}></i>)}</span><span class="small">0:42</span></div>
+              <div class="msg-t">Your prescription, explained · 10:47 AM</div>
+            </div>
+            <div class="lang-chips">{patientLangs.map((l) => <span class="badge b-mint">{l}</span>)}</div>
+          </div>
+        </figure>
+      </article>
+    </div>
+    <div class="ai-more" data-reveal>
+      <div><Icon name="sparkles" /><b>AI notes</b><span>Visit summaries drafted for the doctor to edit.</span></div>
+      <div><Icon name="file-check" /><b>Safety checks</b><span>Allergy and drug alerts while prescribing.</span></div>
+      <div><Icon name="users" /><b>History summary</b><span>The patient's past visits in a few lines.</span></div>
+      <div><Icon name="shield" /><b>Doctor stays in charge</b><span>Nothing from AI reaches a patient unsigned.</span></div>
+    </div>
+  </div>
+</section>
