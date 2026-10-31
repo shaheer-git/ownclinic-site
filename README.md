@@ -57,3 +57,4 @@ Everything lives in `src/config/business.ts`. An empty value hides that item, an
 - Features that are not in the first release are labelled "Coming soon".
 - No invented customer counts, ratings or testimonials. Hero numbers are target times.
 - Mockup names and numbers are sample data, never real patients.
+- Don't state as live anything that needs `ready` switched on. Check GST rates and WhatsApp costs when they change.

@@ -1,0 +1,33 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+import { demoHref } from '../config/business';
+
+// Answers the two biggest adoption fears: "who will set this up?" and "will it disrupt my OPD?"
+const steps: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'clinic', title: 'We visit your clinic', text: 'Within 24 hours in Bangalore. We see how your OPD runs before we change anything.' },
+  { icon: 'file', title: 'We bring your data over', text: 'We import your patient list from Excel or CSV, and set up your doctors, tariffs and letterhead.' },
+  { icon: 'users', title: 'We train your team', text: 'Hands-on, role by role. You don’t need an IT person or a server.' },
+  { icon: 'zap', title: 'Go live one step at a time', text: 'Start with tokens and the queue. Add prescriptions and billing when your doctors are ready.' },
+];
+---
+<section class="sec" id="start" aria-labelledby="start-h">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow" data-reveal>Getting started</span>
+      <h2 class="h2" data-reveal id="start-h">Switch without <span class="hl">stopping your OPD</span></h2>
+      <p class="lead" data-reveal>Most clinics worry about the change, not the software. So we do the set-up with you.</p>
+    </div>
+    <ol class="g4 start-g">
+      {steps.map((s, i) => (
+        <li class="card rm" data-reveal>
+          <div class="rm-top"><div class="ico"><Icon name={s.icon} /></div><span class="start-n">{i + 1}</span></div>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="center" style="margin:28px 0 0" data-reveal>
+      <a href={demoHref} class="btn btn-p" data-track="demo">Book a free demo</a>
+    </p>
+  </div>
+</section>

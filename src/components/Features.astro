@@ -5,16 +5,24 @@ import Rx from './Rx.astro';
 // Each feature: the problem it removes (copy), the outcome, and an illustrative mockup.
 // Mockup names, numbers and the clinic name are sample data.
 const check = 'check' as const;
+const featureTabs = ["Front desk","Live queue","Prescriptions","Billing","WhatsApp","Owner dashboard"];
 ---
 <section class="sec sec-alt" id="features" aria-labelledby="features-h">
   <div class="wrap">
     <div class="center">
       <span class="eyebrow" data-reveal>Features</span>
-      <h2 class="h2" data-reveal id="features-h">Everything your OPD needs. <span class="hl">Nothing it doesn't.</span></h2>
-      <p class="lead" data-reveal>Each module solves a specific daily problem. Here is what it does and how it helps.</p>
+      <h2 class="h2" data-reveal id="features-h">Built for the daily OPD, <span class="hl">one job at a time.</span></h2>
+      <p class="lead" data-reveal>Pick a part of your clinic to see what changes.</p>
     </div>
+    <div data-tabs data-reveal>
+      <div class="faq-topics feat-tabs" role="tablist" aria-label="Features">
+        {featureTabs.map((l, i) => (
+          <button type="button" role="tab" id={`feat-tab-${i + 1}`} aria-controls={`feat-panel-${i + 1}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{l}</button>
+        ))}
+      </div>
 
-    <article class="feat" data-reveal>
+
+    <article class="feat" role="tabpanel" id="feat-panel-1" aria-labelledby="feat-tab-1">
       <div>
         <span class="fnum">01 · Front desk and patient records</span>
         <h3>Find any patient in seconds. Register a new one in under 30.</h3>
@@ -44,7 +52,7 @@ const check = 'check' as const;
       </figure>
     </article>
 
-    <article class="feat" data-reveal>
+    <article class="feat" role="tabpanel" id="feat-panel-2" aria-labelledby="feat-tab-2">
       <figure class="tv mock-first" style="margin:0" role="img" aria-label="Waiting-room TV showing the token now being served and the next three for two doctors, with multi-language labels">
         <div aria-hidden="true">
           <div class="row" style="justify-content:space-between"><b style="font-size:16px">Now serving · இப்போது · अभी</b><span style="font-size:13px;color:var(--on-dark)">10:42 AM</span></div>
@@ -68,7 +76,7 @@ const check = 'check' as const;
       </div>
     </article>
 
-    <article class="feat feat-full" data-reveal>
+    <article class="feat feat-full" role="tabpanel" id="feat-panel-3" aria-labelledby="feat-tab-3">
       <div>
         <span class="fnum">03 · Consultation and prescriptions in the patient's language</span>
         <h3>A ready-to-sign prescription in under a minute.</h3>
@@ -84,7 +92,7 @@ const check = 'check' as const;
       <div class="rx-pair"><Rx /><Rx kannada /></div>
     </article>
 
-    <article class="feat" data-reveal>
+    <article class="feat" role="tabpanel" id="feat-panel-4" aria-labelledby="feat-tab-4">
       <figure class="card mock mock-first" style="margin:0" role="img" aria-label="Bill with GST-exempt consultation and ECG lines, a taxable medicine line with CGST and SGST, and payment options with UPI selected">
         <div aria-hidden="true">
           <div class="row" style="justify-content:space-between;flex-wrap:wrap"><b style="font-size:16px">Bill #OC-2026-04812</b><span class="badge b-mint">Auto-created on sign</span></div>
@@ -92,8 +100,8 @@ const check = 'check' as const;
             <div class="bill-l"><span>Consultation · SAC 9993 <span class="small">(GST exempt)</span></span><b>₹400.00</b></div>
             <div class="bill-l"><span>ECG · SAC 9993</span><b>₹250.00</b></div>
             <div class="bill-l"><span>Dispensed medicine · HSN 3004</span><b>₹180.00</b></div>
-            <div class="bill-l"><span class="small">CGST 6% + SGST 6% on HSN line</span><span>₹21.60</span></div>
-            <div class="bill-l total"><b>Total</b><b style="color:var(--deep)">₹851.60</b></div>
+            <div class="bill-l"><span class="small">CGST 2.5% + SGST 2.5% on HSN line</span><span>₹9.00</span></div>
+            <div class="bill-l total"><b>Total</b><b style="color:var(--deep)">₹839.00</b></div>
           </div>
           <div class="pay"><div>Cash</div><div class="on">UPI QR</div><div>Card</div><div>Pay link</div></div>
         </div>
@@ -112,7 +120,7 @@ const check = 'check' as const;
       </div>
     </article>
 
-    <article class="feat" data-reveal>
+    <article class="feat" role="tabpanel" id="feat-panel-5" aria-labelledby="feat-tab-5">
       <div>
         <span class="fnum">05 · WhatsApp and SMS</span>
         <h3>Patients hear from you on the app they already use.</h3>
@@ -128,12 +136,12 @@ const check = 'check' as const;
         <div aria-hidden="true" style="display:flex;flex-direction:column;gap:10px">
           <div class="msg"><b>Sample Clinic</b><br />Hi Manjunath, a reminder of your follow-up with Dr. Ananya Rao tomorrow, 27 Nov, at 10:30 AM. Reply 1 to confirm.<div class="msg-t">9:00 AM ✓✓</div></div>
           <div class="msg">Your prescription from today's visit is attached.<div class="attach">Prescription_28Oct.pdf · 1 page</div><div class="msg-t">10:46 AM ✓✓</div></div>
-          <div class="msg">Payment of ₹851.60 received by UPI. Thank you!<div class="msg-t">10:49 AM ✓✓</div></div>
+          <div class="msg">Payment of ₹839.00 received by UPI. Thank you!<div class="msg-t">10:49 AM ✓✓</div></div>
         </div>
       </figure>
     </article>
 
-    <article class="feat" data-reveal>
+    <article class="feat" role="tabpanel" id="feat-panel-6" aria-labelledby="feat-tab-6">
       <figure class="card mock mock-first" style="margin:0" role="img" aria-label="Owner dashboard with patients seen, revenue, dues pending, average time to prescription and a chart of arrivals by hour peaking late morning">
         <div aria-hidden="true">
           <div class="row" style="justify-content:space-between"><b style="font-size:16px">Sample data · Main branch</b><span class="small">Updated just now</span></div>
@@ -160,8 +168,13 @@ const check = 'check' as const;
           <li class="tick"><Icon name={check} stroke={2.4} />Your letterhead, tariffs and Rx templates in settings</li>
           <li class="tick"><Icon name={check} stroke={2.4} />Follow-ups due and doctors on duty at a glance</li>
         </ul>
-        <p class="outcome"><Icon name="zap" stroke={2.2} />Run one clinic or five from your phone.</p>
+        <p class="outcome"><Icon name="zap" stroke={2.2} />See every branch from one sign-in.</p>
       </div>
     </article>
+    </div>
   </div>
 </section>
+
+<script>
+  import '../scripts/tabs';
+</script>

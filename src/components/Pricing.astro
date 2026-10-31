@@ -25,6 +25,8 @@ import { demoHref } from '../config/business';
             <span class="per" data-per data-free={p.monthly === 0 ? 'true' : undefined}>{p.monthly === 0 ? '' : '/month'}</span>
           </p>
           {p.monthly > 0 ? <p class="small" style="margin:0">+ 18% GST</p> : <p class="small" style="margin:0">Free, no card needed</p>}
+          {p.monthly > 0 && <p class="small" style="margin:0">Yearly saves {rupees(p.monthly * 12 - p.yearly)}</p>}
+          <p class="plan-inc">{p.includes}</p>
           <ul class="ticks plan-list">
             <li class="tick"><Icon name="check" stroke={2.4} />{p.doctors}</li>
             <li class="tick"><Icon name="check" stroke={2.4} />{p.staff}</li>

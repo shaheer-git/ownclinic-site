@@ -4,19 +4,20 @@ import QueueMockup from './QueueMockup.astro';
 import { heroFacts } from '../data/content';
 import { demoHref, ready } from '../config/business';
 
-const langTick = 'Patient messages in their own language';
-const ticks = ['WhatsApp first, SMS backup', 'DPDP Act 2023 consent built in', langTick];
-const pending = [!ready.liveQueue && 'Patient tracking', !ready.kannada && 'Kannada prescriptions'].filter(Boolean).join(' and ');
+const ticks = ['WhatsApp first, SMS backup', 'No IT person or server needed', 'Start with tokens, add the rest when ready'];
+// The patient-tracking line appears only once those features are live.
+const sub = ready.liveQueue && ready.kannada
+  ? 'Token in 5 seconds, patients track their turn on WhatsApp, prescriptions in Kannada. Flat price, 0% commission, your data stays yours.'
+  : 'Clinic management software for Bangalore clinics: tokens, prescriptions, GST bills and WhatsApp reminders on one simple screen. Flat price, 0% commission, your data stays yours.';
 ---
 <section class="hero center" id="top">
   <div class="wrap">
     <span class="eyebrow"><Icon name="clinic" size={14} stroke={2.4} /><span>Made in Bangalore · we visit your clinic within 24 hours</span></span>
     <h1 class="h1"><span>Run your waiting room,</span> <span class="hl">not a paper register</span></h1>
-    <p class="lead hero-lead">Token in 5 seconds, patients track their turn on WhatsApp, prescriptions in Kannada. Flat price, 0% commission, your data stays yours.</p>
-    {pending && <p class="small" style="margin:10px 0 0">{pending} coming soon.</p>}
+    <p class="lead hero-lead">{sub}</p>
     <div class="hero-ctas">
       <a href={demoHref} class="btn btn-p" data-track="demo"><span>Book a free demo</span> <Icon name="arrow-right" stroke={2.4} /></a>
-      <a href="#flow" class="btn btn-s"><span>See how a visit works</span></a>
+      <a href="#pricing" class="btn btn-s"><span>See pricing</span></a>
     </div>
     <ul class="hero-ticks">
       {ticks.map((t) => <li class="tick"><Icon name="check-circle" stroke={2.4} />{t}</li>)}

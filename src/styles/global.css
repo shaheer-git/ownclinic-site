@@ -313,18 +313,6 @@
   .pilot .lead { font-size: 17px; }
   .pilot-r { background: var(--wash); display: flex; flex-direction: column; justify-content: center; }
 
-  /* compare */
-  .tbl-box { overflow-x: auto; margin-top: 44px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
-  .tbl { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 15px; }
-  .tbl th, .tbl td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--border); }
-  .tbl thead th { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted-label); background: var(--panel); }
-  .tbl thead th.us { background: var(--teal); color: #fff; }
-  .tbl td.us { background: #F0FBF7; font-weight: 700; color: var(--deep); }
-  .tbl tr:last-child th, .tbl tr:last-child td { border-bottom: 0; }
-  .tbl .yes { color: var(--success); font-weight: 700; }
-  .tbl .no { color: var(--danger); font-weight: 600; }
-  .tbl .mid { color: var(--warning); font-weight: 600; }
-
   /* faq */
   .faq { max-width: 860px; margin: 44px auto 0; display: flex; flex-direction: column; gap: 12px; }
   .faq details { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 0 22px; }
@@ -394,6 +382,16 @@
   .plat-group { margin-top: 32px; }
   .plat-group > h3 { margin: 0 0 12px; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
   .rm h4 { margin: 0; font-size: 17px; font-weight: 700; }
+
+  /* features tabs, plans, get started */
+  .feat-tabs { margin-top: 32px; }
+  .feat { border-top: 0; padding: 40px 0 0; }
+  .feat[hidden] { display: none; }
+  .plan-inc { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--wash); color: var(--deep); font-size: 14px; font-weight: 600; }
+  .start-g { list-style: none; padding: 0; margin: 44px 0 0; }
+  .start-g h3 { margin: 0; font-size: 17px; font-weight: 700; }
+  .start-n { font-size: 28px; font-weight: 800; color: var(--muted-label); line-height: 1; }
+  .calc-pay { margin: 14px 0 0; font-size: 15px; color: #fff; }
 
   /* track your turn */
   .track-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 48px; align-items: end; }

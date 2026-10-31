@@ -19,7 +19,7 @@ export const problemSteps = [
 export const costs = [
   { title: 'Missed follow-ups', text: 'Chronic patients (BP, diabetes, thyroid) lapse without a reminder.' },
   { title: 'Leaking revenue', text: 'Unrecorded procedures, unpaid dues and no day-end tally.' },
-  { title: 'Compliance risk', text: 'No consent record or access log for patient data under the DPDP Act.' },
+  { title: 'Compliance risk', text: 'No consent record or access log, with DPDP Act duties due in full by May 2027.' },
 ];
 
 export const without = [
@@ -91,17 +91,6 @@ export const pilotPerks = [
   'Early access to roadmap modules as they are ready',
 ];
 
-type Cell = { text: string; tone: 'yes' | 'no' | 'mid' };
-
-export const comparison: { need: string; paper: Cell; billing: Cell; us: string }[] = [
-  { need: 'Find a returning patient fast', paper: { text: 'Page by page', tone: 'no' }, billing: { text: 'Name search only', tone: 'mid' }, us: 'Mobile, name or UHID' },
-  { need: 'Live queue and waiting-room TV', paper: { text: 'No', tone: 'no' }, billing: { text: 'No', tone: 'no' }, us: 'Yes, in 3 languages' },
-  { need: 'Typed prescriptions with history', paper: { text: 'Handwritten', tone: 'no' }, billing: { text: 'No', tone: 'no' }, us: 'Templates, ICD-10, allergy check' },
-  { need: 'GST-ready bills and UPI', paper: { text: 'By hand', tone: 'no' }, billing: { text: 'Yes', tone: 'yes' }, us: 'Yes, created on sign' },
-  { need: 'WhatsApp reminders and Rx', paper: { text: 'No', tone: 'no' }, billing: { text: 'Sometimes, extra cost', tone: 'mid' }, us: 'Built in, SMS backup' },
-  { need: 'DPDP consent and audit log', paper: { text: 'No', tone: 'no' }, billing: { text: 'Rarely', tone: 'no' }, us: 'Built in' },
-  { need: 'Owner dashboard across branches', paper: { text: 'No', tone: 'no' }, billing: { text: 'Revenue only', tone: 'mid' }, us: 'Patients, revenue, dues, no-shows' },
-];
 
 // FAQ, grouped by topic. Answers describe the first release (Phase 1) unless they say "on the roadmap".
 // [Bracketed] answers need business details before launch.
@@ -114,6 +103,8 @@ export const faqGroups: FaqGroup[] = [
     title: 'Getting started',
     items: [
       { q: 'Which clinics is OwnClinic for?', a: 'Outpatient (OPD) clinics and polyclinics in India, from a single-doctor practice to a clinic with several doctors and branches. The first release is built for General Medicine; a paediatrics pack is on the roadmap.' },
+      { q: 'My doctors won’t type. Will this still work?', a: 'Yes. Start with tokens and the queue, and the doctor can keep writing on paper. When they’re ready, templates and repeat prescriptions keep typing to a minimum, and voice to prescription is coming soon.' },
+      { q: 'Do I need an IT person?', a: 'No. There’s no server to run. We set everything up with you and train your staff.' },
       { q: 'Do I need to install anything?', a: 'No. OwnClinic runs in a web browser on any desktop, laptop or tablet. There is nothing to install and no server to keep in your clinic.' },
       { q: 'What equipment do I need?', a: 'A computer or tablet at the front desk, one in each consultation room, and a stable internet connection. For printing, a normal A4/A5 printer or an 80 mm thermal printer works. The waiting-room display runs on any TV or monitor with a web browser.' },
       { q: 'How do we get started?', a: 'Book a demo and we will walk through a full visit using your clinic’s workflow. If it fits, we set up your doctors, tariffs, prescription templates and letterhead with you, then train your staff before your first live day.' },
@@ -149,7 +140,7 @@ export const faqGroups: FaqGroup[] = [
     title: 'Privacy and your data',
     items: [
       { q: 'Who owns the patient data?', a: 'Your clinic does. We store it to run the service, log every access, and never sell it or share it for advertising.' },
-      { q: 'How does OwnClinic help with the DPDP Act 2023?', a: 'Treatment and messaging consent are recorded with a timestamp at registration, patients can withdraw consent, every view or change of a patient record is written to an audit log, and staff only see what their role allows. You remain responsible for how your clinic uses the data; OwnClinic gives you the records to show it.' },
+      { q: 'How does OwnClinic help with the DPDP Act 2023?', a: 'Treatment and messaging consent are recorded with a timestamp at registration, patients can withdraw consent, every view or change of a patient record is written to an audit log, and staff only see what their role allows. The Act’s main duties apply in full by May 2027. You remain responsible for how your clinic uses the data; OwnClinic gives you the records to show it.' },
       { q: 'Who on my staff can see patient records?', a: 'Only the roles you allow. Owners control a permission matrix for receptionists, nurses and doctors, and the audit log shows who opened which record and when. Owners and doctors sign in with an SMS code as a second step.' },
       { q: 'Where is the data stored?', a: 'In India, on AWS in Mumbai.' },
       { q: 'How long do you keep records?', a: 'Records are kept for 5 years by default.' },

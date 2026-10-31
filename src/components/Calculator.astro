@@ -2,7 +2,9 @@
 // Follow-up revenue estimate. Server-rendered result matches the default inputs, so it reads without JavaScript.
 const defaults = { patients: 40, fee: 400, told: 40 };
 const WORKING_DAYS = 26;
+const PRO_WITH_GST = Math.round(1199 * 1.18);
 const start = Math.round(defaults.patients * WORKING_DAYS * (defaults.told / 100) * 0.3 * defaults.fee);
+const startVisits = Math.ceil(PRO_WITH_GST / defaults.fee);
 ---
 <section class="sec" id="calculator" aria-labelledby="calc-h">
   <div class="wrap">
@@ -19,7 +21,8 @@ const start = Math.round(defaults.patients * WORKING_DAYS * (defaults.told / 100
       <div class="calc-out" aria-live="polite">
         <p class="label-caps" style="color:var(--on-dark)">Estimated revenue recovered</p>
         <p class="calc-num"><span data-calc-out>₹{start.toLocaleString('en-IN')}</span><span class="per"> /month</span></p>
-        <p class="calc-note">This is an estimate, not a promise. It assumes {WORKING_DAYS} working days a month and that 30% more of the patients told to return come back.</p>
+        <p class="calc-pay">The Pro plan pays for itself with <b data-calc-visits>{startVisits}</b> extra follow-up visits a month.</p>
+        <p class="calc-note">This is an estimate, not a promise. It assumes {WORKING_DAYS} working days a month and counts 30% of the patients told to return as extra visits. Your real number depends on how many already come back.</p>
       </div>
     </div>
   </div>
@@ -36,5 +39,7 @@ const start = Math.round(defaults.patients * WORKING_DAYS * (defaults.told / 100
   root?.addEventListener('input', () => {
     const total = Math.round(value('patients') * 26 * (value('told') / 100) * 0.3 * value('fee'));
     if (out) out.textContent = `₹${total.toLocaleString('en-IN')}`;
+    const visits = root?.querySelector<HTMLElement>('[data-calc-visits]');
+    if (visits) visits.textContent = value('fee') > 0 ? String(Math.ceil(1415 / value('fee'))) : '–';
   });
 </script>
