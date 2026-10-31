@@ -39,7 +39,7 @@ export const visitSteps: VisitStep[] = [
       'Token issued at registration or on arrival for booked patients',
       'Live queue board per doctor, no refreshing',
       'Waiting-room TV shows now serving and the next three',
-      'Labels in English, Tamil and Hindi',
+      'Labels in the languages your patients read',
     ],
     gain: 'A calmer waiting room and fewer interruptions for the doctor.',
   },
@@ -83,7 +83,7 @@ export const visitSteps: VisitStep[] = [
     points: [
       'Start from a template or repeat the last prescription',
       'Drug search by generic or brand name, with an allergy warning',
-      '1-0-1 frequency picker and instructions in English, Tamil or Hindi',
+      '1-0-1 frequency picker and instructions in the patient’s language',
       'Signing locks the record; corrections become a new version',
     ],
     gain: 'Clear, legible prescriptions the patient can keep on their phone.',

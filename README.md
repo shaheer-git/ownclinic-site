@@ -1,6 +1,6 @@
 # ownclinic-site
 
-The marketing site for **ownclinic**, clinic software for Indian clinics and polyclinics. It is a single static landing page, kept separate from the app repository.
+The marketing site for **OwnClinic**, clinic management software made in Bangalore. It is a static site hosted on Netlify (for Netlify Forms), kept separate from the app repository.
 
 ## Stack
 
@@ -34,23 +34,26 @@ Requires Node.js 22.23.4 or later.
 | --- | --- |
 | `src/pages/index.astro` | The page: section order |
 | `src/components/` | One component per section, plus `Icon` and `BrandMark` |
-| `src/data/` | All page copy: `site.ts` (contact, links), `content.ts`, `visit-steps.ts`, `roles.ts` |
+| `src/config/business.ts` | Business details and feature-ready switches |
+| `src/data/` | Page copy: `site.ts`, `content.ts`, `pricing.ts`, `visit-steps.ts`, `roles.ts` |
+| `src/i18n/kn.ts` | Kannada strings for native-speaker review |
 | `src/styles/global.css` | Brand tokens and component styles |
 | `public/favicon.svg` | Favicon, copied from the app repo |
 
 ## Before launch
 
-Replace every `[BRACKETED]` placeholder and `TODO`:
+Everything lives in `src/config/business.ts`. An empty value hides that item, and `npm run build` warns about what is missing.
 
-- `src/data/site.ts`: app sign-in URL, WhatsApp demo link, phone and email
-- `src/data/content.ts`: pilot offer, and the FAQ answers marked `[CONFIRM ...]` or `[YOUR ...]` (pricing, message credits, data import, hosting region, data export). Answers with a placeholder are left out of the FAQ structured data until filled in.
-- `src/components/Features.astro`: sample clinic name and doctor registration number in the mockups, dashboard figures
-- `src/components/Footer.astro`: privacy policy, terms and DPDP pages
-- `astro.config.mjs`: production domain (`SITE_URL`)
+- Fill in the business name, address, hours, WhatsApp, phone, email, app URL, domain, Plausible ID and founders (photos as WebP in `public/founders/`).
+- Set `ready.kannada`, `ready.liveQueue` and `ready.multiCounter` to true when each works in the app. That removes the "Coming soon" labels, and `ready.kannada` also removes the Kannada pack from the roadmap.
+- Confirm the plan limits in `src/data/pricing.ts`; they are proposed values.
+- Have a native speaker review `src/i18n/kn.ts`.
+- Have a lawyer review the legal pages, then remove the draft label (`draft={false}` in each page).
+- Enable form detection in Netlify. Forms only work on a Netlify deploy.
 
 ## Content rules
 
-- The product name is always `ownclinic`, lowercase, never translated.
+- The product name is always `OwnClinic`.
 - Features that are not in the first release are labelled "Coming soon".
-- No invented customer counts, ratings or testimonials. Hero numbers are the Phase 1 acceptance targets.
+- No invented customer counts, ratings or testimonials. Hero numbers are target times.
 - Mockup names and numbers are sample data, never real patients.
