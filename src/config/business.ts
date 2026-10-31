@@ -15,7 +15,7 @@ export const business = {
   legalName: '', // registered business name
   address: '',
   hours: '', // e.g. Mon-Sat, 9 am to 7 pm
-  whatsapp: '', // digits with country code, e.g. 919845000000. Demo booking needs this.
+  whatsapp: '919019095749', // digits with country code, e.g. 919845000000. Demo booking needs this.
   phone: '', // as shown on the site, e.g. +91 98450 00000
   email: '',
   appUrl: '', // sign-in URL, e.g. https://app.example.com
