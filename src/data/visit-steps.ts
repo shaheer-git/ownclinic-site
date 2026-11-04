@@ -17,11 +17,12 @@ export const visitSteps: VisitStep[] = [
     num: 1,
     who: 'Receptionist',
     title: 'Register',
-    headline: 'Find or register the patient',
+    headline: 'Find, book or register the patient',
     target: 'Under 30 s',
     problem: 'The receptionist flips through the paper register, or writes a new entry by hand while the queue grows.',
     points: [
       'Search by mobile number, name or UHID',
+      'Patients who booked online are already on the list; find them by their reference',
       'Family members share one number without mixing records',
       'Duplicate warning when the same patient is added twice',
       'Treatment and messaging consent captured with a timestamp',

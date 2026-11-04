@@ -1,7 +1,7 @@
 // Default page metadata and the main navigation.
 export const site = {
   title: 'Clinic Management Software in Bangalore | OwnClinic',
-  description: 'Clinic management software for Bangalore clinics: tokens, prescriptions, GST billing and WhatsApp reminders. Flat price, 0% commission.',
+  description: 'Clinic management software for Bangalore clinics: online booking, tokens, prescriptions, GST billing and WhatsApp reminders. English by default, regional languages on demand. Flat price, 0% commission.',
 };
 
 export const nav = [

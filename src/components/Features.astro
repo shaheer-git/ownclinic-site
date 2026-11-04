@@ -5,7 +5,7 @@ import Rx from './Rx.astro';
 // Each feature: the problem it removes (copy), the outcome, and an illustrative mockup.
 // Mockup names, numbers and the clinic name are sample data.
 const check = 'check' as const;
-const featureTabs = ["Front desk","Live queue","Prescriptions","Billing","WhatsApp","Owner dashboard"];
+const featureTabs = ["Front desk","Online booking","Live queue","Prescriptions","Billing","WhatsApp","Owner dashboard"];
 ---
 <section class="sec sec-alt" id="features" aria-labelledby="features-h">
   <div class="wrap">
@@ -53,6 +53,39 @@ const featureTabs = ["Front desk","Live queue","Prescriptions","Billing","WhatsA
     </article>
 
     <article class="feat" role="tabpanel" id="feat-panel-2" aria-labelledby="feat-tab-2">
+      <figure class="card mock mock-first" style="margin:0" role="img" aria-label="A clinic's booking page on a phone: choose a doctor, a date and a free time, then confirm with an SMS code">
+        <div aria-hidden="true">
+          <div class="row" style="justify-content:space-between"><b style="font-size:16px">Sample Clinic</b><span class="small">English ▾</span></div>
+          <p class="small" style="margin:4px 0 12px">Dr. Ananya Rao · General Medicine · Speaks English, ಕನ್ನಡ, हिन्दी</p>
+          <div class="row" style="gap:8px;flex-wrap:wrap">
+            <span class="btn btn-s" style="min-height:44px">Today</span>
+            <span class="btn btn-p" style="min-height:44px">Sat, 21 Nov</span>
+            <span class="btn btn-s" style="min-height:44px">Sun, 22 Nov</span>
+          </div>
+          <p class="label-caps" style="margin:14px 0 8px">Morning</p>
+          <div class="row" style="gap:8px;flex-wrap:wrap">
+            <span class="btn btn-s" style="min-height:44px">9:30 AM</span>
+            <span class="btn btn-p" style="min-height:44px">10:00 AM</span>
+            <span class="btn btn-s" style="min-height:44px">10:15 AM</span>
+          </div>
+          <div class="prow on" style="margin-top:16px"><div><b>Booked · OC-7K3M2Q</b><div class="small">Show this at the front desk. You pay at the clinic.</div></div></div>
+        </div>
+      </figure>
+      <div>
+        <span class="fnum">02 · Online booking</span>
+        <h3>Patients book a free time themselves. No calls, no commission.</h3>
+        <p class="d">Your clinic gets its own booking link and a QR poster, plus one for each doctor. Patients pick a doctor or the first one free, choose a time and confirm with an SMS code. The booking lands on your day list next to desk and phone bookings.</p>
+        <ul class="ticks">
+          <li class="tick"><Icon name={check} stroke={2.4} />Link for Google Maps, WhatsApp Business and Instagram, and a QR for the door</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />You decide how much of each doctor’s day is online, so walk-ins still get seen</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />Doctor leave hides those days; patients move or cancel from their WhatsApp link</li>
+          <li class="tick"><Icon name={check} stroke={2.4} />A booking reference the desk finds in seconds, then the token as usual</li>
+        </ul>
+        <p class="outcome"><Icon name="zap" stroke={2.2} />Fewer missed calls, and patients who would have gone elsewhere book with you.</p>
+      </div>
+    </article>
+
+    <article class="feat" role="tabpanel" id="feat-panel-3" aria-labelledby="feat-tab-3">
       <figure class="tv mock-first" style="margin:0" role="img" aria-label="Waiting-room TV showing the token now being served and the next three for two doctors, with multi-language labels">
         <div aria-hidden="true">
           <div class="row" style="justify-content:space-between"><b style="font-size:16px">Now serving · இப்போது · अभी</b><span style="font-size:13px;color:var(--on-dark)">10:42 AM</span></div>
@@ -63,9 +96,9 @@ const featureTabs = ["Front desk","Live queue","Prescriptions","Billing","WhatsA
         </div>
       </figure>
       <div>
-        <span class="fnum">02 · Live queue and waiting-room TV</span>
+        <span class="fnum">03 · Live queue and waiting-room TV</span>
         <h3>A calm waiting room, without the "how long?" questions.</h3>
-        <p class="d">Every token moves through Booked, Arrived, Ready, In consult and Completed on a live board. The waiting-room TV shows who is next for each doctor in three languages.</p>
+        <p class="d">Every token moves through Booked, Arrived, Ready, In consult and Completed on a live board. The waiting-room TV shows who is next for each doctor in English, the clinic’s language and Hindi.</p>
         <ul class="ticks">
           <li class="tick"><Icon name={check} stroke={2.4} />Separate tabs per doctor, updated without refreshing</li>
           <li class="tick"><Icon name={check} stroke={2.4} />Nurse records vitals; critical readings flag red for the doctor</li>
@@ -76,9 +109,9 @@ const featureTabs = ["Front desk","Live queue","Prescriptions","Billing","WhatsA
       </div>
     </article>
 
-    <article class="feat feat-full" role="tabpanel" id="feat-panel-3" aria-labelledby="feat-tab-3">
+    <article class="feat feat-full" role="tabpanel" id="feat-panel-4" aria-labelledby="feat-tab-4">
       <div>
-        <span class="fnum">03 · Consultation and prescriptions in the patient's language</span>
+        <span class="fnum">04 · Consultation and prescriptions in the patient's language</span>
         <h3>A ready-to-sign prescription in under a minute.</h3>
         <p class="d">Past visits, allergies and today's vitals sit beside the prescription. Start from a template or repeat the last Rx, search drugs by generic or brand name and code the diagnosis in ICD-10, all from the keyboard.</p>
         <ul class="ticks">
@@ -92,7 +125,7 @@ const featureTabs = ["Front desk","Live queue","Prescriptions","Billing","WhatsA
       <div class="rx-pair"><Rx /><Rx kannada /></div>
     </article>
 
-    <article class="feat" role="tabpanel" id="feat-panel-4" aria-labelledby="feat-tab-4">
+    <article class="feat" role="tabpanel" id="feat-panel-5" aria-labelledby="feat-tab-5">
       <figure class="card mock mock-first" style="margin:0" role="img" aria-label="Bill with GST-exempt consultation and ECG lines, a taxable medicine line with CGST and SGST, and payment options with UPI selected">
         <div aria-hidden="true">
           <div class="row" style="justify-content:space-between;flex-wrap:wrap"><b style="font-size:16px">Bill #OC-2026-04812</b><span class="badge b-mint">Auto-created on sign</span></div>
@@ -107,7 +140,7 @@ const featureTabs = ["Front desk","Live queue","Prescriptions","Billing","WhatsA
         </div>
       </figure>
       <div>
-        <span class="fnum">04 · Billing and payments</span>
+        <span class="fnum">05 · Billing and payments</span>
         <h3>Every visit billed. Every rupee accounted for.</h3>
         <p class="d">The bill is created the moment the doctor signs, so nothing slips through. GST-exempt consultations and taxable items sit on the same bill with the tax worked out for you.</p>
         <ul class="ticks">
@@ -120,9 +153,9 @@ const featureTabs = ["Front desk","Live queue","Prescriptions","Billing","WhatsA
       </div>
     </article>
 
-    <article class="feat" role="tabpanel" id="feat-panel-5" aria-labelledby="feat-tab-5">
+    <article class="feat" role="tabpanel" id="feat-panel-6" aria-labelledby="feat-tab-6">
       <div>
-        <span class="fnum">05 · WhatsApp and SMS</span>
+        <span class="fnum">06 · WhatsApp and SMS</span>
         <h3>Patients hear from you on the app they already use.</h3>
         <p class="d">Appointment confirmations, 24-hour reminders, prescriptions and receipts go out on WhatsApp automatically. If a WhatsApp message fails, an SMS follows, and both show in the message log.</p>
         <ul class="ticks">
@@ -134,14 +167,14 @@ const featureTabs = ["Front desk","Live queue","Prescriptions","Billing","WhatsA
       </div>
       <figure class="wa" style="margin:0" role="img" aria-label="WhatsApp messages from the clinic: a follow-up reminder, the prescription as a PDF, and a payment receipt">
         <div aria-hidden="true" style="display:flex;flex-direction:column;gap:10px">
-          <div class="msg"><b>Sample Clinic</b><br />Hi Manjunath, a reminder of your follow-up with Dr. Ananya Rao tomorrow, 27 Nov, at 10:30 AM. Reply 1 to confirm.<div class="msg-t">9:00 AM ✓✓</div></div>
+          <div class="msg"><b>Sample Clinic</b><br />Hi Manjunath, Dr. Ananya Rao asked to see you again tomorrow, 27 Nov. Call the clinic to book a time.<div class="msg-t">9:00 AM ✓✓</div></div>
           <div class="msg">Your prescription from today's visit is attached.<div class="attach">Prescription_28Oct.pdf · 1 page</div><div class="msg-t">10:46 AM ✓✓</div></div>
           <div class="msg">Payment of ₹839.00 received by UPI. Thank you!<div class="msg-t">10:49 AM ✓✓</div></div>
         </div>
       </figure>
     </article>
 
-    <article class="feat" role="tabpanel" id="feat-panel-6" aria-labelledby="feat-tab-6">
+    <article class="feat" role="tabpanel" id="feat-panel-7" aria-labelledby="feat-tab-7">
       <figure class="card mock mock-first" style="margin:0" role="img" aria-label="Owner dashboard with patients seen, revenue, dues pending, average time to prescription and a chart of arrivals by hour peaking late morning">
         <div aria-hidden="true">
           <div class="row" style="justify-content:space-between"><b style="font-size:16px">Sample data · Main branch</b><span class="small">Updated just now</span></div>
@@ -159,7 +192,7 @@ const featureTabs = ["Front desk","Live queue","Prescriptions","Billing","WhatsA
         </div>
       </figure>
       <div>
-        <span class="fnum">06 · Owner dashboard and control</span>
+        <span class="fnum">07 · Owner dashboard and control</span>
         <h3>Know how your clinic is doing without calling anyone.</h3>
         <p class="d">See patients seen, revenue by payment mode, dues, no-shows and time to prescription for any day or branch. Decide who can see and do what, and check every access in the audit log.</p>
         <ul class="ticks">

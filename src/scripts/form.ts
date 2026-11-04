@@ -19,16 +19,15 @@ const messages: Record<string, string> = {
 
 type Field = HTMLInputElement | HTMLSelectElement;
 
+// The date is a hidden input behind the date picker: required means "a day was picked".
 function check(field: Field): boolean {
-  const ok = field.checkValidity();
+  const ok = field.type === 'hidden' ? field.value !== '' : field.checkValidity();
   field.toggleAttribute('aria-invalid', !ok);
+  if (field.type === 'hidden' && !ok) field.closest('[data-datepicker]')?.dispatchEvent(new Event('dp:invalid'));
   const error = document.getElementById(`e-${field.name}`);
   if (error) error.textContent = ok ? '' : (messages[field.name] ?? '');
   return ok;
 }
-
-const localDate = (d: Date): string =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 const readableDate = (value: string): string =>
   new Date(`${value}T12:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
@@ -51,21 +50,19 @@ function buildMessage(f: HTMLFormElement): string {
 if (form && thanks) {
   form.noValidate = true;
   const whatsapp = form.dataset['whatsapp'] ?? '';
-  const date = form.querySelector<HTMLInputElement>('input[name="date"]');
-  if (date) {
-    const today = new Date();
-    date.min = localDate(today);
-    date.max = localDate(new Date(today.getFullYear(), today.getMonth() + 3, today.getDate()));
-  }
   const fields = Array.from(form.querySelectorAll<Field>('input[required], select[required]'));
-  fields.forEach((f) => f.addEventListener('blur', () => { if (f.value) check(f); }));
+  fields.forEach((f) => f.addEventListener(f.type === 'hidden' ? 'change' : 'blur', () => { if (f.value) check(f); }));
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const honeypot = form.querySelector<HTMLInputElement>('input[name="company-website"]');
     if (honeypot?.value) return;
     const invalid = fields.filter((f) => !check(f));
-    if (invalid.length) { invalid[0]?.focus(); return; }
+    const first = invalid[0];
+    if (first) {
+      (first.type === 'hidden' ? first.closest('[data-datepicker]')?.querySelector<HTMLElement>('[data-dp-trigger]') : first)?.focus();
+      return;
+    }
 
     const errorBox = form.querySelector<HTMLElement>('[data-form-error]');
     if (!whatsapp) {

@@ -414,8 +414,9 @@
   /* calculator */
   .calc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; margin-top: 44px; }
   .calc-in { padding: 32px; display: flex; flex-direction: column; gap: 16px; }
-  .calc-in label, .f label { display: block; font-weight: 700; font-size: 14px; }
-  .calc-in input, .f input, .f select { display: block; width: 100%; min-height: 48px; margin-top: 6px; padding: 0 12px; border: 1px solid var(--muted); border-radius: 10px; background: #fff; color: var(--fg); font: inherit; font-size: 16px; font-weight: 500; }
+  .calc-in label { display: block; font-weight: 500; font-size: 14px; }
+  .calc-in input { display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 0 12px; border: 1px solid var(--input); border-radius: 8px; background: #fff; color: var(--fg); font: inherit; font-size: 15px; box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
+  .calc-in input:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); }
   .calc-out { background: var(--deep); color: #fff; padding: 32px; display: flex; flex-direction: column; justify-content: center; }
   .calc-num { margin: 0; font-size: 44px; font-weight: 800; letter-spacing: -.02em; color: var(--mint); line-height: 1.1; }
   .calc-num .per { font-size: 16px; color: var(--on-dark); font-weight: 600; letter-spacing: 0; }
@@ -446,11 +447,37 @@
   .founder h3 { margin: 0; font-size: 18px; }
 
   /* demo form */
+  /* Form controls in the shadcn style (Label, Input, NativeSelect, Date Picker), matching the app. */
+  .ui-label { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 500; line-height: 1; color: var(--fg); }
+  .ui-input { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--input); border-radius: 8px; background: #fff; color: var(--fg); font: inherit; font-size: 15px; font-weight: 400; box-shadow: 0 1px 2px rgb(0 0 0 / .05); transition: border-color .15s, box-shadow .15s; }
+  .ui-input::placeholder { color: var(--muted); }
+  .ui-input:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); }
+  .ui-input[aria-invalid] { border-color: var(--danger); box-shadow: 0 0 0 3px color-mix(in oklab, var(--danger) 20%, transparent); }
+  .ui-select { position: relative; display: block; }
+  .ui-select select { appearance: none; padding-right: 36px; cursor: pointer; }
+  .ui-select::after { content: ''; position: absolute; right: 12px; top: 50%; width: 16px; height: 16px; margin-top: -8px; pointer-events: none; opacity: .6; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .ui-date { position: relative; }
+  .ui-date-btn { gap: 8px; text-align: left; cursor: pointer; }
+  .ui-date-btn svg { flex: none; color: var(--muted); }
+  .ui-date-btn.empty { color: var(--muted); }
+  .ui-cal { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; width: min(320px, 100%); padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; box-shadow: 0 10px 30px -12px rgb(8 61 58 / .35); }
+  .ui-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .ui-cal-title { font-size: 14px; font-weight: 600; }
+  .ui-cal-nav { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: var(--fg); cursor: pointer; }
+  .ui-cal-nav:hover:not(:disabled), .ui-cal-day:hover:not(:disabled):not(.sel) { background: var(--wash); }
+  .ui-cal-nav:disabled { opacity: .35; cursor: not-allowed; }
+  .ui-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px 0; }
+  .ui-cal-wd { display: flex; align-items: center; justify-content: center; height: 28px; font-size: 12px; color: var(--muted); }
+  .ui-cal-day { width: 100%; height: 40px; border: 0; border-radius: 8px; background: transparent; color: var(--fg); font: inherit; font-size: 14px; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .ui-cal-day.out { color: var(--muted); opacity: .5; }
+  .ui-cal-day.today { font-weight: 700; color: var(--teal); }
+  .ui-cal-day.sel { background: var(--teal); color: #fff; }
+  .ui-cal-day:disabled { opacity: .3; cursor: not-allowed; }
+  .ui-cal-day:focus-visible, .ui-cal-nav:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); }
   .demo-box { background: var(--card); color: var(--fg); border-radius: 16px; padding: 24px; }
   .demo-box h3 { margin: 0 0 14px; font-size: 20px; font-weight: 800; }
   .fg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .f-wide { grid-column: 1 / -1; }
-  .f input[aria-invalid], .f select[aria-invalid] { border-color: var(--danger); }
   .err { margin: 4px 0 0; font-size: 13px; color: var(--danger); }
   .err:empty { display: none; }
   .hp { position: absolute; left: -9999px; }
