@@ -11,14 +11,14 @@ const times = ['Morning (9 am to 12 pm)', 'Afternoon (12 to 4 pm)', 'Evening (4 
     <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label></p>
     <h3>Book your demo</h3>
     <div class="fg">
-      <div class="f"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="e-name" /><p class="err" id="e-name"></p></div>
-      <div class="f"><label for="f-clinic">Clinic name</label><input id="f-clinic" name="clinic" autocomplete="organization" required maxlength="120" aria-describedby="e-clinic" /><p class="err" id="e-clinic"></p></div>
-      <div class="f"><label for="f-area">Area of Bangalore</label><input id="f-area" name="area" list="areas" required maxlength="80" aria-describedby="e-area" /><datalist id="areas">{areas.map((a) => <option value={a} />)}</datalist><p class="err" id="e-area"></p></div>
-      <div class="f"><label for="f-specialty">Specialty</label><select id="f-specialty" name="specialty" required aria-describedby="e-specialty"><option value="">Choose one</option>{specialties.map((s) => <option>{s}</option>)}</select><p class="err" id="e-specialty"></p></div>
-      <div class="f"><label for="f-doctors">Number of doctors</label><input id="f-doctors" name="doctors" type="number" inputmode="numeric" min="1" max="100" required aria-describedby="e-doctors" /><p class="err" id="e-doctors"></p></div>
-      <div class="f"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[+]?[0-9 \-]{10,15}" aria-describedby="e-phone" /><p class="err" id="e-phone"></p></div>
-      <div class="f"><label for="f-date">Preferred date</label><input id="f-date" name="date" type="date" required aria-describedby="e-date" /><p class="err" id="e-date"></p></div>
-      <div class="f"><label for="f-time">Preferred time</label><select id="f-time" name="time" required aria-describedby="e-time"><option value="">Choose one</option>{times.map((t) => <option>{t}</option>)}</select><p class="err" id="e-time"></p></div>
+      <div class="f"><label class="ui-label" for="f-name">Your name</label><input class="ui-input" id="f-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="e-name" /><p class="err" id="e-name"></p></div>
+      <div class="f"><label class="ui-label" for="f-clinic">Clinic name</label><input class="ui-input" id="f-clinic" name="clinic" autocomplete="organization" required maxlength="120" aria-describedby="e-clinic" /><p class="err" id="e-clinic"></p></div>
+      <div class="f"><label class="ui-label" for="f-area">Area of Bangalore</label><input class="ui-input" id="f-area" name="area" list="areas" required maxlength="80" aria-describedby="e-area" /><datalist id="areas">{areas.map((a) => <option value={a} />)}</datalist><p class="err" id="e-area"></p></div>
+      <div class="f"><label class="ui-label" for="f-specialty">Specialty</label><span class="ui-select"><select class="ui-input" id="f-specialty" name="specialty" required aria-describedby="e-specialty"><option value="">Choose one</option>{specialties.map((s) => <option>{s}</option>)}</select></span><p class="err" id="e-specialty"></p></div>
+      <div class="f"><label class="ui-label" for="f-doctors">Number of doctors</label><input class="ui-input" id="f-doctors" name="doctors" type="number" inputmode="numeric" min="1" max="100" required aria-describedby="e-doctors" /><p class="err" id="e-doctors"></p></div>
+      <div class="f"><label class="ui-label" for="f-phone">Phone</label><input class="ui-input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[+]?[0-9 \-]{10,15}" aria-describedby="e-phone" /><p class="err" id="e-phone"></p></div>
+      <div class="f"><span class="ui-label" id="l-date">Preferred date</span><div class="ui-date" data-datepicker data-min="0" data-max="90"><button type="button" class="ui-input ui-date-btn" id="f-date" data-dp-trigger aria-labelledby="l-date f-date" aria-describedby="e-date"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-dp-text>Pick a date</span></button><input type="hidden" name="date" required /></div><p class="err" id="e-date"></p></div>
+      <div class="f"><label class="ui-label" for="f-time">Preferred time</label><span class="ui-select"><select class="ui-input" id="f-time" name="time" required aria-describedby="e-time"><option value="">Choose one</option>{times.map((t) => <option>{t}</option>)}</select></span><p class="err" id="e-time"></p></div>
     </div>
     <p class="err" data-form-error role="alert"></p>
     <button type="submit" class="btn btn-p btn-lg demo-send">Book on WhatsApp</button>
@@ -33,5 +33,6 @@ const times = ['Morning (9 am to 12 pm)', 'Afternoon (12 to 4 pm)', 'Evening (4 
 </div>
 
 <script>
+  import '../scripts/datepicker';
   import '../scripts/form';
 </script>
