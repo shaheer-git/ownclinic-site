@@ -4,7 +4,8 @@ import Icon from './Icon.astro';
 // AI and voice features are later-phase work: always labelled Coming soon until they ship.
 // Rule: AI output never reaches a patient without the doctor's review and signature.
 const bars = [30, 62, 44, 80, 55, 92, 38, 70, 48, 86, 34, 66, 52, 76, 40, 60, 28, 50];
-const patientLangs = ['English', 'ಕನ್ನಡ', 'தமிழ்', 'हिन्दी', 'తెలుగు', 'മലയാളം'];
+// The app's languages (app ADR-016); more after research.
+const patientLangs = ['English', 'ಕನ್ನಡ', 'தமிழ்', 'हिन्दी', 'മലയാളം'];
 ---
 <section class="sec sec-alt" id="ai" aria-labelledby="ai-h">
   <div class="wrap">

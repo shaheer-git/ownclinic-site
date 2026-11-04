@@ -4,10 +4,10 @@ import QueueMockup from './QueueMockup.astro';
 import { heroFacts } from '../data/content';
 import { demoHref, ready } from '../config/business';
 
-const ticks = ['WhatsApp first, SMS backup', 'No IT person or server needed', 'Start with tokens, add the rest when ready'];
-// The patient-tracking line appears only once those features are live.
-const sub = ready.liveQueue && ready.kannada
-  ? 'Token in 5 seconds, patients track their turn on WhatsApp, prescriptions in Kannada. Flat price, 0% commission, your data stays yours.'
+const ticks = ['Patients book online, 0% commission', 'WhatsApp first, SMS backup', 'No IT person or server needed'];
+// Each line appears only once its features are live (see ready in config/business.ts).
+const sub = ready.onlineBooking && ready.liveQueue
+  ? 'Clinic management software for Bangalore clinics: online booking, tokens, a live queue on WhatsApp, prescriptions and GST bills on one simple screen. In English or your patient’s language. Flat price, 0% commission, your data stays yours.'
   : 'Clinic management software for Bangalore clinics: tokens, prescriptions, GST bills and WhatsApp reminders on one simple screen. Flat price, 0% commission, your data stays yours.';
 ---
 <section class="hero center" id="top">

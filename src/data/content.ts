@@ -23,6 +23,7 @@ export const costs = [
 ];
 
 export const without = [
+  { title: 'Phone rings for every appointment', text: 'Missed calls go to the clinic down the road' },
   { title: 'Paper register and token slips', text: 'Searching pages for a returning patient' },
   { title: 'Handwritten prescriptions', text: 'Hard to read, no copy, no history' },
   { title: 'Separate billing book', text: 'GST worked out by hand, dues forgotten' },
@@ -31,6 +32,7 @@ export const without = [
 ];
 
 export const withUs = [
+  { title: 'Patients book online themselves', text: 'Your own booking link and QR, with no commission' },
   { title: 'Search by mobile, name or UHID', text: 'Whole family on one number, found in seconds' },
   { title: 'Typed, signed prescriptions', text: 'Printed or sent on WhatsApp in the patient’s language' },
   { title: 'Bill created when the Rx is signed', text: 'GST lines, UPI QR and part payments handled' },
@@ -48,14 +50,16 @@ export const privacy = [
 ] satisfies { icon: IconName; title: string; text: string }[];
 
 export const firstRelease = [
+  'Online booking page and QR for every doctor',
   'Registration and patient records',
   'Tokens, live queue and waiting-room TV',
-  'Appointments',
+  'Appointments and doctor leave',
   'Vitals with critical alerts',
   'Consultation and prescriptions',
   'GST billing and payments',
   'WhatsApp and SMS messages',
   'Owner dashboard, roles and audit log',
+  'English by default, plus Tamil and Hindi',
 ];
 
 type PlatformItem = { icon: IconName; title: string; text: string };
@@ -68,8 +72,8 @@ export const platform: { title: string; items: PlatformItem[] }[] = [
     { icon: 'sparkles', title: 'AI notes', text: 'Drafts notes and summaries to save typing. The doctor reviews and signs everything.' },
   ] },
   { title: 'For patients', items: [
-    ...(ready.kannada ? [] : [{ icon: 'message' as const, title: 'Kannada pack', text: 'Prescriptions, patient messages and waiting-room labels in Kannada.' }]),
-    { icon: 'phone', title: 'Patient app', text: 'Patients book, see their prescriptions and bills, and get reminders in one app.' },
+    ...(ready.kannada && ready.malayalam ? [] : [{ icon: 'message' as const, title: 'Kannada and Malayalam', text: 'Screens, prescriptions, patient messages and waiting-room labels in Kannada and Malayalam, once native speakers have checked every word.' }]),
+    { icon: 'phone', title: 'Patient app', text: 'Patients see their prescriptions and bills and get reminders in one app. Booking already works in the browser, with nothing to install.' },
     { icon: 'video', title: 'Teleconsultation', text: 'Video visits for follow-ups, with the prescription sent the same way as an in-clinic visit.' },
   ] },
   { title: 'For the clinic', items: [
@@ -116,12 +120,13 @@ export const faqGroups: FaqGroup[] = [
     id: 'daily',
     title: 'Using it every day',
     items: [
-      { q: 'Which languages can patients use?', a: `Prescription instructions, WhatsApp messages and the waiting-room TV are for patients, so they work in ${languages}. Each patient’s language is saved on their record. Staff screens are in English.` },
+      { q: 'Which languages does OwnClinic use?', a: `${languages}. Bangalore clinics see patients from many states, so everything starts in English and each person picks their own: staff choose their screen language, and each patient’s language is saved on their record for prescription instructions, WhatsApp messages and the booking page. The waiting-room TV shows English first.` },
       { q: 'Does it work for a clinic with several doctors or branches?', a: 'Yes. Each doctor has their own queue tab and appointment column, and owners can switch between branches after one sign-in.' },
-      { q: 'What happens if the internet goes down?', a: 'The first release needs an internet connection. An offline mode that keeps the front desk and consultation working, and syncs when the connection is back, is on the roadmap.' },
+      { q: 'What happens if the internet goes down?', a: 'The first release needs an internet connection. Print today’s list of patients, tokens and times from the queue or appointments screen so the desk can carry on on paper. An offline mode that keeps the front desk and consultation working, and syncs when the connection is back, is on the roadmap.' },
       { q: 'What does a printed prescription include?', a: 'Your letterhead, the doctor’s name and registration number, the diagnosis, medicines with generic names in capitals, dose, frequency and duration, instructions in the patient’s language, and the follow-up date. It prints on A4, A5 or 80 mm thermal paper, or goes to the patient as a PDF on WhatsApp.' },
       { q: 'What if the doctor needs to correct a signed prescription?', a: 'Signing locks a prescription so it can’t be quietly changed. A correction creates a new version, and the original is kept, so the record always shows what was given and when.' },
-      { q: 'How are appointments and walk-ins handled together?', a: 'Booked patients have 15-minute slots that can’t be double-booked. Walk-ins get a token at the front desk. Both appear on the same live queue, and missed appointments go to a no-show list for recall.' },
+      { q: 'How are appointments and walk-ins handled together?', a: 'Booked patients have 15-minute slots that can’t be double-booked, whether the desk booked them or the patient did online. You choose how much of each doctor’s day is open online, so there is always room for walk-ins. Walk-ins get a token at the front desk. Everyone appears on the same live queue, and missed appointments go to a no-show list for recall.' },
+      { q: 'How does online booking work?', a: 'Your clinic gets its own booking link and a QR poster for the door, plus one for each doctor. Put the link on your Google Business Profile, WhatsApp Business and Instagram. A patient picks a doctor and a free time, confirms with an SMS code, and gets a booking reference on WhatsApp with a link to move or cancel. At the desk you find the booking by its reference and issue the token. There is no commission and no listing next to other clinics.' },
     ],
   },
   {
@@ -132,7 +137,7 @@ export const faqGroups: FaqGroup[] = [
       { q: 'Which payment methods can we take?', a: 'Cash, UPI QR, card, or a Razorpay payment link sent to the patient. Part payments are allowed and outstanding dues are tracked per patient. The day-end report and an Excel export are ready for your accountant.' },
       { q: 'Can staff give discounts?', a: 'Yes, with a reason recorded on the bill. A discount above 10% needs the owner’s approval.' },
       { q: 'How do WhatsApp messages reach patients?', a: 'OwnClinic sends appointment confirmations, a reminder 24 hours before, prescriptions and receipts from approved message templates in the patient’s language. If a WhatsApp message fails, an SMS is sent instead, and both appear in the message log with their delivery status.' },
-      { q: 'Do patients need to install an app?', a: 'No. Patients receive everything on WhatsApp or SMS. An optional patient app is on the roadmap.' },
+      { q: 'Do patients need to install an app?', a: 'No. Patients book in their phone’s browser and receive everything on WhatsApp or SMS. An optional patient app is on the roadmap.' },
     ],
   },
   {
@@ -161,7 +166,7 @@ export const faqGroups: FaqGroup[] = [
     id: 'pricing',
     title: 'Pricing and roadmap',
     items: [
-      { q: 'How much does it cost?', a: 'Free Queue is ₹0. Starter is ₹599 a month, Pro ₹1,199 and Clinic Plus ₹2,499, plus 18% GST. Paying yearly gives you 2 months free. There is no commission on bookings.' },
+      { q: 'How much does it cost?', a: 'Free Queue is ₹0. Starter is ₹599 a month, Pro ₹1,199 and Clinic Plus ₹2,499, plus 18% GST. Paying yearly gives you about 2 months free. Online booking is on every plan, and there is no commission on bookings.' },
       { q: 'How do WhatsApp credits work?', a: 'Each plan includes WhatsApp credits. Top-ups cost ₹0.25 per message, and the Messages screen shows your balance and every message sent.' },
       { q: 'Can I use my ABHA number workflow?', a: 'You can record a patient’s ABHA number today. ABHA verification and record sharing through ABDM are on the roadmap.' },
       { q: 'What is the pilot programme?', a: 'A pilot is running in Bangalore from December 2026 with a small group of General Medicine clinics. Pilot clinics get set-up and training, a direct line to the product team, and early access to new modules. The first 30 clinics get 40% off the yearly plan for life.' },

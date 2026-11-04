@@ -31,15 +31,16 @@ import { demoHref } from '../config/business';
             <li class="tick"><Icon name="check" stroke={2.4} />{p.doctors}</li>
             <li class="tick"><Icon name="check" stroke={2.4} />{p.staff}</li>
             <li class="tick"><Icon name="check" stroke={2.4} />{p.messages}</li>
+            <li class="tick"><Icon name="check" stroke={2.4} />Online booking page and QR</li>
             <li class:list={['tick', { off: !p.followUps }]}><Icon name={p.followUps ? 'check' : 'x'} stroke={2.4} /><span>Follow-up reminders{!p.followUps && ' not included'}</span></li>
-            <li class="tick"><Icon name="check" stroke={2.4} /><span>Live queue link {featureNotes.liveQueue && <span class="badge b-soon">{featureNotes.liveQueue}</span>}</span></li>
+            <li class:list={['tick', { off: !p.liveQueue }]}><Icon name={p.liveQueue ? 'check' : 'x'} stroke={2.4} /><span>Live queue link{!p.liveQueue && ' not included'} {p.liveQueue && featureNotes.liveQueue && <span class="badge b-soon">{featureNotes.liveQueue}</span>}</span></li>
             <li class:list={['tick', { off: !p.multiCounter }]}><Icon name={p.multiCounter ? 'check' : 'x'} stroke={2.4} /><span>Multi-counter{!p.multiCounter && ' not included'} {p.multiCounter && featureNotes.multiCounter && <span class="badge b-soon">{featureNotes.multiCounter}</span>}</span></li>
           </ul>
           <a href={demoHref} class:list={['btn', p.popular ? 'btn-p' : 'btn-s']} data-track="demo"><span>Book a free demo</span></a>
         </div>
       ))}
     </div>
-    <p class="center price-note">No commission on bookings. No ads. Cancel any time and export your data.</p>
+    <p class="center price-note">Online booking on every plan with 0% commission. No ads. Cancel any time and export your data.</p>
   </div>
 </section>
 

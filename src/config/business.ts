@@ -26,8 +26,10 @@ export const business = {
 
 // Turn each one on when it really works in the app. While false, the site labels it "Coming soon".
 export const ready = {
-  kannada: false, // Kannada prescriptions and messages
-  liveQueue: false, // patient live-queue page and QR token slip
+  kannada: false, // Kannada screens, prescriptions and messages: on after the native-speaker review (app ADR-016)
+  malayalam: false, // Malayalam: the same, after its native-speaker review
+  liveQueue: true, // patient live-queue page and QR token slip (built in L1, app ADR-017)
+  onlineBooking: true, // the clinic's public booking page and QR (Phase 1, app ADR-023)
   multiCounter: false,
 };
 
@@ -45,10 +47,12 @@ export const demoHref = business.whatsapp
 // "Log in": the app, or the contact page until the app URL is set.
 export const loginHref = business.appUrl || '/contact/';
 
-// Languages for what patients see and hear. The website itself is English only.
-export const languages = ready.kannada
-  ? 'English, Kannada, Tamil and Hindi'
-  : 'English, Tamil and Hindi, with Kannada coming soon';
+// Languages in the app: English by default (Bangalore clinics see patients from many states),
+// the rest from a language menu. The website itself is English only.
+const reviewed = ['Tamil', 'Hindi', ...(ready.kannada ? ['Kannada'] : []), ...(ready.malayalam ? ['Malayalam'] : [])];
+const pending = [...(ready.kannada ? [] : ['Kannada']), ...(ready.malayalam ? [] : ['Malayalam'])];
+const list = (items: string[]): string => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items.join(''));
+export const languages = `English by default, plus ${list(reviewed)}${pending.length ? `, with ${list(pending)} coming soon` : ''}`;
 
 export const missingConfig = (): string[] => {
   const required = ['legalName', 'address', 'hours', 'whatsapp', 'phone', 'email', 'appUrl', 'domain', 'plausibleDomain'] as const;
