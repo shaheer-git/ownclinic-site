@@ -1,0 +1,49 @@
+---
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import { business } from '../config/business';
+
+// Every inner page: header, a breadcrumb trail (shown and as BreadcrumbList JSON-LD), footer.
+interface Crumb { label: string; href: string }
+interface Props {
+  title: string;
+  description: string;
+  crumbs?: Crumb[];
+  /** Extra JSON-LD objects for this page (FAQPage, SoftwareApplication offers…). */
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description, crumbs = [], jsonLd = [] } = Astro.props;
+const trail = [{ label: 'Home', href: '/' }, ...crumbs];
+const abs = (href: string) => (business.domain ? new URL(href, business.domain).href : href);
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: abs(c.href) })),
+};
+---
+<Base title={`${title} | OwnClinic`} description={description}>
+  {crumbs.length > 0 && <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}
+  {jsonLd.map((j) => <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  <Header />
+  <main id="main">
+    {crumbs.length > 0 && (
+      <nav class="wrap crumbs" aria-label="Breadcrumb">
+        <ol>
+          {trail.map((c, i) => (
+            <li>{i < trail.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <slot />
+  </main>
+  <Footer />
+  <WhatsAppFloat />
+</Base>
+
+<script>
+  import '../scripts/motion';
+</script>

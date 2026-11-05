@@ -1,0 +1,56 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { comparisons, type Comparison } from '../../data/compare';
+import { demoHref } from '../../config/business';
+
+export function getStaticPaths() {
+  return comparisons.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+
+const { c } = Astro.props as { c: Comparison };
+---
+<PageLayout
+  title={c.title}
+  description={c.description}
+  crumbs={[{ label: 'Compare', href: '/compare/' }, { label: c.title, href: `/compare/${c.slug}/` }]}
+>
+  <div class="wrap page-head">
+    <h1 class="h1" style="margin-left:0">{c.title}</h1>
+    <p class="lead">{c.intro}</p>
+  </div>
+
+  <section class="wrap page-sec" aria-labelledby="tbl-h">
+    <h2 class="h2" id="tbl-h" style="font-size:28px">Side by side</h2>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th scope="col"></th><th scope="col">OwnClinic</th><th scope="col">{c.name}</th></tr></thead>
+        <tbody>{c.rows.map((r) => <tr><th scope="row">{r.label}</th><td>{r.ours}</td><td>{r.theirs}</td></tr>)}</tbody>
+      </table>
+    </div>
+    {c.sources.length > 0 && (
+      <p class="sources">
+        {c.name} facts from {c.sources.map((s, i) => <>{i > 0 && ', '}<a href={s.href} rel="nofollow noopener" target="_blank">{s.label}</a></>)}, checked on {c.checked}. Prices and plans change; check their page for the latest. Product names belong to their owners.
+      </p>
+    )}
+  </section>
+
+  <section class="wrap page-sec" aria-labelledby="fit-h">
+    <h2 class="h2" id="fit-h" style="font-size:28px">Which suits your clinic?</h2>
+    <div class="two-col">
+      <div class="card" style="padding:20px">
+        <h3 style="margin-top:0">{c.name} may suit you better if</h3>
+        <ul class="ticks">{c.theyFit.map((t) => <li class="tick">{t}</li>)}</ul>
+      </div>
+      <div class="card" style="padding:20px">
+        <h3 style="margin-top:0">OwnClinic may suit you better if</h3>
+        <ul class="ticks">{c.weFit.map((t) => <li class="tick">{t}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap page-sec prose" aria-labelledby="switch-h">
+    <h2 id="switch-h">If you switch</h2>
+    <ol>{c.switching.map((t) => <li>{t}</li>)}</ol>
+    <p><a href={demoHref} class="btn btn-p" data-track="demo" style="text-decoration:none"><span>Book a free demo</span></a></p>
+  </section>
+</PageLayout>

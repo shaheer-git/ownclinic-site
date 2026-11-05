@@ -1,0 +1,33 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Founders from '../components/Founders.astro';
+import { organizationJsonLd } from '../data/schema';
+import { demoHref } from '../config/business';
+---
+<PageLayout
+  title="About OwnClinic"
+  description="OwnClinic is clinic management software made in India for clinics across India: flat price, 0% commission, no ads, and the clinic's data always belongs to the clinic."
+  crumbs={[{ label: 'About', href: '/about/' }]}
+  jsonLd={[organizationJsonLd]}
+>
+  <div class="wrap page-head">
+    <h1 class="h1" style="margin-left:0">Software that works for the clinic, not for a marketplace</h1>
+  </div>
+  <section class="wrap page-sec prose">
+    <p>OwnClinic is clinic management software made in India for clinics across India. It runs the outpatient day the way a clinic already works: register, token, vitals, consult, prescribe, bill and follow up.</p>
+    <p>We started with a simple observation. Most clinic software in India is either built around a doctor-listing marketplace, priced for hospitals, or made for one specialty. Small and mid-sized clinics need something else: a calm waiting room, a fast prescription, a correct GST bill, and patients who come back for their follow-up.</p>
+    <h2>What we promise</h2>
+    <ul>
+      <li><strong>A flat price.</strong> One price per clinic, shown on our website. No per-patient fees.</li>
+      <li><strong>0% commission.</strong> Bookings through your own link, never through a marketplace that lists the clinic next door.</li>
+      <li><strong>No ads.</strong> Not on prescriptions, not on your booking page, not anywhere.</li>
+      <li><strong>Your data is yours.</strong> We never sell it. You can export all of it at any time, even if a payment is late. We never delete or hide your data for non-payment.</li>
+      <li><strong>Privacy by design.</strong> Consent, role-based access and an audit log of every view, built for the DPDP Act 2023.</li>
+      <li><strong>The doctor signs.</strong> When AI features arrive, nothing an AI drafts reaches a patient without the doctor’s signature.</li>
+    </ul>
+    <h2>Who we are</h2>
+    <p>OwnClinic is founded by Mohammed and Vijay. We set up every clinic with its team, on a video call or in person, and stay reachable on WhatsApp.</p>
+    <p><a href={demoHref} class="btn btn-p" data-track="demo" style="text-decoration:none"><span>Book a free demo</span></a></p>
+  </section>
+  <Founders />
+</PageLayout>

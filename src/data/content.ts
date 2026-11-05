@@ -120,7 +120,7 @@ export const faqGroups: FaqGroup[] = [
     id: 'daily',
     title: 'Using it every day',
     items: [
-      { q: 'Which languages does OwnClinic use?', a: `${languages}. Bangalore clinics see patients from many states, so everything starts in English and each person picks their own: staff choose their screen language, and each patient’s language is saved on their record for prescription instructions, WhatsApp messages and the booking page. The waiting-room TV shows English first.` },
+      { q: 'Which languages does OwnClinic use?', a: `${languages}. Clinics in India see patients who speak many languages, so everything starts in English and each person picks their own: staff choose their screen language, and each patient’s language is saved on their record for prescription instructions, WhatsApp messages and the booking page. The waiting-room TV shows English first.` },
       { q: 'Does it work for a clinic with several doctors or branches?', a: 'Yes. Each doctor has their own queue tab and appointment column, and owners can switch between branches after one sign-in.' },
       { q: 'What happens if the internet goes down?', a: 'The first release needs an internet connection. Print today’s list of patients, tokens and times from the queue or appointments screen so the desk can carry on on paper. An offline mode that keeps the front desk and consultation working, and syncs when the connection is back, is on the roadmap.' },
       { q: 'What does a printed prescription include?', a: 'Your letterhead, the doctor’s name and registration number, the diagnosis, medicines with generic names in capitals, dose, frequency and duration, instructions in the patient’s language, and the follow-up date. It prints on A4, A5 or 80 mm thermal paper, or goes to the patient as a PDF on WhatsApp.' },
@@ -169,7 +169,7 @@ export const faqGroups: FaqGroup[] = [
       { q: 'How much does it cost?', a: 'Free Queue is ₹0. Starter is ₹599 a month, Pro ₹1,199 and Clinic Plus ₹2,499, plus 18% GST. Paying yearly gives you about 2 months free. Online booking is on every plan, and there is no commission on bookings.' },
       { q: 'How do WhatsApp credits work?', a: 'Each plan includes WhatsApp credits. Top-ups cost ₹0.25 per message, and the Messages screen shows your balance and every message sent.' },
       { q: 'Can I use my ABHA number workflow?', a: 'You can record a patient’s ABHA number today. ABHA verification and record sharing through ABDM are on the roadmap.' },
-      { q: 'What is the pilot programme?', a: 'A pilot is running in Bangalore from December 2026 with a small group of General Medicine clinics. Pilot clinics get set-up and training, a direct line to the product team, and early access to new modules. The first 30 clinics get 40% off the yearly plan for life.' },
+      { q: 'What is the pilot programme?', a: 'A pilot is running from December 2026 with a small group of clinics. Pilot clinics get set-up and training, a direct line to the product team, and early access to new modules. The first 30 clinics get 40% off the yearly plan for life.' },
     ],
   },
 ];

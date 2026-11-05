@@ -1,0 +1,31 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { business } from '../config/business';
+
+const waHref = business.whatsapp ? `https://wa.me/${business.whatsapp}` : '';
+---
+<PageLayout
+  title="Service status"
+  description="How OwnClinic tells clinics about planned maintenance and incidents, and what to do if the service is unavailable."
+  crumbs={[{ label: 'Service status', href: '/status/' }]}
+>
+  <div class="wrap page-head">
+    <h1 class="h1" style="margin-left:0">Service status</h1>
+    <p class="lead">A live status page arrives with our paid launch. Until then, this is how we keep clinics informed.</p>
+  </div>
+  <section class="wrap page-sec prose">
+    <h2>Planned maintenance</h2>
+    <p>We plan maintenance outside OPD hours, late at night India time, and tell clinic owners in advance on WhatsApp.</p>
+    <h2>If something goes wrong</h2>
+    <p>If the service is down or slow, we message affected clinic owners on WhatsApp with what is happening and what to expect, and again when it is resolved.</p>
+    <h2>Keep your OPD running</h2>
+    <ul>
+      <li>Keep a printed prescription pad and a token roll at the desk for power or internet cuts.</li>
+      <li>Take the day-end report and an export regularly; the export works on every plan.</li>
+    </ul>
+    <h2>Report a problem</h2>
+    <p>
+      {waHref ? <>Message us on <a href={waHref}>WhatsApp</a></> : <>See our <a href="/contact/">contact page</a></>}{business.email && <> or email <a href={`mailto:${business.email}`}>{business.email}</a></>}. Tell us your clinic name and what you were doing.
+    </p>
+  </section>
+</PageLayout>

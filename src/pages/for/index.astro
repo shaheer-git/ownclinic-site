@@ -1,0 +1,24 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { specialties } from '../../data/specialties';
+---
+<PageLayout
+  title="Clinic software by specialty"
+  description="OwnClinic for general medicine, dental, dermatology, physiotherapy, orthopaedics, eye, ENT, paediatrics and gynaecology clinics across India."
+  crumbs={[{ label: 'By specialty', href: '/for/' }]}
+>
+  <div class="wrap page-head">
+    <h1 class="h1" style="margin-left:0">Built for your specialty</h1>
+    <p class="lead">Each doctor in OwnClinic has a specialty. Their consultation opens with that specialty’s complaints, tests, advice and follow-up intervals, and the clinic’s tariff starts with that specialty’s common services. A polyclinic can have doctors of every specialty on one account.</p>
+  </div>
+  <div class="wrap page-sec">
+    <div class="card-grid">
+      {specialties.map((s) => (
+        <a class="card link-card" href={`/for/${s.slug}/`}>
+          <h2 style="margin:0 0 6px;font-size:18px;font-weight:800">{s.name}</h2>
+          <p>{s.short}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</PageLayout>
