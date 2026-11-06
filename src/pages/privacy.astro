@@ -1,21 +1,83 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
 import { business } from '../config/business';
+
+// Draft for legal review. Keep it in step with /terms/, /data-processing/ and /data-protection/.
 const name = business.legalName || business.brand;
+const contact = business.email ? business.email : 'the email address on our contact page';
+const updated = '5 November 2026';
 ---
-<LegalLayout title="Privacy policy" description="How OwnClinic handles personal data on this website and in the product, in plain language.">
-  <p>This policy explains what personal data {name} ("we") collects and how we use it.</p>
-  <h2>On this website</h2>
+<LegalLayout title="Privacy policy" description="How OwnClinic collects, uses, stores and protects personal data on its website and in its clinic software, under India's DPDP Act 2023.">
+  <p><em>Last updated: {updated}</em></p>
+  <p>This policy explains how {name} ("OwnClinic", "we", "us") handles personal data. It covers our website and our clinic management software (the "Service"). We wrote it in plain language. If anything here is unclear, write to us at {contact}.</p>
+
+  <h2>1. Two different roles</h2>
+  <p>We handle personal data in two different roles, and the rules differ for each.</p>
   <ul>
-    <li><strong>Demo booking.</strong> You enter your name, clinic name, area, specialty, number of doctors, phone and preferred date and time. This website doesn't store them. They go to us only if you press Send in WhatsApp, which is run by Meta. We use them only to arrange your demo.</li>
-    <li><strong>Analytics.</strong> We use privacy-friendly analytics that set no cookies and do not identify you.</li>
+    <li><strong>As a Data Fiduciary</strong> for data about our own customers and website visitors: clinic owners, doctors, staff who sign in, and people who ask for a demo. We decide why and how this data is used, and this policy governs it.</li>
+    <li><strong>As a Data Processor</strong> for patient data that a clinic enters into the Service. The clinic is the Data Fiduciary for that data under the Digital Personal Data Protection Act, 2023 ("DPDP Act"). We process it only on the clinic’s instructions, under our <a href="/data-processing/">Data Processing Agreement</a>. Patients should contact their clinic first about their data; we help the clinic respond.</li>
   </ul>
-  <h2>In the product</h2>
-  <p>Clinics use OwnClinic to manage patient records. For patient data, the clinic decides how the data is used and we act on its instructions. See <a href="/data-protection/">Data protection</a>.</p>
-  <h2>Where data is stored</h2>
-  <p>Product data is hosted in India on AWS in Mumbai. Records are kept for 5 years by default.</p>
-  <h2>What we don't do</h2>
-  <p>We don't sell personal data and we don't share it for advertising.</p>
-  <h2>Your choices</h2>
-  <p>You can ask us to access, correct or delete the details you gave us on this website. If you are a patient, please contact your clinic first. See <a href="/contact/">Contact</a>.</p>
+
+  <h2>2. What we collect, and why</h2>
+  <h3>Website visitors</h3>
+  <ul>
+    <li><strong>Demo requests.</strong> Your name, clinic name, city, specialty, number of doctors, phone and preferred time. The website does not store these. They reach us only when you press Send in WhatsApp, which is run by Meta under its own terms. We use them to arrange and follow up on your demo.</li>
+    <li><strong>Analytics.</strong> We use privacy-friendly analytics that set no cookies and do not identify you, to count visits and see which pages are useful.</li>
+  </ul>
+  <h3>Clinic account holders and staff</h3>
+  <ul>
+    <li><strong>Account details:</strong> name, mobile number, email, role, and for doctors their registration number and specialty. Used to create accounts, sign people in, print prescriptions correctly and support you.</li>
+    <li><strong>Sign-in and security data:</strong> one-time codes, device and browser details, IP address and sign-in times. Used to keep accounts secure and to investigate misuse.</li>
+    <li><strong>Billing details:</strong> the clinic’s legal name, address and GSTIN, and payment records. Card and UPI details are handled by our payment provider; we don’t store full card numbers.</li>
+    <li><strong>Support conversations</strong> on WhatsApp, phone or email, so we can help and improve the Service.</li>
+  </ul>
+  <h3>Patient data (as a Data Processor)</h3>
+  <p>Clinics enter patient details, visits, vitals, diagnoses, prescriptions, bills and messages. We process this only to provide the Service to that clinic. We do not use patient data for our own purposes, to train AI models, for advertising, or to contact patients except on the clinic’s behalf (for example a reminder the clinic has set up).</p>
+
+  <h2>3. Consent and legal grounds</h2>
+  <p>We process our customers’ data to provide the Service they signed up for, to meet legal duties such as tax records, and with consent where the DPDP Act requires it. You can withdraw consent at any time by writing to us; this won’t affect processing done before you withdrew it, and we may not be able to provide the Service without the data it needs.</p>
+
+  <h2>4. Who we share data with</h2>
+  <p>We never sell personal data and never share it for advertising. We share it only with:</p>
+  <ul>
+    <li><strong>Service providers</strong> who help us run the Service: cloud hosting in India, WhatsApp and SMS delivery, email, payments and error monitoring. Each is bound by a contract to use the data only for that purpose and to keep it secure.</li>
+    <li><strong>Authorities,</strong> when the law requires it. Where we are allowed to, we tell the affected clinic first.</li>
+    <li><strong>A successor,</strong> if our business is merged or sold, under the same protections. We will tell you before that happens.</li>
+  </ul>
+
+  <h2>5. Where data is stored</h2>
+  <p>Service data is hosted in India, on AWS in Mumbai. Some providers, such as WhatsApp, may process message content outside India to deliver it; we choose providers that protect it under contract and as the law allows.</p>
+
+  <h2>6. How long we keep it</h2>
+  <ul>
+    <li>Patient records are kept while the clinic’s account is active, for the retention period the clinic sets (5 years by default), so the clinic can meet its own record-keeping duties.</li>
+    <li>When a clinic closes its account, it can export everything first. We then delete or anonymise its data after a notice period, except what the law requires us to keep.</li>
+    <li>Billing and tax records are kept as long as Indian tax law requires.</li>
+    <li>Demo requests are kept for up to 12 months if you don’t become a customer.</li>
+  </ul>
+
+  <h2>7. How we protect it</h2>
+  <ul>
+    <li>Encryption in transit (HTTPS) and at rest.</li>
+    <li>Each clinic’s data kept separate from every other clinic’s.</li>
+    <li>Role-based access, so staff see only what their role allows, and a second sign-in step for owners and doctors.</li>
+    <li>An audit log of every view and change of a patient record.</li>
+    <li>Regular backups and restricted, logged access for our own team.</li>
+  </ul>
+
+  <h2>8. Your rights</h2>
+  <p>Under the DPDP Act you can ask us to tell you what personal data we hold about you, to correct or complete it, to erase it when it is no longer needed, and to nominate someone to act for you. You can also raise a grievance with us. We will reply within the time the law allows. If you are not satisfied, you can complain to the Data Protection Board of India.</p>
+  <p>If you are a patient, please contact your clinic, which decides how your data is used. If you write to us, we will pass your request to the clinic and help it respond.</p>
+
+  <h2>9. Data breaches</h2>
+  <p>If a breach affects personal data, we will inform the affected clinics without delay, and the Data Protection Board and affected people as the DPDP Act requires.</p>
+
+  <h2>10. Children</h2>
+  <p>Our website and accounts are for adults. Clinics may record children’s data as patients; the clinic is responsible for obtaining a parent’s or guardian’s consent as the DPDP Act requires.</p>
+
+  <h2>11. Grievance officer</h2>
+  <p>Write to our Grievance Officer at {contact}{business.address && <>, or by post to {business.address}</>}. Please tell us your name, how to reach you, and what your request is about.</p>
+
+  <h2>12. Changes to this policy</h2>
+  <p>We will post any change here with a new date. For important changes, we will tell clinic owners in advance.</p>
 </LegalLayout>

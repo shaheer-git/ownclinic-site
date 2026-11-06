@@ -37,7 +37,7 @@ const digits = (s: string): string => s.replace(/[^\d+]/g, '');
 
 export const telHref = business.phone ? `tel:${digits(business.phone)}` : '';
 
-const demoMessage = "Hi, I'd like a demo of OwnClinic for my clinic in <area>";
+const demoMessage = "Hi, I'd like a demo of OwnClinic for my clinic in <city>";
 
 // Every "Book a free demo": WhatsApp with a prefilled message, or the demo form until a number is set.
 export const demoHref = business.whatsapp
@@ -47,7 +47,7 @@ export const demoHref = business.whatsapp
 // "Log in": the app, or the contact page until the app URL is set.
 export const loginHref = business.appUrl || '/contact/';
 
-// Languages in the app: English by default (Bangalore clinics see patients from many states),
+// Languages in the app: English by default (clinics in India see patients who speak many languages),
 // the rest from a language menu. The website itself is English only.
 const reviewed = ['Tamil', 'Hindi', ...(ready.kannada ? ['Kannada'] : []), ...(ready.malayalam ? ['Malayalam'] : [])];
 const pending = [...(ready.kannada ? [] : ['Kannada']), ...(ready.malayalam ? [] : ['Malayalam'])];

@@ -1,24 +1,79 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
 import { business } from '../config/business';
+
+// Draft for legal review. The governing-law clause names no city until the founders and their lawyer
+// decide one. Keep prices in step with src/data/pricing.ts.
 const name = business.legalName || business.brand;
+const contact = business.email ? business.email : 'the email address on our contact page';
+const updated = '5 November 2026';
 ---
-<LegalLayout title="Terms of service" description="The plain-language terms for using OwnClinic.">
-  <p>These terms apply when a clinic uses OwnClinic, provided by {name} ("we").</p>
-  <h2>The service</h2>
-  <p>OwnClinic is software for running an outpatient clinic: registration, queue, vitals, prescriptions, billing and patient messages. Features marked "Coming soon" are not yet part of the service.</p>
-  <h2>Medical decisions</h2>
-  <p>OwnClinic is a record-keeping and workflow tool. It does not give medical advice. Doctors remain responsible for diagnosis, prescriptions and care.</p>
-  <h2>Your account</h2>
-  <p>You are responsible for your staff's logins and for keeping them secure. You must have the right to enter the patient data you add, including the patient's consent where it is needed.</p>
-  <h2>Prices</h2>
-  <p>Prices are shown on our website and are plus 18% GST. We take no commission on bookings and show no ads. WhatsApp credits are included per plan, and top-ups cost ₹0.25 per message.</p>
-  <h2>Your data</h2>
-  <p>Your data belongs to your clinic. You can export all of it at any time.</p>
-  <h2>Ending the service</h2>
-  <p>You can cancel at any time. See <a href="/refund-cancellation/">Refunds and cancellation</a>.</p>
-  <h2>Limits on liability</h2>
-  <p>We work to keep the service available and accurate, but we can't promise it will never be interrupted. Keep your own exports of important data.</p>
-  <h2>Governing law</h2>
-  <p>These terms are governed by the laws of India, with courts in Bengaluru having jurisdiction.</p>
+<LegalLayout title="Terms of service" description="The service agreement between OwnClinic and a clinic that uses it: the service, fees, your data, our duties as data processor, and how either side can end it.">
+  <p><em>Last updated: {updated}</em></p>
+  <p>These terms are an agreement between {name} ("OwnClinic", "we") and the clinic, practice or group that signs up for OwnClinic ("the clinic", "you"). By creating an account or using the Service, you agree to them on behalf of the clinic, and you confirm you have the authority to do so.</p>
+
+  <h2>1. The Service</h2>
+  <p>OwnClinic is web-based software for running an outpatient clinic: registration, appointments and online booking, token queue, vitals, consultation and prescriptions, billing, patient messages and reports (the "Service"). What each plan includes is shown on our <a href="/pricing/">pricing page</a>. Features marked "Coming soon" or "planned" are not part of the Service until we release them.</p>
+
+  <h2>2. Medical responsibility</h2>
+  <p>OwnClinic is a record-keeping and workflow tool. It does not diagnose, treat or give medical advice. Suggestions in the Service, such as complaint or medicine lists, are conveniences only. Doctors remain fully responsible for clinical decisions, prescriptions and care. If AI features are added, nothing an AI drafts is sent to a patient unless a doctor reviews and signs it.</p>
+
+  <h2>3. Accounts and access</h2>
+  <ul>
+    <li>You decide who on your team gets an account and what their role allows.</li>
+    <li>You are responsible for keeping sign-in codes and devices secure, and for what your users do in the Service.</li>
+    <li>Tell us at once if you think an account has been misused.</li>
+  </ul>
+
+  <h2>4. Your duties for patient data</h2>
+  <p>You are the Data Fiduciary for the patient data you enter. You confirm that you have the right to enter it, that you give patients the notices and obtain the consents the DPDP Act and medical rules require, and that you will handle patients’ requests about their data. We act as your Data Processor under the <a href="/data-processing/">Data Processing Agreement</a>, which forms part of these terms.</p>
+
+  <h2>5. Acceptable use</h2>
+  <p>Don’t use the Service to break the law, to send messages patients haven’t agreed to receive, to upload malware, to try to reach another clinic’s data, or to overload or reverse-engineer the Service. We may suspend an account that does, after telling you why, unless the risk is urgent.</p>
+
+  <h2>6. Fees and payment</h2>
+  <ul>
+    <li>Fees are as shown on our pricing page when you subscribe, plus 18% GST. You pay monthly or yearly in advance.</li>
+    <li>We take no commission on bookings or payments and show no advertising.</li>
+    <li>Each plan includes a number of WhatsApp messages each month. Extra messages, doctors and branches are charged as shown on the pricing page.</li>
+    <li>We will give you at least 30 days’ notice of a price change. It applies from your next billing period.</li>
+    <li>Refunds and cancellations follow our <a href="/refund-cancellation/">refunds and cancellation policy</a>.</li>
+  </ul>
+
+  <h2>7. If a payment is missed</h2>
+  <p>If a payment is overdue, your account becomes read-only: you can still sign in, see all your data and export it, but you can’t add new visits. We never delete or hide your data because of non-payment. Paying the amount due restores full use.</p>
+
+  <h2>8. Your data</h2>
+  <p>Your clinic’s data belongs to your clinic. We use it only to provide the Service. You can export all of it at any time, in standard formats, on every plan and in read-only mode. We never sell it and never use it for advertising.</p>
+
+  <h2>9. Availability and support</h2>
+  <p>We work to keep the Service available during clinic hours and to fix problems quickly. We plan maintenance outside OPD hours and tell you in advance. We can’t promise the Service will never be interrupted, so keep a paper fallback and regular exports. Support is by WhatsApp, phone or email, as shown on our contact page.</p>
+
+  <h2>10. Changes to the Service</h2>
+  <p>We improve the Service over time. We won’t remove a core feature of your plan during a paid period without telling you and offering a fair remedy.</p>
+
+  <h2>11. Confidentiality</h2>
+  <p>Each side keeps the other’s non-public information confidential and uses it only for this agreement.</p>
+
+  <h2>12. Intellectual property</h2>
+  <p>We own the Service and its software. You own your data and your clinic’s name, logo and letterhead, and you allow us to use them only to provide the Service to you.</p>
+
+  <h2>13. Limits on liability</h2>
+  <p>To the extent the law allows, neither side is liable to the other for indirect or consequential losses, such as lost profits. Our total liability under these terms in any 12 months is limited to the fees you paid us in those 12 months. Nothing in these terms limits liability that the law does not allow to be limited.</p>
+
+  <h2>14. Ending the agreement</h2>
+  <ul>
+    <li>You can cancel at any time. The Service continues to the end of the period you have paid for.</li>
+    <li>Either side can end the agreement if the other seriously breaks it and doesn’t fix the breach within 30 days of notice.</li>
+    <li>After the agreement ends, you can still export your data for a notice period, after which we delete it as the Data Processing Agreement describes.</li>
+  </ul>
+
+  <h2>15. Changes to these terms</h2>
+  <p>We will post changes here with a new date and tell clinic owners at least 30 days before an important change takes effect. If you don’t agree, you can cancel before it does.</p>
+
+  <h2>16. Law and disputes</h2>
+  <p>These terms are governed by the laws of India. Before going to court, both sides will try in good faith to settle any dispute by talking to each other for at least 30 days.</p>
+
+  <h2>17. Contact</h2>
+  <p>Write to us at {contact}.</p>
 </LegalLayout>

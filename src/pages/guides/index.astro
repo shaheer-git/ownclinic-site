@@ -1,0 +1,25 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { guides } from '../../data/guides';
+---
+<PageLayout
+  title="Guides for clinics"
+  description="Practical guides for clinic owners in India: reducing no-shows, running an OPD token queue, the DPDP Act 2023 and going paperless."
+  crumbs={[{ label: 'Guides', href: '/guides/' }]}
+>
+  <div class="wrap page-head">
+    <h1 class="h1" style="margin-left:0">Guides for clinics</h1>
+    <p class="lead">Short, practical reads for doctors and clinic owners. Useful whether or not you use OwnClinic.</p>
+  </div>
+  <div class="wrap page-sec">
+    <div class="card-grid">
+      {guides.map((g) => (
+        <a class="card link-card" href={`/guides/${g.slug}/`}>
+          <h2 style="margin:0 0 6px;font-size:18px;font-weight:800">{g.title}</h2>
+          <p>{g.short}</p>
+          <p class="small" style="margin-top:8px">{g.minutes} min read</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</PageLayout>

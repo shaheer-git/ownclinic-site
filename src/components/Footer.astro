@@ -1,24 +1,33 @@
 ---
 import BrandMark from './BrandMark.astro';
-import { business, demoHref, loginHref, telHref } from '../config/business';
+import { business, loginHref, telHref } from '../config/business';
+import { comparisons } from '../data/compare';
 
 const year = new Date().getFullYear();
 const columns = [
   { title: 'Product', links: [
-    { href: '/#features', label: 'Features' },
-    { href: '/#pricing', label: 'Pricing' },
+    { href: '/features/', label: 'Features' },
+    { href: '/pricing/', label: 'Pricing' },
+    { href: '/for/', label: 'By specialty' },
     { href: '/#flow', label: 'How it works' },
     { href: '/#roadmap', label: 'Roadmap' },
+    { href: '/status/', label: 'Service status' },
+  ] },
+  { title: 'Compare', links: [
+    ...comparisons.map((c) => ({ href: `/compare/${c.slug}/`, label: `vs ${c.name}` })),
+    { href: '/guides/', label: 'Guides' },
+    { href: '/#faq', label: 'FAQ' },
   ] },
   { title: 'Company', links: [
-    { href: '/#faq', label: 'FAQ' },
-    { href: demoHref, label: 'Book a demo' },
+    { href: '/about/', label: 'About' },
+    { href: '/demo/', label: 'Book a demo' },
     { href: '/contact/', label: 'Contact' },
     { href: loginHref, label: 'Log in' },
   ] },
   { title: 'Legal', links: [
     { href: '/privacy/', label: 'Privacy policy' },
     { href: '/terms/', label: 'Terms of service' },
+    { href: '/data-processing/', label: 'Data processing agreement' },
     { href: '/data-protection/', label: 'Data protection (DPDP)' },
     { href: '/refund-cancellation/', label: 'Refunds and cancellation' },
   ] },
@@ -33,7 +42,7 @@ const columns = [
           <span><b>Own</b><span>Clinic</span></span>
         </a>
         <p style="font-size:14px;margin:16px 0 0;max-width:320px">
-          Clinic management software made in Bangalore. Your data belongs to your clinic and is never sold.
+          Clinic management software made in India, for clinics across India. Your data belongs to your clinic and is never sold.
         </p>
       </div>
       {columns.map((c) => (

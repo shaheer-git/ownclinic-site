@@ -20,30 +20,7 @@ import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
-import { business } from '../config/business';
-import { plans } from '../data/pricing';
-import { site } from '../data/site';
-
-const organization = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: business.legalName || business.brand,
-  brand: business.brand,
-  ...(business.domain && { url: business.domain }),
-  ...(business.email && { email: business.email }),
-  ...(business.phone && { telephone: business.phone }),
-  ...(business.address && { address: business.address }),
-  areaServed: 'Bangalore, India',
-};
-const software = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: business.brand,
-  applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web browser',
-  description: site.description,
-  offers: plans.map((p) => ({ '@type': 'Offer', name: p.name, price: p.monthly, priceCurrency: 'INR' })),
-};
+import { organizationJsonLd as organization, softwareJsonLd as software } from '../data/schema';
 ---
 <Base>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(organization)} />

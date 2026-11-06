@@ -1,0 +1,39 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { guides, type Guide } from '../../data/guides';
+import { articleJsonLd } from '../../data/schema';
+import { demoHref } from '../../config/business';
+
+export function getStaticPaths() {
+  return guides.map((g) => ({ params: { slug: g.slug }, props: { g } }));
+}
+
+const { g } = Astro.props as { g: Guide };
+const updated = new Date(`${g.updated}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const others = guides.filter((o) => o.slug !== g.slug);
+---
+<PageLayout
+  title={g.title}
+  description={g.description}
+  crumbs={[{ label: 'Guides', href: '/guides/' }, { label: g.title, href: `/guides/${g.slug}/` }]}
+  jsonLd={[articleJsonLd(g.title, g.description, g.updated)]}
+>
+  <article class="wrap page-sec prose">
+    <h1 class="h1" style="margin:0;font-size:clamp(30px,4vw,42px)">{g.title}</h1>
+    <p class="small">{g.minutes} min read · Updated <time datetime={g.updated}>{updated}</time></p>
+    {g.sections.map((s) => (
+      <>
+        <h2>{s.h}</h2>
+        {s.p?.map((p) => <p>{p}</p>)}
+        {s.list && <ul>{s.list.map((l) => <li>{l}</li>)}</ul>}
+      </>
+    ))}
+    <p class="note">Want to see this in your own clinic’s workflow? <a href={demoHref} data-track="demo">Book a free demo</a>.</p>
+  </article>
+  <section class="wrap page-sec" aria-labelledby="more-h">
+    <h2 class="h2" id="more-h" style="font-size:28px">More guides</h2>
+    <div class="card-grid">
+      {others.map((o) => <a class="card link-card" href={`/guides/${o.slug}/`}><h3>{o.title}</h3><p>{o.short}</p></a>)}
+    </div>
+  </section>
+</PageLayout>

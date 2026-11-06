@@ -1,0 +1,24 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { comparisons } from '../../data/compare';
+---
+<PageLayout
+  title="Compare clinic software"
+  description="How OwnClinic compares with Practo Ray, HealthPlix and a paper register for Indian clinics, using each product's own public pages."
+  crumbs={[{ label: 'Compare', href: '/compare/' }]}
+>
+  <div class="wrap page-head">
+    <h1 class="h1" style="margin-left:0">Compare OwnClinic</h1>
+    <p class="lead">Honest comparisons, using each product’s own public pages and the date we checked them. Where another option suits a clinic better, we say so.</p>
+  </div>
+  <div class="wrap page-sec">
+    <div class="card-grid">
+      {comparisons.map((c) => (
+        <a class="card link-card" href={`/compare/${c.slug}/`}>
+          <h2 style="margin:0 0 6px;font-size:18px;font-weight:800">{c.title}</h2>
+          <p>{c.short}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</PageLayout>

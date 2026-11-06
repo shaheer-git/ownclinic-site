@@ -9,7 +9,7 @@ const reopen = document.querySelector<HTMLAnchorElement>('[data-demo-reopen]');
 const messages: Record<string, string> = {
   name: 'Please enter your name.',
   clinic: 'Please enter your clinic name.',
-  area: 'Please enter your area, for example Jayanagar.',
+  area: 'Please enter your city or town.',
   specialty: 'Please choose a specialty.',
   doctors: 'Please enter the number of doctors (1 to 100).',
   phone: 'Please enter a valid phone number, with at least 10 digits.',
@@ -38,7 +38,7 @@ function buildMessage(f: HTMLFormElement): string {
     "Hi, I'd like to book an OwnClinic demo.",
     `Name: ${v('name')}`,
     `Clinic: ${v('clinic')}`,
-    `Area: ${v('area')}`,
+    `City: ${v('area')}`,
     `Specialty: ${v('specialty')}`,
     `Doctors: ${v('doctors')}`,
     `Phone: ${v('phone')}`,

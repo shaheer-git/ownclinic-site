@@ -1,0 +1,33 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Walkthrough from '../components/Walkthrough.astro';
+import Features from '../components/Features.astro';
+import Roles from '../components/Roles.astro';
+import Privacy from '../components/Privacy.astro';
+import Cta from '../components/Cta.astro';
+import { softwareJsonLd } from '../data/schema';
+import { specialties } from '../data/specialties';
+---
+<PageLayout
+  title="Features"
+  description="Every OwnClinic feature for Indian clinics: online booking, token queue, vitals, prescriptions, GST billing, WhatsApp reminders, reports, specialty packs and DPDP-ready privacy."
+  crumbs={[{ label: 'Features', href: '/features/' }]}
+  jsonLd={[softwareJsonLd]}
+>
+  <div class="wrap page-head">
+    <h1 class="h1" style="margin-left:0">Everything your OPD needs, from booking to follow-up</h1>
+    <p class="lead">Register, token, vitals, consult, prescribe, bill and follow up. Each step is one screen, made for the person who does it.</p>
+  </div>
+  <Walkthrough />
+  <Features />
+  <Roles />
+  <section class="wrap page-sec" aria-labelledby="spec-h">
+    <h2 class="h2" id="spec-h">Specialty packs</h2>
+    <p class="lead">Each doctor’s consultation opens with their specialty’s complaints, tests, advice and follow-ups.</p>
+    <div class="card-grid">
+      {specialties.map((s) => <a class="card link-card" href={`/for/${s.slug}/`}><h3>{s.name}</h3><p>{s.short}</p></a>)}
+    </div>
+  </section>
+  <Privacy />
+  <div style="padding:64px 0"><Cta /></div>
+</PageLayout>
