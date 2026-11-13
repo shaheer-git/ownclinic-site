@@ -2,8 +2,8 @@
 import { business } from '../config/business';
 
 // Booking runs in src/scripts/form.ts: it opens WhatsApp with the details filled in.
-const specialties = ['General Medicine', 'Paediatrics', 'Dental', 'Dermatology', 'Gynaecology', 'ENT', 'Orthopaedics', 'Polyclinic', 'Other'];
-const areas = ['Banashankari', 'Basavanagudi', 'Bellandur', 'BTM Layout', 'Electronic City', 'HSR Layout', 'Hebbal', 'Indiranagar', 'Jayanagar', 'JP Nagar', 'Koramangala', 'Malleshwaram', 'Marathahalli', 'Rajajinagar', 'Whitefield', 'Yelahanka'];
+const specialties = ['General Medicine', 'Dental', 'Dermatology', 'Physiotherapy', 'Orthopaedics', 'Eye (Ophthalmology)', 'ENT', 'Paediatrics', 'Obstetrics and Gynaecology', 'Polyclinic', 'Other'];
+const cities = ['Ahmedabad', 'Bengaluru', 'Bhopal', 'Bhubaneswar', 'Chandigarh', 'Chennai', 'Coimbatore', 'Dehradun', 'Delhi', 'Guwahati', 'Hyderabad', 'Indore', 'Jaipur', 'Kochi', 'Kolkata', 'Lucknow', 'Madurai', 'Mangaluru', 'Mumbai', 'Mysuru', 'Nagpur', 'Patna', 'Pune', 'Surat', 'Thiruvananthapuram', 'Vadodara', 'Visakhapatnam'];
 const times = ['Morning (9 am to 12 pm)', 'Afternoon (12 to 4 pm)', 'Evening (4 to 8 pm)'];
 ---
 <div class="demo-box">
@@ -13,7 +13,7 @@ const times = ['Morning (9 am to 12 pm)', 'Afternoon (12 to 4 pm)', 'Evening (4 
     <div class="fg">
       <div class="f"><label class="ui-label" for="f-name">Your name</label><input class="ui-input" id="f-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="e-name" /><p class="err" id="e-name"></p></div>
       <div class="f"><label class="ui-label" for="f-clinic">Clinic name</label><input class="ui-input" id="f-clinic" name="clinic" autocomplete="organization" required maxlength="120" aria-describedby="e-clinic" /><p class="err" id="e-clinic"></p></div>
-      <div class="f"><label class="ui-label" for="f-area">Area of Bangalore</label><input class="ui-input" id="f-area" name="area" list="areas" required maxlength="80" aria-describedby="e-area" /><datalist id="areas">{areas.map((a) => <option value={a} />)}</datalist><p class="err" id="e-area"></p></div>
+      <div class="f"><label class="ui-label" for="f-area">City or town</label><input class="ui-input" id="f-area" name="area" list="cities" required maxlength="80" aria-describedby="e-area" /><datalist id="cities">{cities.map((a) => <option value={a} />)}</datalist><p class="err" id="e-area"></p></div>
       <div class="f"><label class="ui-label" for="f-specialty">Specialty</label><span class="ui-select"><select class="ui-input" id="f-specialty" name="specialty" required aria-describedby="e-specialty"><option value="">Choose one</option>{specialties.map((s) => <option>{s}</option>)}</select></span><p class="err" id="e-specialty"></p></div>
       <div class="f"><label class="ui-label" for="f-doctors">Number of doctors</label><input class="ui-input" id="f-doctors" name="doctors" type="number" inputmode="numeric" min="1" max="100" required aria-describedby="e-doctors" /><p class="err" id="e-doctors"></p></div>
       <div class="f"><label class="ui-label" for="f-phone">Phone</label><input class="ui-input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[+]?[0-9 \-]{10,15}" aria-describedby="e-phone" /><p class="err" id="e-phone"></p></div>

@@ -1,0 +1,98 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Pricing from '../components/Pricing.astro';
+import QaList from '../components/QaList.astro';
+import { plans, rupees, perMonth, addOns, gstExample } from '../data/pricing';
+import { faqJsonLd, softwareJsonLd } from '../data/schema';
+import { demoHref } from '../config/business';
+
+const pro = plans.find((p) => p.id === 'pro')!;
+const gst = gstExample(pro.yearly);
+
+const faq = [
+  { q: 'Are prices plus GST?', a: 'Yes. Every price on this page is before 18% GST. Your invoice shows the GST separately, so a GST-registered clinic can claim input tax credit.' },
+  { q: 'Is there a free trial?', a: 'Yes. A new clinic gets 30 days of Pro free. After that it moves to Free Queue, which stays free for as long as you use it, unless you choose a paid plan. No card is needed to start.' },
+  { q: 'Can I change plans later?', a: 'Yes, you can move up or down at any time.' },
+  { q: 'What happens if I don’t pay?', a: 'Your clinic moves to read-only. You can still see and export all your data. We never delete or hide your data because a payment is late.' },
+  { q: 'Do you take a commission on bookings or payments?', a: 'No. Online booking has 0% commission on every plan, and UPI payments go straight to your clinic’s own UPI ID.' },
+  { q: 'What if I use more WhatsApp messages than my plan includes?', a: 'Top up at ₹0.25 a message. The Messages screen shows your balance and every message sent.' },
+  { q: 'We have more than 10 doctors or several branches. What does it cost?', a: 'Add extra doctors at ₹299 a month and extra branches at ₹999 a month, or ask us for a quote for the whole group.' },
+  { q: 'Can I get a refund?', a: 'Cancel any time with no fee. A yearly plan can be fully refunded within 14 days of the first yearly payment; after that it runs to the end of the paid year. Monthly plans stop at the end of the month. The refunds and cancellation page has the details.' },
+];
+---
+<PageLayout
+  title="Pricing"
+  description="OwnClinic pricing for Indian clinics: a free token-queue plan, then Starter ₹599, Pro ₹1,199 and Clinic Plus ₹2,499 a month plus GST. Yearly saves 2 months. 0% commission."
+  crumbs={[{ label: 'Pricing', href: '/pricing/' }]}
+  jsonLd={[softwareJsonLd, faqJsonLd(faq)]}
+>
+  <div class="wrap page-head">
+    <h1 class="h1" style="margin-left:0">Flat pricing for clinics across India</h1>
+    <p class="lead">One price per clinic, not per patient. Online booking on every plan with 0% commission, no ads, and your data always yours to export.</p>
+  </div>
+
+  <Pricing />
+
+  <section class="wrap page-sec" aria-labelledby="compare-h">
+    <h2 class="h2" id="compare-h">Compare the plans</h2>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th scope="col">Plan</th><th scope="col">Who it’s for</th><th scope="col" class="num">Monthly</th><th scope="col" class="num">Yearly</th><th scope="col">Doctors</th><th scope="col">Staff</th><th scope="col">WhatsApp</th></tr>
+        </thead>
+        <tbody>
+          {plans.map((p) => (
+            <tr>
+              <th scope="row">{p.name}</th>
+              <td>{p.forWho}</td>
+              <td class="num">{p.monthly ? rupees(p.monthly) : 'Free'}</td>
+              <td class="num">{p.yearly ? <>{rupees(p.yearly)}<br /><span class="small">{perMonth(p.yearly)} a month</span></> : 'Free'}</td>
+              <td>{p.doctors}</td>
+              <td>{p.staff}</td>
+              <td>{p.messages}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Prices before 18% GST.</p>
+  </section>
+
+  <section class="wrap page-sec" aria-labelledby="addons-h">
+    <h2 class="h2" id="addons-h">Add-ons</h2>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th scope="col">Add-on</th><th scope="col">Price</th><th scope="col">When you need it</th></tr></thead>
+        <tbody>{addOns.map((a) => <tr><th scope="row">{a.name}</th><td>{a.price}</td><td>{a.note}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap page-sec" aria-labelledby="gst-h">
+    <h2 class="h2" id="gst-h">What you actually pay: a worked example</h2>
+    <p class="lead">A 3-doctor clinic on Pro, paying yearly.</p>
+    <div class="tbl-wrap" style="max-width:560px">
+      <table class="tbl">
+        <tbody>
+          <tr><th scope="row">Pro, yearly</th><td class="num">{gst.base}</td></tr>
+          <tr><th scope="row">GST at 18%</th><td class="num">{gst.gst}</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total for the year</td><td class="num">{gst.total}</td></tr></tfoot>
+      </table>
+    </div>
+    <p>That is about {gst.monthly} a month, GST included, for 3 doctors, 6 staff logins and 1,500 WhatsApp messages a month. A GST-registered clinic can claim the GST back as input tax credit.</p>
+  </section>
+
+  <section class="wrap page-sec" aria-labelledby="quote-h">
+    <div class="card" style="padding:24px">
+      <h2 class="h2" id="quote-h" style="font-size:28px;margin-top:0">Larger practice or a group of clinics?</h2>
+      <p class="lead">For more than 10 doctors, more than 3 branches, or a hospital OPD, we’ll quote one price for the whole group.</p>
+      <p style="margin:16px 0 0"><a href={demoHref} class="btn btn-p" data-track="demo"><span>Ask for a quote</span></a></p>
+    </div>
+  </section>
+
+  <section class="wrap page-sec" aria-labelledby="pfaq-h">
+    <h2 class="h2" id="pfaq-h">Pricing questions</h2>
+    <QaList items={faq} />
+  </section>
+</PageLayout>

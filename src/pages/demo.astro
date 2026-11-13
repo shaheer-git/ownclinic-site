@@ -1,0 +1,17 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Cta from '../components/Cta.astro';
+import GetStarted from '../components/GetStarted.astro';
+---
+<PageLayout
+  title="Book a free demo"
+  description="Book a free 20-minute OwnClinic demo on WhatsApp or a video call, from anywhere in India. We walk through a full OPD visit using your clinic's workflow."
+  crumbs={[{ label: 'Book a demo', href: '/demo/' }]}
+>
+  <div class="wrap page-head">
+    <h1 class="h1" style="margin-left:0">Book a free demo</h1>
+    <p class="lead">20 minutes, on a video call from anywhere in India. We walk through a full visit, from token to follow-up, using your clinic’s own workflow. No obligation.</p>
+  </div>
+  <div style="padding:32px 0"><Cta /></div>
+  <GetStarted />
+</PageLayout>

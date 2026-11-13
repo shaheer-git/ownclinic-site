@@ -1,0 +1,63 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { business } from '../config/business';
+
+// Draft for legal review. Part of the Terms of service. Keep the security list in step with the app's
+// 06-security.md and the hosting details with /privacy/.
+const name = business.legalName || business.brand;
+const contact = business.email ? business.email : 'the email address on our contact page';
+const updated = '5 November 2026';
+---
+<LegalLayout title="Data processing agreement" description="How OwnClinic processes patient data as a clinic's Data Processor under India's DPDP Act 2023: instructions, security, sub-processors, breaches, deletion and audits.">
+  <p><em>Last updated: {updated}</em></p>
+  <p>This Data Processing Agreement ("DPA") is part of the <a href="/terms/">Terms of service</a> between {name} ("OwnClinic", "we") and the clinic that uses OwnClinic ("the clinic"). It sets out how we process personal data on the clinic’s behalf under the Digital Personal Data Protection Act, 2023 and the rules made under it.</p>
+
+  <h2>1. Roles</h2>
+  <p>The clinic is the Data Fiduciary for the personal data of its patients and their family members that it enters into the Service ("Clinic Data"). OwnClinic is the clinic’s Data Processor for Clinic Data.</p>
+
+  <h2>2. What we process</h2>
+  <ul>
+    <li><strong>People:</strong> patients, their family members or guardians, and the clinic’s staff.</li>
+    <li><strong>Data:</strong> identity and contact details, visits, appointments, vitals, diagnoses, prescriptions, bills, payments, consents and messages.</li>
+    <li><strong>Purpose:</strong> only to provide the Service to the clinic, as described in the Terms, and as the clinic instructs through its use of the Service.</li>
+    <li><strong>Duration:</strong> for as long as the clinic uses the Service, and then until deletion under section 9.</li>
+  </ul>
+
+  <h2>3. Instructions</h2>
+  <p>We process Clinic Data only on the clinic’s documented instructions. Using the Service and its settings counts as those instructions. We do not use Clinic Data for our own purposes, for advertising, to train AI models, or to sell. If we think an instruction breaks the law, we will tell the clinic.</p>
+
+  <h2>4. Confidentiality</h2>
+  <p>Only our staff who need access to support or run the Service can reach Clinic Data. They are bound to keep it confidential, and their access is logged.</p>
+
+  <h2>5. Security</h2>
+  <p>We keep reasonable security safeguards in place, including:</p>
+  <ul>
+    <li>encryption in transit and at rest;</li>
+    <li>separation of each clinic’s data from every other clinic’s;</li>
+    <li>role-based access and a second sign-in step for owners and doctors;</li>
+    <li>an audit log of every view and change of a patient record, available to the clinic owner;</li>
+    <li>signed prescriptions locked against change, with corrections kept as new versions;</li>
+    <li>backups, monitoring, and regular review of our security.</li>
+  </ul>
+
+  <h2>6. Sub-processors</h2>
+  <p>We use other companies to help run the Service, such as cloud hosting in India, WhatsApp and SMS delivery, email and payments. Each is bound by a written contract with protections no weaker than this DPA. We keep a list of our sub-processors, which we will share on request, and we will tell clinic owners before adding or replacing one, so the clinic can object. If the objection can’t be resolved, the clinic may end the Service and receive a pro-rata refund of prepaid fees for the unused period.</p>
+
+  <h2>7. Helping the clinic</h2>
+  <p>The Service lets the clinic find, export, correct and erase a patient’s data, and record and withdraw consent. If we receive a request from a patient directly, we pass it to the clinic without delay and don’t answer it ourselves unless the clinic asks us to. We also give reasonable help with the clinic’s other duties under the DPDP Act.</p>
+
+  <h2>8. Personal data breaches</h2>
+  <p>If we become aware of a breach affecting Clinic Data, we will tell the clinic without undue delay, with what we know about what happened, the data and people affected, and the steps taken. We will help the clinic meet its duties to inform the Data Protection Board and the people affected.</p>
+
+  <h2>9. Return and deletion</h2>
+  <p>The clinic can export all Clinic Data at any time, including in read-only mode. When the agreement ends, the clinic keeps export access for a notice period. After that we delete Clinic Data from the Service, and from backups as they expire, except where the law requires us to keep it. On request, we confirm deletion in writing.</p>
+
+  <h2>10. Audits</h2>
+  <p>On reasonable written notice, and no more than once a year unless there has been a breach, we will give the clinic the information it reasonably needs to confirm we meet this DPA, such as answers to a security questionnaire and summaries of our controls.</p>
+
+  <h2>11. Location</h2>
+  <p>Clinic Data is hosted in India. A sub-processor may process limited data outside India only where needed to provide its service (for example, delivering a WhatsApp message) and as Indian law allows.</p>
+
+  <h2>12. Contact</h2>
+  <p>Write about this DPA to {contact}.</p>
+</LegalLayout>

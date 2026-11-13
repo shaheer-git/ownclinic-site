@@ -335,7 +335,7 @@
   .cta p { margin: 14px 0 0; color: var(--on-teal); font-size: 17px; }
   .cta-btns { display: flex; flex-direction: column; gap: 12px; }
   .foot { background: var(--deeper); color: var(--on-dark); padding: 64px 0 32px; margin-top: 104px; }
-  .foot-g { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; }
+  .foot-g { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 32px; }
   .foot h2 { color: #fff; font-size: 14px; margin: 0 0 14px; letter-spacing: .04em; }
   .foot ul { list-style: none; padding: 0; margin: 0; }
   .foot a { color: var(--on-dark); text-decoration: none; font-size: 14px; display: inline-block; padding: 5px 0; }
@@ -387,6 +387,7 @@
   .feat-tabs { margin-top: 32px; }
   .feat { border-top: 0; padding: 40px 0 0; }
   .feat[hidden] { display: none; }
+  .plan-for { margin: 6px 0 0; font-size: 14px; color: var(--fg); }
   .plan-inc { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--wash); color: var(--deep); font-size: 14px; font-weight: 600; }
   .start-g { list-style: none; padding: 0; margin: 44px 0 0; }
   .start-g h3 { margin: 0; font-size: 17px; font-weight: 700; }
@@ -445,6 +446,48 @@
   .founder { padding: 20px; display: flex; gap: 16px; align-items: center; }
   .founder img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: none; }
   .founder h3 { margin: 0; font-size: 18px; }
+
+  /* Inner pages: breadcrumbs, page heading, readable prose, data tables, card grids. */
+  .crumbs { padding-top: 24px; font-size: 14px; color: var(--muted); }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .crumbs li + li::before { content: '/'; margin-right: 6px; color: var(--border-strong); }
+  .crumbs a { color: var(--muted); text-decoration: underline; }
+  .page-head { padding: 32px 0 8px; }
+  .page-head .h1 { font-size: clamp(32px, 4.5vw, 48px); }
+  .prose { max-width: 760px; }
+  .wrap.prose { max-width: 1200px; }
+  .wrap.prose > * { max-width: 760px; }
+  .prose h2 { margin: 36px 0 10px; font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
+  .prose h3 { margin: 24px 0 8px; font-size: 18px; font-weight: 700; }
+  .prose p, .prose li { font-size: 17px; line-height: 1.65; color: var(--fg); }
+  .prose p { margin: 0 0 14px; }
+  .prose ul, .prose ol { padding-left: 22px; margin: 0 0 14px; }
+  .prose ul { list-style: disc; }
+  .prose ol { list-style: decimal; }
+  .prose li { margin-bottom: 6px; }
+  .prose a { color: var(--teal); text-decoration: underline; }
+  .tbl-wrap { overflow-x: auto; margin: 8px 0 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .tbl th, .tbl td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+  .tbl thead th { background: var(--wash); color: var(--muted-label); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .tbl tr:last-child td { border-bottom: 0; }
+  .tbl td.num, .tbl th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tbl tfoot td { font-weight: 800; background: var(--wash); }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin: 20px 0; }
+  .link-card { display: block; padding: 20px; color: var(--fg); }
+  .link-card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+  .link-card p { margin: 0; font-size: 15px; color: var(--muted); }
+  .link-card:hover { border-color: var(--border-strong); }
+  .note { padding: 14px 16px; border-radius: 12px; background: var(--wash); font-size: 15px; }
+  .sources { font-size: 14px; color: var(--muted); }
+  .sources a { color: var(--muted); }
+  .status-row { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .page-sec { padding: 40px 0; }
+  .page-sec .faq { margin: 20px 0 0; max-width: 760px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; padding: 0; list-style: none; }
+  .chips li { padding: 6px 12px; border-radius: 999px; background: var(--wash); color: var(--deep); font-size: 14px; font-weight: 600; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
 
   /* demo form */
   /* Form controls in the shadcn style (Label, Input, NativeSelect, Date Picker), matching the app. */

@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+
+// A plain list of questions and answers for inner pages. The page adds FAQPage JSON-LD with faqJsonLd().
+interface Props { items: { q: string; a: string }[] }
+const { items } = Astro.props;
+---
+<div class="faq">
+  {items.map((f) => (
+    <details>
+      <summary>{f.q}<Icon name="plus" stroke={2.4} /></summary>
+      <p>{f.a}</p>
+    </details>
+  ))}
+</div>

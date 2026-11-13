@@ -1,0 +1,79 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import QaList from '../../components/QaList.astro';
+import { specialties, type Specialty } from '../../data/specialties';
+import { rupees } from '../../data/pricing';
+import { faqJsonLd } from '../../data/schema';
+import { demoHref } from '../../config/business';
+
+export function getStaticPaths() {
+  return specialties.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+
+const { s } = Astro.props as { s: Specialty };
+const others = specialties.filter((o) => o.slug !== s.slug);
+---
+<PageLayout
+  title={`${s.name} clinic software`}
+  description={s.description}
+  crumbs={[{ label: 'By specialty', href: '/for/' }, { label: s.name, href: `/for/${s.slug}/` }]}
+  jsonLd={[faqJsonLd(s.faq)]}
+>
+  <div class="wrap page-head">
+    <h1 class="h1" style="margin-left:0">OwnClinic for {s.name} clinics</h1>
+    <p class="lead">{s.intro}</p>
+    <p style="margin:20px 0 0"><a href={demoHref} class="btn btn-p" data-track="demo"><span>Book a free demo</span></a></p>
+  </div>
+
+  <section class="wrap page-sec prose" aria-labelledby="day-h">
+    <h2 id="day-h">How a day runs</h2>
+    <ol>{s.dayNotes.map((n) => <li>{n}</li>)}</ol>
+    <p class="small">Follow-up reminders on WhatsApp are on the Pro plan and above. <a href="/pricing/">See pricing</a>.</p>
+  </section>
+
+  <section class="wrap page-sec" aria-labelledby="chips-h">
+    <h2 class="h2" id="chips-h" style="font-size:28px">Ready on the consultation screen</h2>
+    <div class="two-col">
+      <div>
+        <h3>Complaints, one tap each</h3>
+        <ul class="chips">{s.complaints.map((c) => <li>{c}</li>)}</ul>
+      </div>
+      <div>
+        <h3>Common investigations</h3>
+        <ul class="chips">{s.tests.map((c) => <li>{c}</li>)}</ul>
+      </div>
+    </div>
+    <p>Follow-up in {s.followUps}, set with one tap. Diagnoses carry ICD-10 codes and lab tests carry LOINC codes where one exists, so your records are ready for ABDM later.</p>
+  </section>
+
+  {s.tariff.length > 0 && (
+    <section class="wrap page-sec" aria-labelledby="tariff-h">
+      <h2 class="h2" id="tariff-h" style="font-size:28px">A starter tariff, ready to edit</h2>
+      <p class="lead">When you add your first doctor with this specialty, these services are added to your tariff. Change any rate to your own; we never overwrite an item you already have.</p>
+      <div class="tbl-wrap" style="max-width:560px">
+        <table class="tbl">
+          <thead><tr><th scope="col">Service</th><th scope="col" class="num">Starting rate</th></tr></thead>
+          <tbody>{s.tariff.map((t) => <tr><td>{t.name}</td><td class="num">{rupees(t.rupees)}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  <section class="wrap page-sec prose" aria-labelledby="later-h">
+    <h2 id="later-h">Coming later</h2>
+    <p>These are planned, not built yet. We’ll tell pilot clinics first when they are ready.</p>
+    <ul>{s.later.map((l) => <li>{l}</li>)}</ul>
+  </section>
+
+  <section class="wrap page-sec" aria-labelledby="sfaq-h">
+    <h2 class="h2" id="sfaq-h" style="font-size:28px">Questions</h2>
+    <QaList items={s.faq} />
+  </section>
+
+  <section class="wrap page-sec" aria-labelledby="other-h">
+    <h2 class="h2" id="other-h" style="font-size:28px">Other specialties</h2>
+    <div class="card-grid">
+      {others.map((o) => <a class="card link-card" href={`/for/${o.slug}/`}><h3>{o.name}</h3><p>{o.short}</p></a>)}
+    </div>
+  </section>
+</PageLayout>

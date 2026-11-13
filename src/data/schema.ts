@@ -1,0 +1,50 @@
+import { business } from '../config/business';
+import { plans } from './pricing';
+import { site } from './site';
+
+// JSON-LD shared by the home page and inner pages.
+
+export const faqJsonLd = (items: { q: string; a: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+});
+
+export const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: business.legalName || business.brand,
+  brand: business.brand,
+  ...(business.domain && { url: business.domain }),
+  ...(business.email && { email: business.email }),
+  ...(business.phone && { telephone: business.phone }),
+  ...(business.address && { address: business.address }),
+  areaServed: { '@type': 'Country', name: 'India' },
+};
+
+export const softwareJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: business.brand,
+  applicationCategory: 'BusinessApplication',
+  applicationSubCategory: 'Clinic management software',
+  operatingSystem: 'Web browser',
+  description: site.description,
+  offers: plans.map((p) => ({
+    '@type': 'Offer',
+    name: p.name,
+    price: p.monthly,
+    priceCurrency: 'INR',
+    description: `${p.forWho} ${p.monthly ? 'Price per month, plus 18% GST.' : 'Free.'}`,
+  })),
+};
+
+export const articleJsonLd = (title: string, description: string, updated: string) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  dateModified: updated,
+  author: { '@type': 'Organization', name: business.brand },
+  publisher: { '@type': 'Organization', name: business.brand },
+});
