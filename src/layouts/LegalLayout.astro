@@ -6,17 +6,15 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description: string;
-  draft?: boolean;
   noindex?: boolean;
 }
 
-const { title, description, draft = true, noindex = false } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 ---
 <Base title={`${title} | OwnClinic`} description={description} noindex={noindex}>
   <Header />
   <main id="main" class="wrap legal">
     <h1>{title}</h1>
-    {draft && <p class="draft-note">Draft, under legal review</p>}
     <slot />
   </main>
   <Footer />

@@ -14,7 +14,7 @@ import { demoHref, loginHref } from '../config/business';
       {nav.map((item) => <a href={item.href}>{item.label}</a>)}
     </nav>
     <div class="hdr-cta">
-      <a href={loginHref} class="login">Log in</a>
+      {loginHref && <a href={loginHref} class="login" target="_blank" rel="noopener" aria-label="Log in (opens in a new tab)">Log in</a>}
       <a href={demoHref} class="btn btn-p btn-hdr" data-track="demo">
         <span class="long">Book a free demo</span>
         <span class="short">Demo</span>
