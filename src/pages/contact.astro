@@ -1,14 +1,85 @@
 ---
-import LegalLayout from '../layouts/LegalLayout.astro';
-import { business, telHref } from '../config/business';
+import PageLayout from '../layouts/PageLayout.astro';
+import { business, demoHref, loginHref, telHref } from '../config/business';
+
+// One page that answers "how do I reach you?": a few clear choices, then the
+// business details from business.ts (each shows only once it is filled in).
+const waNumber = business.whatsapp ? `+${business.whatsapp.slice(0, 2)} ${business.whatsapp.slice(2, 7)} ${business.whatsapp.slice(7)}` : '';
+const waHref = business.whatsapp
+  ? `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hi OwnClinic, I have a question about ')}`
+  : '';
+const details = [
+  business.legalName && { label: 'Business name', value: business.legalName },
+  business.address && { label: 'Address', value: business.address },
+  business.hours && { label: 'Hours', value: business.hours },
+].filter((d): d is { label: string; value: string } => Boolean(d));
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: business.legalName || business.brand,
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'sales and support',
+      areaServed: 'IN',
+      ...(business.whatsapp && { telephone: `+${business.whatsapp}` }),
+      ...(business.email && { email: business.email }),
+    },
+  ],
+};
 ---
-<LegalLayout title="Contact" description="Contact OwnClinic: business name, address, email, phone and hours." draft={false}>
-  <dl class="contact-list">
-    {business.legalName && <><dt>Business name</dt><dd>{business.legalName}</dd></>}
-    {business.address && <><dt>Address</dt><dd>{business.address}</dd></>}
-    {business.email && <><dt>Email</dt><dd><a href={`mailto:${business.email}`}>{business.email}</a></dd></>}
-    {telHref && <><dt>Phone</dt><dd><a href={telHref}>{business.phone}</a></dd></>}
-    {business.hours && <><dt>Hours</dt><dd>{business.hours}</dd></>}
-  </dl>
-  <p>To book a demo or join the pilot, use the <a href="/#demo">demo form</a>.</p>
-</LegalLayout>
+<PageLayout
+  title="Contact"
+  description="Talk to OwnClinic on WhatsApp, book a free demo, or log in to your clinic."
+  crumbs={[{ label: 'Contact', href: '/contact/' }]}
+  jsonLd={[organization]}
+>
+  <div class="wrap page-head">
+    <h1 class="h1" style="margin-left:0">Talk to us</h1>
+    <p class="lead">The quickest way to reach us is WhatsApp. Choose what you need below.</p>
+  </div>
+
+  <section class="wrap page-sec" aria-label="Ways to reach us">
+    <div class="card-grid">
+      {waHref && (
+        <a class="card link-card" href={waHref} target="_blank" rel="noopener" data-track="contact-whatsapp">
+          <h2 style="margin:0 0 6px;font-size:18px;font-weight:800">Chat on WhatsApp</h2>
+          <p>Questions about OwnClinic, pricing, or your clinic’s account.</p>
+          <p class="small" style="margin-top:10px">{waNumber}</p>
+        </a>
+      )}
+      <a class="card link-card" href={demoHref} data-track="demo">
+        <h2 style="margin:0 0 6px;font-size:18px;font-weight:800">Book a free demo</h2>
+        <p>A 20-minute video call. We walk through a full visit, from token to follow-up, using your clinic’s workflow.</p>
+      </a>
+      {loginHref && (
+        <a class="card link-card" href={loginHref} target="_blank" rel="noopener" aria-label="Already using OwnClinic? Log in (opens in a new tab)">
+          <h2 style="margin:0 0 6px;font-size:18px;font-weight:800">Already using OwnClinic?</h2>
+          <p>Log in to your clinic. Forgot your password? Use “Forgot password?” on the sign-in page.</p>
+        </a>
+      )}
+    </div>
+  </section>
+
+  <section class="wrap page-sec prose" aria-labelledby="help-h">
+    <h2 id="help-h">Help for clinics using OwnClinic</h2>
+    <ul>
+      <li>For a problem in the app, message us on WhatsApp with your clinic name and what you were doing. A screenshot helps.</li>
+      <li>Patients: for an appointment or your records, please contact your clinic directly.</li>
+      <li>Planned maintenance and incidents: see <a href="/status/">Service status</a>.</li>
+      <li>Your data and privacy: see the <a href="/privacy/">Privacy policy</a> and <a href="/data-protection/">Data protection</a>.</li>
+    </ul>
+  </section>
+
+  {(details.length > 0 || business.email || telHref) && (
+    <section class="wrap page-sec prose" aria-labelledby="details-h">
+      <h2 id="details-h">Our details</h2>
+      <dl class="contact-list">
+        {details.map((d) => <><dt>{d.label}</dt><dd>{d.value}</dd></>)}
+        {business.email && <><dt>Email</dt><dd><a href={`mailto:${business.email}`}>{business.email}</a></dd></>}
+        {telHref && <><dt>Phone</dt><dd><a href={telHref}>{business.phone}</a></dd></>}
+      </dl>
+    </section>
+  )}
+</PageLayout>

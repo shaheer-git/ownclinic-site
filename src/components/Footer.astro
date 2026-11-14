@@ -22,7 +22,7 @@ const columns = [
     { href: '/about/', label: 'About' },
     { href: '/demo/', label: 'Book a demo' },
     { href: '/contact/', label: 'Contact' },
-    { href: loginHref, label: 'Log in' },
+    ...(loginHref ? [{ href: loginHref, label: 'Log in', newTab: true }] : []),
   ] },
   { title: 'Legal', links: [
     { href: '/privacy/', label: 'Privacy policy' },
@@ -48,7 +48,9 @@ const columns = [
       {columns.map((c) => (
         <nav aria-label={c.title}>
           <h2>{c.title}</h2>
-          <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          <ul>{c.links.map((l) => <li>{'newTab' in l && l.newTab
+            ? <a href={l.href} target="_blank" rel="noopener" aria-label={`${l.label} (opens in a new tab)`}>{l.label}</a>
+            : <a href={l.href}>{l.label}</a>}</li>)}</ul>
         </nav>
       ))}
     </div>
