@@ -18,7 +18,7 @@ export const business = {
   whatsapp: '919019095749', // digits with country code, e.g. 919845000000. Demo booking needs this.
   phone: '', // as shown on the site, e.g. +91 98450 00000
   email: '',
-  appUrl: 'https://ownclinic.development.catalystappsail.in/login', // the app's sign-in page, opened in a new tab
+  appUrl: 'https://app.ownclinic.in/login', // the app's sign-in page, opened in a new tab
   domain: '', // production site, e.g. https://www.example.com
   plausibleDomain: '', // Plausible site ID, e.g. example.com; empty means no analytics
   founders: [] as Founder[],
