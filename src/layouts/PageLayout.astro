@@ -1,9 +1,9 @@
----
 import Base from './Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import { business } from '../config/business';
+import { seo } from '../data/seo';
 
 // Every inner page: header, a breadcrumb trail (shown and as BreadcrumbList JSON-LD), footer.
 interface Crumb { label: string; href: string }
@@ -16,6 +16,14 @@ interface Props {
 }
 
 const { title, description, crumbs = [], jsonLd = [] } = Astro.props;
+
+// SEO overrides from src/data/seo.ts (keyword-focused title + description per URL)
+let path = Astro.url.pathname;
+if (!path.endsWith('/')) path += '/';
+const pageSeo = seo[path];
+const finalTitle = pageSeo?.title ?? ${title} | OwnClinic;
+const finalDescription = pageSeo?.description ?? description;
+
 const trail = [{ label: 'Home', href: '/' }, ...crumbs];
 const abs = (href: string) => (business.domain ? new URL(href, business.domain).href : href);
 const breadcrumb = {
@@ -24,7 +32,7 @@ const breadcrumb = {
   itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: abs(c.href) })),
 };
 ---
-<Base title={`${title} | OwnClinic`} description={description}>
+<Base title={finalTitle} description={finalDescription}>
   {crumbs.length > 0 && <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}
   {jsonLd.map((j) => <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(j)} />)}
   <Header />
