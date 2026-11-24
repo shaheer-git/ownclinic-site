@@ -1,5 +1,9 @@
 User-agent: *
+Allow: /
 Disallow: /l/
+Disallow: /status/
+
+Sitemap: https://ownclinic.in/sitemap.xml
 
 <script type="application/ld+json">
 {
