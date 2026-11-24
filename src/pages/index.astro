@@ -22,7 +22,10 @@ import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import { organizationJsonLd as organization, softwareJsonLd as software } from '../data/schema';
 ---
-<Base>
+<Base
+  title="Clinic Management Software India | OwnClinic"
+  description="Clinic management software for Indian doctors: online booking, OPD tokens, e-prescriptions in regional languages, GST billing and WhatsApp reminders."
+>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(organization)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(software)} />
   <Header />
