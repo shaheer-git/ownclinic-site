@@ -1,0 +1,13 @@
+// Canonical URL + robots tag for every page (used in Base.astro <head>)
+import { seo, SITE } from '../data/seo';
+
+let path = Astro.url.pathname;
+if (!path.endsWith('/')) path += '/';
+const page = seo[path];
+const canonical = SITE + path;
+const robots = page?.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large';
+---
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={robots} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content="en_IN" />
