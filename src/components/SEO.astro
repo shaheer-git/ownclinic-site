@@ -1,0 +1,83 @@
+---
+// SEO tags for every page. Put <SEO /> inside <head> in your main layout,
+// and REMOVE the old <title>, <meta name="description"> and og:* tags there.
+//
+// It adds: title, description, canonical, robots, Open Graph, Twitter card,
+// BreadcrumbList schema on every sub-page and Article schema on guides.
+// It does NOT touch the Organization / SoftwareApplication / FAQPage schema
+// already on your homepage; keep those as they are.
+import { seo, SITE } from '../data/seo';
+
+interface Props {
+  image?: string;          // e.g. '/og/home.png' (1200x630). Optional.
+  datePublished?: string;  // guides only, e.g. '2026-11-01'
+  dateModified?: string;
+}
+const { image = '/og-default.png', datePublished, dateModified } = Astro.props;
+
+let path = Astro.url.pathname;
+if (!path.endsWith('/')) path += '/';
+const page = seo[path];
+
+const title = page?.title ?? 'OwnClinic | Clinic Management Software India';
+const description =
+  page?.description ??
+  'Clinic management software for Indian clinics: booking, tokens, prescriptions, GST billing and WhatsApp reminders.';
+const canonical = SITE + path;
+const imageUrl = image.startsWith('http') ? image : SITE + image;
+
+const LABELS: Record<string, string> = {
+  features: 'Features', for: 'Specialties', pricing: 'Pricing', compare: 'Compare',
+  guides: 'Guides', about: 'About', demo: 'Demo', contact: 'Contact',
+};
+const parts = path.split('/').filter(Boolean);
+const crumbs = [{ name: 'Home', url: SITE + '/' }];
+parts.forEach((p, i) => {
+  const url = SITE + '/' + parts.slice(0, i + 1).join('/') + '/';
+  const pageH1 = seo['/' + parts.slice(0, i + 1).join('/') + '/']?.h1;
+  crumbs.push({ name: i === parts.length - 1 && pageH1 ? pageH1 : LABELS[p] ?? p, url });
+});
+
+const graph: any[] = [];
+if (parts.length) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })),
+  });
+}
+if (page?.type === 'article') {
+  graph.push({
+    '@type': 'Article',
+    headline: page.h1,
+    description,
+    mainEntityOfPage: canonical,
+    image: imageUrl,
+    inLanguage: 'en-IN',
+    ...(datePublished && { datePublished }),
+    ...((dateModified || datePublished) && { dateModified: dateModified ?? datePublished }),
+    author: { '@type': 'Organization', name: 'OwnClinic', url: SITE + '/' },
+    publisher: { '@type': 'Organization', name: 'OwnClinic', url: SITE + '/' },
+  });
+}
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={page?.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+
+<meta property="og:type" content={page?.type === 'article' ? 'article' : 'website'} />
+<meta property="og:site_name" content="OwnClinic" />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+{graph.length > 0 && (
+  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+)}
