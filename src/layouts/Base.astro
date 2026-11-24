@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { site } from '../data/site';
 import { business } from '../config/business';
+import { seo } from '../data/seo';
 import jakartaFont from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
 
 interface Props {
@@ -11,8 +12,14 @@ interface Props {
 }
 
 const { title = site.title, description = site.description, noindex = false } = Astro.props;
-const canonical = business.domain ? new URL(Astro.url.pathname, business.domain).href : undefined;
-const ogImage = business.domain ? new URL('/og-image.png', business.domain).href : '/og-image.png';
+
+// Always build absolute URLs, even if business.domain is not set in the environment.
+const domain = business.domain || 'https://ownclinic.in';
+let path = Astro.url.pathname;
+if (!path.endsWith('/') && !path.includes('.')) path += '/';
+const canonical = new URL(path, domain).href;
+const ogImage = new URL('/og-image.png', domain).href;
+const isNoindex = noindex || seo[path]?.noindex === true;
 ---
 <!doctype html>
 <html lang="en">
@@ -21,8 +28,8 @@ const ogImage = business.domain ? new URL('/og-image.png', business.domain).href
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {canonical && <link rel="canonical" href={canonical} />}
-    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={isNoindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <link rel="preload" href={jakartaFont} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0F766E" />
@@ -30,13 +37,16 @@ const ogImage = business.domain ? new URL('/og-image.png', business.domain).href
     <meta property="og:site_name" content="OwnClinic" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="OwnClinic: run your waiting room, not a paper register" />
-    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image:alt" content="OwnClinic: clinic management software for Indian clinics" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     {business.plausibleDomain && <script is:inline defer data-domain={business.plausibleDomain} src="https://plausible.io/js/script.js"></script>}
     <script is:inline>
       // Hide animated content only when motion is wanted, and show it again if the motion
