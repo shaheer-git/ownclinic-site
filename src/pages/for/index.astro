@@ -1,4 +1,5 @@
 ---
+import { h1For, ledeFor } from '../../data/seo';
 import PageLayout from '../../layouts/PageLayout.astro';
 import { specialties } from '../../data/specialties';
 ---
@@ -8,8 +9,9 @@ import { specialties } from '../../data/specialties';
   crumbs={[{ label: 'By specialty', href: '/for/' }]}
 >
   <div class="wrap page-head">
-    <h1 class="h1" style="margin-left:0">Built for your specialty</h1>
+    <h1 class="h1" style="margin-left:0">{h1For(Astro.url, 'Built for your specialty')}</h1>
     <p class="lead">Each doctor in OwnClinic has a specialty. Their consultation opens with that specialty’s complaints, tests, advice and follow-up intervals, and the clinic’s tariff starts with that specialty’s common services. A polyclinic can have doctors of every specialty on one account.</p>
+    {ledeFor(Astro.url) && <p class="lead lede">{ledeFor(Astro.url)}</p>}
   </div>
   <div class="wrap page-sec">
     <div class="card-grid">

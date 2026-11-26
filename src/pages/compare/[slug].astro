@@ -1,4 +1,5 @@
 ---
+import { h1For, ledeFor } from '../../data/seo';
 import PageLayout from '../../layouts/PageLayout.astro';
 import { comparisons, type Comparison } from '../../data/compare';
 import { demoHref } from '../../config/business';
@@ -15,8 +16,9 @@ const { c } = Astro.props as { c: Comparison };
   crumbs={[{ label: 'Compare', href: '/compare/' }, { label: c.title, href: `/compare/${c.slug}/` }]}
 >
   <div class="wrap page-head">
-    <h1 class="h1" style="margin-left:0">{c.title}</h1>
+    <h1 class="h1" style="margin-left:0">{h1For(Astro.url, c.title)}</h1>
     <p class="lead">{c.intro}</p>
+    {ledeFor(Astro.url) && <p class="lead lede">{ledeFor(Astro.url)}</p>}
   </div>
 
   <section class="wrap page-sec" aria-labelledby="tbl-h">

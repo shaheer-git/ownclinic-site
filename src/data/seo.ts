@@ -1,5 +1,6 @@
 // SEO data for every page on ownclinic.in
-// Used by src/components/SEO.astro. Key = page path exactly as in the URL.
+// Used by PageLayout (title, description), Base (noindex), astro.config (sitemap) and each page's
+// heading (h1For, ledeFor below). Key = page path exactly as in the URL.
 //
 // Rules followed:
 //  - title  <= 60 characters (Google cuts longer ones)
@@ -246,3 +247,41 @@ export const seo: Record<string, PageSeo> = {
   '/refund-cancellation/': { title: 'Refunds and Cancellation | OwnClinic', description: 'The OwnClinic refund and cancellation policy for clinic subscriptions: how to cancel, when refunds apply and how long they take to process.', h1: 'Refunds and cancellation', keyword: '' },
   '/status/': { title: 'Service Status | OwnClinic', description: 'Current service status of OwnClinic.', h1: 'Service status', keyword: '', noindex: true },
 };
+
+// One plain sentence per page, shown under the page heading, that uses the page's secondary
+// search terms in normal words. Visible text only: never hide keywords (Google penalises it).
+export const ledes: Record<string, string> = {
+  '/': 'One app for the whole clinic: clinic software for the front desk, OPD management software for the queue, patient management software for records and e-prescription software for the doctor. Doctor software made in India, for clinics across India.',
+  '/features/': 'Appointment booking software for doctors, an OPD token system, GST billing software for clinics and WhatsApp appointment reminders, all in one place.',
+  '/pricing/': 'Clinic management software price in India, made simple: one flat monthly fee per clinic, so you always know your clinic software cost. Affordable clinic software with no per-patient fees.',
+  '/for/': 'Specialty clinic software for general physicians, dentists, skin, physiotherapy, orthopaedic, eye, ENT, child and women’s health clinics.',
+  '/for/general-medicine/': 'GP clinic software for India: the family doctor software that runs your token queue, prescriptions, bills and follow-ups.',
+  '/for/dental/': 'Dental software for India that works as dentist appointment software too: sittings, recalls and procedure bills in one place.',
+  '/for/dermatology/': 'Skin clinic software for India that also suits cosmetology clinics: consultations, procedure sessions and reminders.',
+  '/for/physiotherapy/': 'Physio software for India: physiotherapy management software for sessions, packages and reminders.',
+  '/for/orthopaedics/': 'Orthopedic clinic software for review visits after fractures and surgery: simple ortho clinic management on one screen.',
+  '/for/ophthalmology/': 'Ophthalmology software for India with simple EMR-style visit records, so your ophthalmology EMR and yearly recalls live in one place.',
+  '/for/ent/': 'ENT clinic software that puts quick consultations and in-clinic tests on one visit and one bill.',
+  '/for/paediatrics/': 'Pediatric clinic software for India, also called paediatric clinic software or child specialist software, that talks to the parent on WhatsApp.',
+  '/for/gynaecology/': 'Gynaecology clinic software, also searched as gynecology clinic software, OBGYN software for India or maternity clinic software, for antenatal visits on a schedule.',
+  '/compare/': 'Looking for the best clinic management software in India? Compare the options side by side, with sources.',
+  '/compare/practo-ray/': 'A Practo Ray alternative for clinics that want flat pricing: Practo Ray vs OwnClinic on features, Practo Ray pricing, commission and data ownership.',
+  '/compare/healthplix/': 'A HealthPlix alternative built around the whole OPD day, compared on prescriptions, billing, pricing and patient data.',
+  '/compare/paper-register/': 'Paper register vs clinic software: what really changes for your clinic, and what stays the same.',
+  '/guides/': 'Clinic management tips for Indian doctors and clinic owners, in plain language.',
+  '/guides/reduce-no-shows/': 'Simple ways to reduce patient no-shows at your clinic, with reminders and recalls that work in India.',
+  '/guides/opd-token-queue/': 'How an OPD token system for a clinic works: a clinic token system and queue management system for clinics that patients trust.',
+  '/guides/dpdp-for-clinics/': 'The DPDP Act for clinics and doctors, explained: what the DPDP Act means for doctors and patient data privacy in India.',
+  '/guides/going-paperless/': 'How to run a paperless clinic: a digital clinic in India, step by step, with clinic digitisation that does not slow your OPD.',
+  '/about/': 'OwnClinic is clinic management software built in India for Indian clinics.',
+  '/demo/': 'Book a free clinic software demo of OwnClinic on a video call or WhatsApp.',
+  '/contact/': 'OwnClinic contact for sales and support: WhatsApp, phone or email.',
+};
+
+const pathOf = (url: URL): string => (url.pathname.endsWith('/') ? url.pathname : `${url.pathname}/`);
+
+/** The page's H1 from the table above, or the page's own heading if it has none. */
+export const h1For = (url: URL, fallback: string): string => seo[pathOf(url)]?.h1 || fallback;
+
+/** The page's keyword sentence, or an empty string. */
+export const ledeFor = (url: URL): string => ledes[pathOf(url)] ?? '';

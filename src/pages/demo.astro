@@ -1,4 +1,5 @@
 ---
+import { h1For, ledeFor } from '../data/seo';
 import PageLayout from '../layouts/PageLayout.astro';
 import Cta from '../components/Cta.astro';
 import GetStarted from '../components/GetStarted.astro';
@@ -9,8 +10,9 @@ import GetStarted from '../components/GetStarted.astro';
   crumbs={[{ label: 'Book a demo', href: '/demo/' }]}
 >
   <div class="wrap page-head">
-    <h1 class="h1" style="margin-left:0">Book a free demo</h1>
+    <h1 class="h1" style="margin-left:0">{h1For(Astro.url, 'Book a free demo')}</h1>
     <p class="lead">20 minutes, on a video call from anywhere in India. We walk through a full visit, from token to follow-up, using your clinic’s own workflow. No obligation.</p>
+    {ledeFor(Astro.url) && <p class="lead lede">{ledeFor(Astro.url)}</p>}
   </div>
   <div style="padding:32px 0"><Cta /></div>
   <GetStarted />

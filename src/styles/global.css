@@ -92,6 +92,10 @@
   .h2 { font-size: 42px; line-height: 1.15; font-weight: 800; letter-spacing: -.03em; margin: 16px 0 0; color: var(--fg); }
   .hl { color: var(--teal); }
   .lead { font-size: 18px; color: var(--muted); margin: 16px 0 0; max-width: 720px; }
+  /* Search-term line under a page heading (src/data/seo.ts ledes): a quieter second lead. */
+  .lead.lede { font-size: 15px; margin-top: 10px; }
+  /* Plain-words line inside the home page h1, so the heading names what OwnClinic is. */
+  .h1-kicker { display: block; margin-top: 14px; font-size: 18px; line-height: 1.4; font-weight: 700; letter-spacing: 0; color: var(--muted); }
   .small { font-size: 13px; color: var(--muted); }
   .small a, .legal a, .demo-note a { text-decoration: underline; }
 

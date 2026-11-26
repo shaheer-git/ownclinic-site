@@ -1,4 +1,5 @@
 ---
+import { h1For, ledeFor } from '../../data/seo';
 import PageLayout from '../../layouts/PageLayout.astro';
 import QaList from '../../components/QaList.astro';
 import { specialties, type Specialty } from '../../data/specialties';
@@ -20,8 +21,9 @@ const others = specialties.filter((o) => o.slug !== s.slug);
   jsonLd={[faqJsonLd(s.faq)]}
 >
   <div class="wrap page-head">
-    <h1 class="h1" style="margin-left:0">OwnClinic for {s.name} clinics</h1>
+    <h1 class="h1" style="margin-left:0">{h1For(Astro.url, `OwnClinic for ${s.name} clinics`)}</h1>
     <p class="lead">{s.intro}</p>
+    {ledeFor(Astro.url) && <p class="lead lede">{ledeFor(Astro.url)}</p>}
     <p style="margin:20px 0 0"><a href={demoHref} class="btn btn-p" data-track="demo"><span>Book a free demo</span></a></p>
   </div>
 

@@ -1,4 +1,5 @@
 ---
+import { h1For, ledeFor } from '../data/seo';
 import PageLayout from '../layouts/PageLayout.astro';
 import Founders from '../components/Founders.astro';
 import { organizationJsonLd } from '../data/schema';
@@ -11,7 +12,8 @@ import { demoHref } from '../config/business';
   jsonLd={[organizationJsonLd]}
 >
   <div class="wrap page-head">
-    <h1 class="h1" style="margin-left:0">Software that works for the clinic, not for a marketplace</h1>
+    <h1 class="h1" style="margin-left:0">{h1For(Astro.url, 'Software that works for the clinic, not for a marketplace')}</h1>
+    {ledeFor(Astro.url) && <p class="lead lede">{ledeFor(Astro.url)}</p>}
   </div>
   <section class="wrap page-sec prose">
     <p>OwnClinic is clinic management software made in India for clinics across India. It runs the outpatient day the way a clinic already works: register, token, vitals, consult, prescribe, bill and follow up.</p>

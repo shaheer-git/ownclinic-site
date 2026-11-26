@@ -1,4 +1,5 @@
 ---
+import { h1For, ledeFor } from '../../data/seo';
 import PageLayout from '../../layouts/PageLayout.astro';
 import { guides, type Guide } from '../../data/guides';
 import { articleJsonLd } from '../../data/schema';
@@ -19,8 +20,9 @@ const others = guides.filter((o) => o.slug !== g.slug);
   jsonLd={[articleJsonLd(g.title, g.description, g.updated)]}
 >
   <article class="wrap page-sec prose">
-    <h1 class="h1" style="margin:0;font-size:clamp(30px,4vw,42px)">{g.title}</h1>
+    <h1 class="h1" style="margin:0;font-size:clamp(30px,4vw,42px)">{h1For(Astro.url, g.title)}</h1>
     <p class="small">{g.minutes} min read · Updated <time datetime={g.updated}>{updated}</time></p>
+    {ledeFor(Astro.url) && <p class="lead lede">{ledeFor(Astro.url)}</p>}
     {g.sections.map((s) => (
       <>
         <h2>{s.h}</h2>
