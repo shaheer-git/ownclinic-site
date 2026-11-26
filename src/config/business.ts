@@ -21,9 +21,10 @@ export const business = {
   appUrl: 'https://app.ownclinic.in/login', // the app's sign-in page, opened in a new tab
   domain: 'https://ownclinic.in', // production site, e.g. https://www.example.com. Also turns on the generated sitemap.
   plausibleDomain: '', // Plausible site ID, e.g. example.com; empty means no analytics
-  // Founders cards stay hidden until the names are confirmed: /about/ says "Mohammed and Vijay",
-  // and the latest list given was "Vijay Kumar, Shaheer". Fill this in once both agree.
-  founders: [] as Founder[],
+  founders: [
+    { name: 'Vijay Kumar', role: 'Co-founder', phone: '', photo: '', photoWidth: 160, photoHeight: 160 },
+    { name: 'Shaheer', role: 'Co-founder', phone: '', photo: '', photoWidth: 160, photoHeight: 160 },
+  ] as Founder[],
   // Official social profiles. Shown in the footer and sent to Google as sameAs in the Organization data.
   social: [
     { label: 'Instagram', href: 'https://www.instagram.com/ownclinic2026/' },
