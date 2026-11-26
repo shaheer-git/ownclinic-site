@@ -164,6 +164,14 @@ export const seo: Record<string, PageSeo> = {
     h1: 'OwnClinic vs HealthPlix: a HealthPlix alternative',
     keyword: 'HealthPlix alternative',
   },
+  '/compare/e-sushrut/': {
+    title: 'e-Sushrut@Clinic vs OwnClinic: Compare Clinic Software',
+    description:
+      'e-Sushrut@Clinic or OwnClinic? Compare the government C-DAC clinic software with OwnClinic on price, users, ABDM, token queue, WhatsApp and languages.',
+    h1: 'OwnClinic vs e-Sushrut@Clinic: which suits your clinic?',
+    keyword: 'e-Sushrut clinic software',
+    secondary: ['e-Sushrut@Clinic price', 'government clinic software India', 'ABDM clinic software'],
+  },
   '/compare/paper-register/': {
     title: 'Paper Register vs Clinic Software | OwnClinic',
     description:
@@ -253,8 +261,7 @@ export const seo: Record<string, PageSeo> = {
   '/terms/': { title: 'Terms of Service | OwnClinic', description: 'The terms that apply when your clinic uses OwnClinic clinic management software, including accounts, payments, data and acceptable use.', h1: 'Terms of service', keyword: '' },
   '/data-processing/': { title: 'Data Processing Agreement | OwnClinic', description: 'The OwnClinic data processing agreement: how we process patient data on behalf of your clinic as a data processor under the DPDP Act.', h1: 'Data processing agreement', keyword: '' },
   '/data-protection/': { title: 'Data Protection | OwnClinic', description: 'How OwnClinic keeps clinic and patient data safe: encryption, access control, backups, data residency and your rights over your data.', h1: 'Data protection', keyword: '' },
-  '/refund-cancellation/': { title: 'Refunds and Cancellation | OwnClinic', description: 'The OwnClinic refund and cancellation policy for clinic subscriptions: how to cancel, when refunds apply and how long they take to process.', h1: 'Refunds and cancellation', keyword: '' },
-  '/status/': { title: 'Service Status | OwnClinic', description: 'Current service status of OwnClinic.', h1: 'Service status', keyword: '', noindex: true },
+  '/refund-cancellation/': { title: 'Refunds and Cancellation | OwnClinic', description: 'The OwnClinic refund and cancellation policy for clinic subscriptions: how to cancel, when refunds apply and how long they take to process.', h1: 'Refunds and cancellation', keyword: '' },  '/status/': { title: 'Service Status | OwnClinic', description: 'Current service status of OwnClinic.', h1: 'Service status', keyword: '', noindex: true },
 };
 
 // One plain sentence per page, shown under the page heading, that uses the page's secondary
@@ -276,6 +283,7 @@ export const ledes: Record<string, string> = {
   '/compare/': 'Looking for the best clinic management software in India? Compare the options side by side, with sources.',
   '/compare/practo-ray/': 'A Practo Ray alternative for clinics that want flat pricing: Practo Ray vs OwnClinic on features, Practo Ray pricing, commission and data ownership.',
   '/compare/healthplix/': 'A HealthPlix alternative built around the whole OPD day, compared on prescriptions, billing, pricing and patient data.',
+  '/compare/e-sushrut/': 'Thinking about e-Sushrut clinic software? See the e-Sushrut@Clinic price, the ABDM features and how this government clinic software in India compares with OwnClinic for a busy OPD.',
   '/compare/paper-register/': 'Paper register vs clinic software: what really changes for your clinic, and what stays the same.',
   '/guides/': 'Clinic management tips for Indian doctors and clinic owners, in plain language.',
   '/guides/start-your-own-clinic/': 'Planning to open a clinic in India? This is the own clinic setup checklist we wish every doctor had: clinic registration in India, the licences, the space, the staff and how to work out your clinic setup cost.',

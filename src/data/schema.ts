@@ -16,6 +16,7 @@ export const organizationJsonLd = {
   name: business.legalName || business.brand,
   brand: business.brand,
   url: business.domain || 'https://ownclinic.in',
+  logo: `${business.domain || 'https://ownclinic.in'}/logo.png`, // 512x512 PNG made from public/favicon.svg
   ...(business.email && { email: business.email }),
   ...(business.phone && { telephone: business.phone }),
   ...(business.address && { address: business.address }),
