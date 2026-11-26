@@ -15,12 +15,21 @@ export function getStaticPaths() {
 const { s } = Astro.props as { s: Specialty };
 const others = specialties.filter((o) => o.slug !== s.slug);
 const consultShot = screens.find((x) => x.src.includes('consultation'));
+const lower = s.name.toLowerCase();
+// Questions every specialty page answers, after the specialty's own ones. Keep them true for all packs.
+const faq = [
+  ...s.faq,
+  { q: `What does OwnClinic cost for a ${lower} clinic?`, a: 'The same as for any clinic: a free plan for the token queue for one doctor, and paid plans from ₹599 a month plus GST. No per-patient fee and 0% commission on online bookings.' },
+  { q: `Can a polyclinic run ${lower} and other specialties on one account?`, a: 'Yes. Each doctor has their own specialty, so each consultation opens with the right pack, and the clinic shares one patient register, queue and billing.' },
+  { q: 'Is patient data safe?', a: 'Patient data is hosted in India. Each staff member sees only what their role allows, every view and change is logged, and the clinic can export all its data at any time.' },
+  { q: 'How do we get started?', a: 'Book a free demo on WhatsApp. We then set up your doctors, timings, tariff and letterhead with you on an onboarding call and train your staff.' },
+];
 ---
 <PageLayout
   title={`${s.name} clinic software`}
   description={s.description}
   crumbs={[{ label: 'By specialty', href: '/for/' }, { label: s.name, href: `/for/${s.slug}/` }]}
-  jsonLd={[faqJsonLd(s.faq)]}
+  jsonLd={[faqJsonLd(faq)]}
 >
   <div class="wrap page-head">
     <h1 class="h1" style="margin-left:0">{h1For(Astro.url, `OwnClinic for ${s.name} clinics`)}</h1>
@@ -79,7 +88,18 @@ const consultShot = screens.find((x) => x.src.includes('consultation'));
 
   <section class="wrap page-sec" aria-labelledby="sfaq-h">
     <h2 class="h2" id="sfaq-h" style="font-size:28px">Questions</h2>
-    <QaList items={s.faq} />
+    <QaList items={faq} />
+  </section>
+
+  <section class="wrap page-sec prose" aria-labelledby="read-h">
+    <h2 id="read-h">Read next</h2>
+    <ul>
+      <li><a href="/guides/reduce-no-shows/">How to reduce no-shows at your clinic</a></li>
+      <li><a href="/guides/opd-token-queue/">Running an OPD token queue that patients trust</a></li>
+      <li><a href="/guides/start-your-own-clinic/">How to start your own clinic in India</a></li>
+      <li><a href="/compare/">Compare clinic management software in India</a></li>
+      <li><a href="/clinic-software-bangalore/">Clinic software in Bengaluru</a></li>
+    </ul>
   </section>
 
   <section class="wrap page-sec" aria-labelledby="other-h">
