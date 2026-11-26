@@ -141,11 +141,21 @@ export const seo: Record<string, PageSeo> = {
     secondary: ['gynecology clinic software', 'OBGYN software India', 'maternity clinic software'],
   },
 
+  // ---------- City pages ----------
+  '/clinic-software-bangalore/': {
+    title: 'Clinic Management Software in Bangalore | OwnClinic',
+    description:
+      'Clinic management software for Bengaluru clinics: OPD tokens, online booking, e-prescriptions, GST billing and WhatsApp reminders, set up in person.',
+    h1: 'Clinic management software in Bengaluru',
+    keyword: 'clinic management software Bangalore',
+    secondary: ['clinic software Bengaluru', 'OPD software Bangalore', 'doctor software Bangalore'],
+  },
+
   // ---------- Compare pages ----------
   '/compare/': {
     title: 'Best Clinic Management Software in India | OwnClinic',
     description:
-      'Compare clinic management software in India: OwnClinic vs Practo Ray, HealthPlix and a paper register. Features, pricing and switching, side by side.',
+      'Compare clinic management software in India: OwnClinic vs Practo Ray, HealthPlix, Doctors App, MocDoc, Eka Care and e-Sushrut. Pricing and features.',
     h1: 'Compare clinic management software in India',
     keyword: 'best clinic management software in India',
   },
@@ -163,6 +173,30 @@ export const seo: Record<string, PageSeo> = {
       'Looking for a HealthPlix alternative? Compare OwnClinic and HealthPlix on prescriptions, billing, pricing and patient data for clinics in India.',
     h1: 'OwnClinic vs HealthPlix: a HealthPlix alternative',
     keyword: 'HealthPlix alternative',
+  },
+  '/compare/doctors-app/': {
+    title: 'Doctors App Alternative: OwnClinic vs Doctors App',
+    description:
+      'Looking for a Doctors App alternative? Compare OwnClinic and Doctors App on yearly vs monthly price, staff logins, WhatsApp credits, token queue and ABDM.',
+    h1: 'OwnClinic vs Doctors App: a Doctors App alternative',
+    keyword: 'Doctors App alternative',
+    secondary: ['Doctors App pricing', 'Doctors App EMR'],
+  },
+  '/compare/mocdoc/': {
+    title: 'MocDoc Alternative: OwnClinic vs MocDoc Clinic Software',
+    description:
+      'Looking for a MocDoc alternative? Compare OwnClinic and MocDoc clinic management software on pricing, WhatsApp, token queue, modules and ABDM.',
+    h1: 'OwnClinic vs MocDoc: a MocDoc alternative for OPD clinics',
+    keyword: 'MocDoc alternative',
+    secondary: ['MocDoc pricing', 'MocDoc clinic management software'],
+  },
+  '/compare/eka-care/': {
+    title: 'Eka Care EMR Alternative: OwnClinic vs Eka Care',
+    description:
+      'Looking for an Eka Care EMR alternative? Compare OwnClinic and Eka Care for doctors on pricing, WhatsApp follow-ups, token queue, ABDM and prescriptions.',
+    h1: 'OwnClinic vs Eka Care: an Eka Care EMR alternative',
+    keyword: 'Eka Care alternative',
+    secondary: ['Eka Care EMR', 'Eka Care for doctors'],
   },
   '/compare/e-sushrut/': {
     title: 'e-Sushrut@Clinic vs OwnClinic: Compare Clinic Software',
@@ -283,6 +317,10 @@ export const ledes: Record<string, string> = {
   '/compare/': 'Looking for the best clinic management software in India? Compare the options side by side, with sources.',
   '/compare/practo-ray/': 'A Practo Ray alternative for clinics that want flat pricing: Practo Ray vs OwnClinic on features, Practo Ray pricing, commission and data ownership.',
   '/compare/healthplix/': 'A HealthPlix alternative built around the whole OPD day, compared on prescriptions, billing, pricing and patient data.',
+  '/clinic-software-bangalore/': 'Clinic software in Bengaluru from a Bengaluru team: OPD software for Bangalore clinics, and doctor software for every specialty, set up in person.',
+  '/compare/doctors-app/': 'A Doctors App alternative with monthly plans: Doctors App pricing and the Doctors App EMR compared with OwnClinic, side by side.',
+  '/compare/mocdoc/': 'A MocDoc alternative for OPD clinics: MocDoc clinic management software and MocDoc pricing compared with OwnClinic\'s flat monthly plans.',
+  '/compare/eka-care/': 'An Eka Care alternative for the whole clinic team: the Eka Care EMR for doctors compared with OwnClinic, from the front desk to the follow-up.',
   '/compare/e-sushrut/': 'Thinking about e-Sushrut clinic software? See the e-Sushrut@Clinic price, the ABDM features and how this government clinic software in India compares with OwnClinic for a busy OPD.',
   '/compare/paper-register/': 'Paper register vs clinic software: what really changes for your clinic, and what stays the same.',
   '/guides/': 'Clinic management tips for Indian doctors and clinic owners, in plain language.',

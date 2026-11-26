@@ -1,0 +1,73 @@
+---
+import { h1For, ledeFor } from '../data/seo';
+import PageLayout from '../layouts/PageLayout.astro';
+import QaList from '../components/QaList.astro';
+import { faqJsonLd } from '../data/schema';
+import { business, demoHref, ready } from '../config/business';
+import { screens } from '../data/screens';
+
+// Bengaluru landing page. OwnClinic's launch city: keep every claim here true (no invented clinics or numbers).
+const queueShot = screens.find((s) => s.src.includes('queue'));
+const kannada = ready.kannada
+  ? 'Screens, prescriptions and WhatsApp messages in Kannada, as well as English, Hindi and Tamil.'
+  : 'English, Hindi and Tamil today. Kannada is in native-speaker review and will be switched on as soon as it passes.';
+
+const faq = [
+  { q: 'Do you set up clinics in person in Bengaluru?', a: 'Yes. Bengaluru is our launch city, so we can set up your clinic and train your front desk in person, or on a video call if you prefer.' },
+  { q: 'Is OwnClinic available in Kannada?', a: kannada },
+  { q: 'Do I need KPME registration to use OwnClinic?', a: 'OwnClinic does not register your clinic. Clinics in Karnataka register under the Karnataka Private Medical Establishments (KPME) Act with the health department. Our guide to starting a clinic explains the steps.' },
+  { q: 'Is patient data kept in India?', a: 'Yes. Patient data is hosted in India, and your clinic can export all of it at any time, even if your plan lapses.' },
+  { q: 'How much does it cost?', a: 'A free plan covers the token queue for one doctor. Paid plans start from ₹599 a month plus GST, with no per-patient fee and 0% commission on online bookings.' },
+];
+---
+<PageLayout
+  title="Clinic Management Software in Bangalore"
+  description="Clinic management software for Bengaluru clinics: OPD tokens, online booking, e-prescriptions, GST billing and WhatsApp reminders, set up in person."
+  crumbs={[{ label: 'Bengaluru', href: '/clinic-software-bangalore/' }]}
+  jsonLd={[faqJsonLd(faq), {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'OwnClinic clinic management software in Bengaluru',
+    serviceType: 'Clinic management software',
+    provider: { '@type': 'Organization', name: business.brand, url: business.domain || 'https://ownclinic.in' },
+    areaServed: { '@type': 'City', name: 'Bengaluru' },
+  }]}
+>
+  <div class="wrap page-head">
+    <h1 class="h1" style="margin-left:0">{h1For(Astro.url, 'Clinic management software in Bengaluru')}</h1>
+    <p class="lead">OwnClinic is built in Bengaluru, and Bengaluru is where we launch. If your clinic is in the city, we can set it up with your team in person, from the first token to the first signed prescription.</p>
+    {ledeFor(Astro.url) && <p class="lead lede">{ledeFor(Astro.url)}</p>}
+    <p style="margin:20px 0 0"><a href={demoHref} class="btn btn-p" data-track="demo"><span>Book a free demo</span></a></p>
+    {queueShot && (
+      <figure class="card shot shot-one">
+        <img src={queueShot.src} alt={queueShot.alt} width={queueShot.width} height={queueShot.height} loading="lazy" decoding="async" />
+        <figcaption class="small">{queueShot.caption}</figcaption>
+      </figure>
+    )}
+  </div>
+
+  <section class="wrap page-sec prose" aria-labelledby="why-h">
+    <h2 id="why-h">Made for how Bengaluru clinics work</h2>
+    <ul>
+      <li><strong>Busy evening OPDs.</strong> Many Bengaluru doctors run an evening clinic after a hospital shift. Tokens, a waiting-room TV and a live queue link let patients wait outside or at home instead of crowding the door.</li>
+      <li><strong>Patients from everywhere.</strong> The city speaks many languages. {kannada}</li>
+      <li><strong>Walk-ins and bookings together.</strong> Patients book on your own page or QR, with 0% commission, and walk-ins get a token in the same queue.</li>
+      <li><strong>WhatsApp, not phone calls.</strong> Reminders, prescriptions and follow-ups go on WhatsApp, with SMS as backup, so fewer patients miss their review.</li>
+      <li><strong>GST bills from the prescription.</strong> The bill is ready when the doctor signs, with a UPI QR that pays straight into your clinic's account.</li>
+    </ul>
+
+    <h2>Setting up in Bengaluru</h2>
+    <ol>
+      <li>Book a demo on WhatsApp. We show a full visit using your clinic's own workflow.</li>
+      <li>We set up your doctors, timings, tariff and letterhead with you, in person or on a call.</li>
+      <li>We train the front desk and doctors, and stay on WhatsApp for the first weeks.</li>
+    </ol>
+    <p>Opening a new clinic? Read <a href="/guides/start-your-own-clinic/">how to start your own clinic in India</a>, including KPME registration in Karnataka.</p>
+
+    <h2>Every specialty</h2>
+    <p>OwnClinic has packs for <a href="/for/general-medicine/">general medicine</a>, <a href="/for/dental/">dental</a>, <a href="/for/dermatology/">dermatology</a>, <a href="/for/physiotherapy/">physiotherapy</a>, <a href="/for/orthopaedics/">orthopaedics</a>, <a href="/for/ophthalmology/">eye</a>, <a href="/for/ent/">ENT</a>, <a href="/for/paediatrics/">paediatrics</a> and <a href="/for/gynaecology/">gynaecology</a>. A polyclinic can run them all on one account.</p>
+
+    <h2>Questions Bengaluru clinics ask</h2>
+    <QaList items={faq} />
+  </section>
+</PageLayout>
