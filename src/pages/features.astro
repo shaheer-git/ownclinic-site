@@ -3,6 +3,7 @@ import { h1For, ledeFor } from '../data/seo';
 import PageLayout from '../layouts/PageLayout.astro';
 import Walkthrough from '../components/Walkthrough.astro';
 import Features from '../components/Features.astro';
+import Screens from '../components/Screens.astro';
 import Roles from '../components/Roles.astro';
 import Privacy from '../components/Privacy.astro';
 import Cta from '../components/Cta.astro';
@@ -21,6 +22,7 @@ import { specialties } from '../data/specialties';
     {ledeFor(Astro.url) && <p class="lead lede">{ledeFor(Astro.url)}</p>}
   </div>
   <Walkthrough />
+  <Screens />
   <Features />
   <Roles />
   <section class="wrap page-sec" aria-labelledby="spec-h">

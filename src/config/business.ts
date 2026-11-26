@@ -4,24 +4,32 @@
 export interface Founder {
   name: string;
   role: string;
-  phone: string; // direct number, e.g. +91 98450 00000
-  photo: string; // WebP in public/founders/, e.g. /founders/name.webp
+  phone: string; // direct number, e.g. +91 98450 00000; empty hides it
+  photo: string; // WebP in public/founders/, e.g. /founders/name.webp; empty shows initials
   photoWidth: number;
   photoHeight: number;
 }
 
 export const business = {
   brand: 'OwnClinic',
-  legalName: '', // registered business name
+  legalName: 'OWN CLINIC', // registered business name
   address: '',
   hours: '', // e.g. Mon-Sat, 9 am to 7 pm
   whatsapp: '919019095749', // digits with country code, e.g. 919845000000. Demo booking needs this.
   phone: '+91 95973 36382', // as shown on the site, e.g. +91 98450 00000. Keep it the same as the Google Business Profile.
-  email: '',
+  email: 'admin@ownclinic.in',
   appUrl: 'https://app.ownclinic.in/login', // the app's sign-in page, opened in a new tab
   domain: 'https://ownclinic.in', // production site, e.g. https://www.example.com. Also turns on the generated sitemap.
   plausibleDomain: '', // Plausible site ID, e.g. example.com; empty means no analytics
+  // Founders cards stay hidden until the names are confirmed: /about/ says "Mohammed and Vijay",
+  // and the latest list given was "Vijay Kumar, Shaheer". Fill this in once both agree.
   founders: [] as Founder[],
+  // Official social profiles. Shown in the footer and sent to Google as sameAs in the Organization data.
+  social: [
+    { label: 'Instagram', href: 'https://www.instagram.com/ownclinic2026/' },
+    { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61596482073123' },
+    { label: 'YouTube', href: 'https://www.youtube.com/@ownclinic' },
+  ],
 };
 
 // Turn each one on when it really works in the app. While false, the site labels it "Coming soon".

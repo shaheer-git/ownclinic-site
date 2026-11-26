@@ -9,13 +9,17 @@ const tel = (s: string): string => `tel:${s.replace(/[^\d+]/g, '')}`;
     <div class="wrap">
       <div class="center">
         <span class="eyebrow" data-reveal>Who's behind OwnClinic</span>
-        <h2 class="h2" data-reveal id="team-h">Real people you can <span class="hl">call directly</span></h2>
+        {business.founders.some((f) => f.phone)
+          ? <h2 class="h2" data-reveal id="team-h">Real people you can <span class="hl">call directly</span></h2>
+          : <h2 class="h2" data-reveal id="team-h">Built by <span class="hl">real people</span>, in Bengaluru</h2>}
       </div>
       <div class="founders">
         {business.founders.map((f) => (
           <div class="card founder" data-reveal>
-            <img src={f.photo} alt={`${f.name}, ${f.role} of OwnClinic`} width={f.photoWidth} height={f.photoHeight} loading="lazy" decoding="async" />
-            <div><h3>{f.name}</h3><p class="small" style="margin:0">{f.role}</p><a href={tel(f.phone)}>{f.phone}</a></div>
+            {f.photo
+              ? <img src={f.photo} alt={`${f.name}, ${f.role} of OwnClinic`} width={f.photoWidth} height={f.photoHeight} loading="lazy" decoding="async" />
+              : <span class="founder-initials" aria-hidden="true">{f.name.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>}
+            <div><h3>{f.name}</h3><p class="small" style="margin:0">{f.role}</p>{f.phone && <a href={tel(f.phone)}>{f.phone}</a>}</div>
           </div>
         ))}
       </div>

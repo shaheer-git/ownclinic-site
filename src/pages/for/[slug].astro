@@ -6,6 +6,7 @@ import { specialties, type Specialty } from '../../data/specialties';
 import { rupees } from '../../data/pricing';
 import { faqJsonLd } from '../../data/schema';
 import { demoHref } from '../../config/business';
+import { screens } from '../../data/screens';
 
 export function getStaticPaths() {
   return specialties.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -13,6 +14,7 @@ export function getStaticPaths() {
 
 const { s } = Astro.props as { s: Specialty };
 const others = specialties.filter((o) => o.slug !== s.slug);
+const consultShot = screens.find((x) => x.src.includes('consultation'));
 ---
 <PageLayout
   title={`${s.name} clinic software`}
@@ -25,6 +27,14 @@ const others = specialties.filter((o) => o.slug !== s.slug);
     <p class="lead">{s.intro}</p>
     {ledeFor(Astro.url) && <p class="lead lede">{ledeFor(Astro.url)}</p>}
     <p style="margin:20px 0 0"><a href={demoHref} class="btn btn-p" data-track="demo"><span>Book a free demo</span></a></p>
+    {consultShot && (
+      <figure class="card shot shot-one">
+        <img src={consultShot.src} alt={consultShot.alt} width={consultShot.width} height={consultShot.height} loading="lazy" decoding="async" />
+        <figcaption class="small">{s.slug === 'general-medicine'
+          ? consultShot.caption
+          : `The consultation screen, shown here with the general medicine pack. For ${s.name.toLowerCase()} doctors it opens with the ${s.name.toLowerCase()} pack.`}</figcaption>
+      </figure>
+    )}
   </div>
 
   <section class="wrap page-sec prose" aria-labelledby="day-h">

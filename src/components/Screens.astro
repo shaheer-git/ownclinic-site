@@ -1,0 +1,26 @@
+---
+import { screens } from '../data/screens';
+
+// A gallery of real OwnClinic screens (demo clinic, fictional patients).
+interface Props { heading?: boolean }
+const { heading = true } = Astro.props;
+---
+<section class="sec" id="screens" aria-labelledby={heading ? 'screens-h' : undefined}>
+  <div class="wrap">
+    {heading && (
+      <div class="center">
+        <span class="eyebrow" data-reveal>See it</span>
+        <h2 class="h2" data-reveal id="screens-h">The real screens, <span class="hl">not mock-ups</span></h2>
+        <p class="lead" data-reveal>Taken from our demo clinic. Every patient shown is fictional.</p>
+      </div>
+    )}
+    <div class="shots">
+      {screens.map((s) => (
+        <figure class="card shot" data-reveal>
+          <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" />
+          <figcaption class="small">{s.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

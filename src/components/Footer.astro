@@ -60,6 +60,7 @@ const columns = [
       {business.address && <span>{business.address}</span>}
       {business.email && <a href={`mailto:${business.email}`}>{business.email}</a>}
       {telHref && <a href={telHref}>{business.phone}</a>}
+      {business.social.map((s) => <a href={s.href} target="_blank" rel="noopener me" aria-label={`OwnClinic on ${s.label} (opens in a new tab)`}>{s.label}</a>)}
     </div>
   </div>
 </footer>

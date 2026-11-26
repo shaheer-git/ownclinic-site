@@ -17,6 +17,8 @@ export const organizationJsonLd = {
   brand: business.brand,
   url: business.domain || 'https://ownclinic.in',
   logo: `${business.domain || 'https://ownclinic.in'}/logo.png`, // 512x512 PNG made from public/favicon.svg
+  ...(business.social.length && { sameAs: business.social.map((s) => s.href) }),
+  ...(business.founders.length && { founder: business.founders.map((f) => ({ '@type': 'Person', name: f.name })) }),
   ...(business.email && { email: business.email }),
   ...(business.phone && { telephone: business.phone }),
   ...(business.address && { address: business.address }),
