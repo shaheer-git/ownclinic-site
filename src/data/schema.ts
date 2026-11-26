@@ -15,7 +15,7 @@ export const organizationJsonLd = {
   '@type': 'Organization',
   name: business.legalName || business.brand,
   brand: business.brand,
-  ...(business.domain && { url: business.domain }),
+  url: business.domain || 'https://ownclinic.in',
   ...(business.email && { email: business.email }),
   ...(business.phone && { telephone: business.phone }),
   ...(business.address && { address: business.address }),

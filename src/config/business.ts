@@ -16,7 +16,7 @@ export const business = {
   address: '',
   hours: '', // e.g. Mon-Sat, 9 am to 7 pm
   whatsapp: '919019095749', // digits with country code, e.g. 919845000000. Demo booking needs this.
-  phone: '', // as shown on the site, e.g. +91 98450 00000
+  phone: '+91 95973 36382', // as shown on the site, e.g. +91 98450 00000. Keep it the same as the Google Business Profile.
   email: '',
   appUrl: 'https://app.ownclinic.in/login', // the app's sign-in page, opened in a new tab
   domain: '', // production site, e.g. https://www.example.com
