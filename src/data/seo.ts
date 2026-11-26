@@ -180,6 +180,15 @@ export const seo: Record<string, PageSeo> = {
     h1: 'Clinic management guides for Indian doctors',
     keyword: 'clinic management tips',
   },
+  '/guides/start-your-own-clinic/': {
+    title: 'How to Start Your Own Clinic in India (2026 Guide)',
+    description:
+      'Start your own clinic in India step by step: doctor and clinic registration, biomedical waste, location, staff, equipment, costs and clinic software.',
+    h1: 'How to start your own clinic in India',
+    keyword: 'how to start own clinic in India',
+    secondary: ['open a clinic in India', 'own clinic setup', 'clinic registration India', 'clinic setup cost'],
+    type: 'article',
+  },
   '/guides/reduce-no-shows/': {
     title: 'How to Reduce Patient No-Shows at Your Clinic',
     description:
@@ -269,6 +278,7 @@ export const ledes: Record<string, string> = {
   '/compare/healthplix/': 'A HealthPlix alternative built around the whole OPD day, compared on prescriptions, billing, pricing and patient data.',
   '/compare/paper-register/': 'Paper register vs clinic software: what really changes for your clinic, and what stays the same.',
   '/guides/': 'Clinic management tips for Indian doctors and clinic owners, in plain language.',
+  '/guides/start-your-own-clinic/': 'Planning to open a clinic in India? This is the own clinic setup checklist we wish every doctor had: clinic registration in India, the licences, the space, the staff and how to work out your clinic setup cost.',
   '/guides/reduce-no-shows/': 'Simple ways to reduce patient no-shows at your clinic, with reminders and recalls that work in India.',
   '/guides/opd-token-queue/': 'How an OPD token system for a clinic works: a clinic token system and queue management system for clinics that patients trust.',
   '/guides/dpdp-for-clinics/': 'The DPDP Act for clinics and doctors, explained: what the DPDP Act means for doctors and patient data privacy in India.',

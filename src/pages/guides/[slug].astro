@@ -2,7 +2,8 @@
 import { h1For, ledeFor } from '../../data/seo';
 import PageLayout from '../../layouts/PageLayout.astro';
 import { guides, type Guide } from '../../data/guides';
-import { articleJsonLd } from '../../data/schema';
+import QaList from '../../components/QaList.astro';
+import { articleJsonLd, faqJsonLd } from '../../data/schema';
 import { demoHref } from '../../config/business';
 
 export function getStaticPaths() {
@@ -17,7 +18,7 @@ const others = guides.filter((o) => o.slug !== g.slug);
   title={g.title}
   description={g.description}
   crumbs={[{ label: 'Guides', href: '/guides/' }, { label: g.title, href: `/guides/${g.slug}/` }]}
-  jsonLd={[articleJsonLd(g.title, g.description, g.updated)]}
+  jsonLd={[articleJsonLd(g.title, g.description, g.updated), ...(g.faq?.length ? [faqJsonLd(g.faq)] : [])]}
 >
   <article class="wrap page-sec prose">
     <h1 class="h1" style="margin:0;font-size:clamp(30px,4vw,42px)">{h1For(Astro.url, g.title)}</h1>
@@ -30,6 +31,18 @@ const others = guides.filter((o) => o.slug !== g.slug);
         {s.list && <ul>{s.list.map((l) => <li>{l}</li>)}</ul>}
       </>
     ))}
+    {g.faq?.length && (
+      <>
+        <h2>Questions doctors ask</h2>
+        <QaList items={g.faq} />
+      </>
+    )}
+    {g.related?.length && (
+      <>
+        <h2>Read next</h2>
+        <ul>{g.related.map((r) => <li><a href={r.href}>{r.label}</a></li>)}</ul>
+      </>
+    )}
     <p class="note">Want to see this in your own clinic’s workflow? <a href={demoHref} data-track="demo">Book a free demo</a>.</p>
   </article>
   <section class="wrap page-sec" aria-labelledby="more-h">
