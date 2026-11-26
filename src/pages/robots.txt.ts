@@ -6,6 +6,6 @@ import { business } from '../config/business';
 const domain = (business.domain || 'https://ownclinic.in').replace(/\/$/, '');
 
 export const GET: APIRoute = () => {
-  const lines = ['User-agent: *', 'Allow: /', 'Disallow: /l/', 'Disallow: /status/', '', `Sitemap: ${domain}/sitemap.xml`];
+  const lines = ['User-agent: *', 'Allow: /', 'Disallow: /l/', 'Disallow: /status/', '', `Sitemap: ${domain}/sitemap-index.xml`];
   return new Response(`${lines.join('\n')}\n`, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

@@ -19,7 +19,7 @@ export const business = {
   phone: '+91 95973 36382', // as shown on the site, e.g. +91 98450 00000. Keep it the same as the Google Business Profile.
   email: '',
   appUrl: 'https://app.ownclinic.in/login', // the app's sign-in page, opened in a new tab
-  domain: '', // production site, e.g. https://www.example.com
+  domain: 'https://ownclinic.in', // production site, e.g. https://www.example.com. Also turns on the generated sitemap.
   plausibleDomain: '', // Plausible site ID, e.g. example.com; empty means no analytics
   founders: [] as Founder[],
 };
