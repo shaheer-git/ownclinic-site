@@ -13,6 +13,12 @@ export interface Founder {
 export const business = {
   brand: 'OwnClinic',
   legalName: 'OWN CLINIC', // registered business name
+  // Registered company that owns OwnClinic. In the footer and on the About page: Meta's WhatsApp name review looks for this link.
+  parentCompany: {
+    name: 'Yukti Product Solutions',
+    logo: '/yukti-product-solutions.webp', // dark letters, for light backgrounds
+    logoOnDark: '/yukti-product-solutions-on-dark.webp', // white letters, for the footer
+  },
   address: '',
   hours: '', // e.g. Mon-Sat, 9 am to 7 pm
   whatsapp: '919019095749', // digits with country code, e.g. 919845000000. Demo booking needs this.
